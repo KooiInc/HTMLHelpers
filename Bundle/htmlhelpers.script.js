@@ -22,7 +22,7 @@ var HTMLHelpers = (() => {
   // ../index.js
   var index_exports = {};
   __export(index_exports, {
-    $: () => Wa,
+    $: () => fc,
     $D: () => h,
     logFactory: () => logFactory,
     regexhelper: () => REHelper_default,
@@ -30,222 +30,222 @@ var HTMLHelpers = (() => {
   });
 
   // ../Resource/Externals/jqx.min.js
-  var G = /* @__PURE__ */ Symbol.for("toa.symbols");
-  Object[G] = Object.create(null, {});
-  var { IS: p, isOnly: Ys, maybe: Dt, $Wrap: Vs, isNothing: Zo, addSymbolicExtensions: dr, proxyWrapper: me } = Ko({ useSymbolicExtensions: false });
-  function Ko(e = {}) {
-    let { useSymbolicExtensions: t } = e, n = ei(), { shouldbeIsSingleObject: r, ISOneOf: i, isExcept: a, verifyNothingness: c, determineType: S2, addSymbolicExtensions: b, maybe: L2, $Wrap: g, detectableProxy: T } = qo(h3, t), E2 = T;
-    t && b();
-    let A2 = Object[G];
-    return { IS: h3, isOnly: O3, maybe: L2, $Wrap: g, isNothing: c, addSymbolicExtensions: b, proxyWrapper: E2 };
-    function h3(m, ...l) {
-      let y = Object.getOwnPropertySymbols(m || {})?.some((R2) => R2 === A2.justME) && l.length > 0, _2 = m?.[A2.justME], D2 = y ? _2 : typeof m == "symbol" ? A2.isSymbol : m;
+  var X = /* @__PURE__ */ Symbol.for("toa.symbols");
+  Object[X] = Object.create(null, {});
+  var { IS: d, isOnly: ha, maybe: Rt, $Wrap: ya, isNothing: gi, addSymbolicExtensions: Tr, proxyWrapper: _e } = hi({ useSymbolicExtensions: false });
+  function hi(e = {}) {
+    let { useSymbolicExtensions: t } = e, n = Ti(), { shouldbeIsSingleObject: r, ISOneOf: i, isExcept: a, verifyNothingness: l, determineType: A2, addSymbolicExtensions: T, maybe: v2, $Wrap: g, detectableProxy: S2 } = yi(y, t), b = S2;
+    t && T();
+    let _2 = Object[X];
+    return { IS: y, isOnly: O3, maybe: v2, $Wrap: g, isNothing: l, addSymbolicExtensions: T, proxyWrapper: b };
+    function y(m, ...u) {
+      let p2 = Object.getOwnPropertySymbols(m || {})?.some((R2) => R2 === _2.justME) && u.length > 0, w = m?.[_2.justME], N2 = p2 ? w : typeof m == "symbol" ? _2.isSymbol : m;
       switch (true) {
-        case y:
-          return n(_2, ...l);
-        case !!L2({ trial: (R2) => "isTypes" in (l?.[0] ?? {}) }):
-          return r(m, l[0]);
+        case p2:
+          return n(w, ...u);
+        case !!v2({ trial: (R2) => "isTypes" in (u?.[0] ?? {}) }):
+          return r(m, u[0]);
         default:
-          return l.length > 1 ? i(D2, ...l) : S2(m, ...l);
+          return u.length > 1 ? i(N2, ...u) : A2(m, ...u);
       }
     }
-    function O3(m, ...l) {
-      return h3({ [A2.justME]: m }, ...l);
+    function O3(m, ...u) {
+      return y({ [_2.justME]: m }, ...u);
     }
   }
-  function qo(e, t) {
-    let { SymbolAndCustomProxyFactory: n, maybeFactory: r, WrapAnyFactory: i, verifyNothingness: a, determineType: c, detectableProxy: S2 } = ti(e, T), { addSymbolicExtensions: b } = n(e, T, t), [L2, g] = [r(), i(e, T)];
-    return Object.freeze({ shouldbeIsSingleObject: E2, ISOneOf: A2, isExcept: O3, verifyNothingness: a, determineType: c, detectableProxy: S2, addSymbolicExtensions: b, maybe: L2, $Wrap: g });
-    function T(m) {
-      return m?.[Object[G].proxy] || e(m);
+  function yi(e, t) {
+    let { SymbolAndCustomProxyFactory: n, maybeFactory: r, WrapAnyFactory: i, verifyNothingness: a, determineType: l, detectableProxy: A2 } = bi(e, S2), { addSymbolicExtensions: T } = n(e, S2, t), [v2, g] = [r(), i(e, S2)];
+    return Object.freeze({ shouldbeIsSingleObject: b, ISOneOf: _2, isExcept: O3, verifyNothingness: a, determineType: l, detectableProxy: A2, addSymbolicExtensions: T, maybe: v2, $Wrap: g });
+    function S2(m) {
+      return m?.[Object[X].proxy] || e(m);
     }
-    function E2(m, l) {
+    function b(m, u) {
       switch (true) {
-        case "defaultValue" in l:
-          return h3(m, l);
-        case "notTypes" in l:
-          return O3(m, l);
+        case "defaultValue" in u:
+          return y(m, u);
+        case "notTypes" in u:
+          return O3(m, u);
         default:
-          return e(m, ...[l.isTypes].flat());
+          return e(m, ...[u.isTypes].flat());
       }
     }
-    function A2(m, ...l) {
-      return l.some((y) => e(m, y));
+    function _2(m, ...u) {
+      return u.some((p2) => e(m, p2));
     }
-    function h3(m, { defaultValue: l, isTypes: y = [void 0], notTypes: _2 } = {}) {
-      return y = y?.constructor !== Array ? [y] : y, _2 = _2 && _2?.constructor !== Array ? [_2] : [], _2.length < 1 ? e(m, ...y) ? m : l : O3(m, { isTypes: y, notTypes: _2 }) ? m : l;
+    function y(m, { defaultValue: u, isTypes: p2 = [void 0], notTypes: w } = {}) {
+      return p2 = p2?.constructor !== Array ? [p2] : p2, w = w && w?.constructor !== Array ? [w] : [], w.length < 1 ? e(m, ...p2) ? m : u : O3(m, { isTypes: p2, notTypes: w }) ? m : u;
     }
-    function O3(m, { isTypes: l = [void 0], notTypes: y = [void 0] } = {}) {
-      return l = l?.constructor !== Array ? [l] : l, y = y?.constructor !== Array ? [y] : y, e(m, ...l) && !e(m, ...y);
+    function O3(m, { isTypes: u = [void 0], notTypes: p2 = [void 0] } = {}) {
+      return u = u?.constructor !== Array ? [u] : u, p2 = p2?.constructor !== Array ? [p2] : p2, e(m, ...u) && !e(m, ...p2);
     }
   }
-  function ti() {
-    let e = Object[G], t = { IS: "toa.is", TYPE: "toa.type", IS_SYMBOL: "toa.isASymbol", PROXY: "toa.proxyFor", TARGET: "toa.target", JUSTME: "toa.justME" }, n = { NAN: "NaN", INFINITY: "Infinity", BOOLEAN: "Boolean", OBJECT: "Object", PROXY_PREFIX: "Proxy for" }, r = i();
-    return Object.freeze({ SymbolAndCustomProxyFactory: c, maybeFactory: O3, WrapAnyFactory: h3, verifyNothingness: m, determineType: L2, detectableProxy: r });
+  function bi() {
+    let e = Object[X], t = { IS: "toa.is", TYPE: "toa.type", IS_SYMBOL: "toa.isASymbol", PROXY: "toa.proxyFor", TARGET: "toa.target", JUSTME: "toa.justME" }, n = { NAN: "NaN", INFINITY: "Infinity", BOOLEAN: "Boolean", OBJECT: "Object", PROXY_PREFIX: "Proxy for" }, r = i();
+    return Object.freeze({ SymbolAndCustomProxyFactory: l, maybeFactory: O3, WrapAnyFactory: y, verifyNothingness: m, determineType: v2, detectableProxy: r });
     function i() {
-      let l = (D2) => ({ get(R2, X2) {
-        return X2 === Object[G].proxy ? `Proxy for ${D2}` : X2 === Object[G].target ? R2 : Reflect.get(R2, X2);
-      }, has(R2, X2) {
-        return X2 === Object[G].proxy ? true : X2 in R2;
+      let u = (N2) => ({ get(R2, G2) {
+        return G2 === Object[X].proxy ? `Proxy for ${N2}` : G2 === Object[X].target ? R2 : Reflect.get(R2, G2);
+      }, has(R2, G2) {
+        return G2 === Object[X].proxy ? true : G2 in R2;
       } });
-      function y(D2) {
-        let R2 = D2.name || D2.constructor.name;
-        return new Proxy(D2, l(R2));
+      function p2(N2) {
+        let R2 = N2.name || N2.constructor.name;
+        return new Proxy(N2, u(R2));
       }
-      function _2(D2, R2) {
-        return R2 = p(R2, Object) ? R2 : {}, y(new Proxy(D2, R2));
+      function w(N2, R2) {
+        return R2 = d(R2, Object) ? R2 : {}, p2(new Proxy(N2, R2));
       }
-      return { wrap: y, create: _2 };
+      return { wrap: p2, create: w };
     }
-    function a(l, y) {
+    function a(u, p2) {
       e.is || (e.is = Symbol(t.IS), e.type = Symbol(t.TYPE), Object.defineProperties(Object.prototype, { [e.type]: { get() {
-        return y(this);
-      }, enumerable: false, configurable: true }, [e.is]: { value: function(..._2) {
-        return l(this, ..._2);
-      }, enumerable: false, configurable: false } }), Object.defineProperties(Object, { [e.type]: { value(_2) {
-        return y(_2);
-      }, enumerable: false, configurable: false }, [e.is]: { value: function(_2, ...D2) {
-        return l(_2, ...D2);
+        return p2(this);
+      }, enumerable: false, configurable: true }, [e.is]: { value: function(...w) {
+        return u(this, ...w);
+      }, enumerable: false, configurable: false } }), Object.defineProperties(Object, { [e.type]: { value(w) {
+        return p2(w);
+      }, enumerable: false, configurable: false }, [e.is]: { value: function(w, ...N2) {
+        return u(w, ...N2);
       }, enumerable: false, configurable: false } }));
     }
-    function c(l, y, _2) {
-      return e.isSymbol || (e.isSymbol = Symbol(t.IS_SYMBOL), e.proxy = Symbol(t.PROXY), e.target = Symbol(t.TARGET), e.justME = Symbol(t.JUSTME)), { addSymbolicExtensions: () => a(l, y) };
+    function l(u, p2, w) {
+      return e.isSymbol || (e.isSymbol = Symbol(t.IS_SYMBOL), e.proxy = Symbol(t.PROXY), e.target = Symbol(t.TARGET), e.justME = Symbol(t.JUSTME)), { addSymbolicExtensions: () => a(u, p2) };
     }
-    function S2(l) {
-      return (Zo(l, true) ? { name: "unknown" } : Object.getPrototypeOf(l)?.constructor).name;
+    function A2(u) {
+      return (gi(u, true) ? { name: "unknown" } : Object.getPrototypeOf(u)?.constructor).name;
     }
-    function b(l, ...y) {
-      let _2 = y.length < 1, D2 = l == null;
-      return { noInput: D2, noShouldbe: _2, compareTo: !_2 && y[0], inputCTOR: !D2 && (l?.constructor || Object.getPrototypeOf(l)?.constructor), isNaN: Number.isNaN(l) || Dt({ trial: (R2) => String(l) === n.NAN }), isInfinity: Dt({ trial: (R2) => String(l) }) === n.INFINITY, shouldBeFirstElementIsNothing: !_2 && m(y[0]) };
+    function T(u, ...p2) {
+      let w = p2.length < 1, N2 = u == null;
+      return { noInput: N2, noShouldbe: w, compareTo: !w && p2[0], inputCTOR: !N2 && (u?.constructor || Object.getPrototypeOf(u)?.constructor), isNaN: Number.isNaN(u) || Rt({ trial: (R2) => String(u) === n.NAN }), isInfinity: Rt({ trial: (R2) => String(u) }) === n.INFINITY, shouldBeFirstElementIsNothing: !w && m(p2[0]) };
     }
-    function L2(l, ...y) {
-      let { noInput: _2, noShouldbe: D2, compareTo: R2, inputCTOR: X2, isNaN: Z2, isInfinity: gt, shouldBeFirstElementIsNothing: ne2 } = b(l, ...y);
-      switch (y = y.length && y[0], true) {
-        case ne2:
-          return String(l) === String(R2);
-        case (l?.[Object[G].proxy] && D2):
-          return l[Object[G].proxy];
-        case (l?.[Object[G].proxy] && typeof y == "string"):
-          return l[Object[G].proxy].toLowerCase() === y.toLowerCase();
-        case Z2:
-          return D2 ? n.NAN : String(R2) === String(l);
-        case gt:
-          return D2 ? n.INFINITY : String(R2) === String(l);
-        case _2:
-          return D2 ? String(l) : String(R2) === String(l);
-        case X2 === Boolean:
-          return D2 ? n.BOOLEAN : X2 === y;
+    function v2(u, ...p2) {
+      let { noInput: w, noShouldbe: N2, compareTo: R2, inputCTOR: G2, isNaN: ce2, isInfinity: Y2, shouldBeFirstElementIsNothing: nt } = T(u, ...p2);
+      switch (p2 = p2.length && p2[0], true) {
+        case nt:
+          return String(u) === String(R2);
+        case (u?.[Object[X].proxy] && N2):
+          return u[Object[X].proxy];
+        case (u?.[Object[X].proxy] && typeof p2 == "string"):
+          return u[Object[X].proxy].toLowerCase() === p2.toLowerCase();
+        case ce2:
+          return N2 ? n.NAN : String(R2) === String(u);
+        case Y2:
+          return N2 ? n.INFINITY : String(R2) === String(u);
+        case w:
+          return N2 ? String(u) : String(R2) === String(u);
+        case G2 === Boolean:
+          return N2 ? n.BOOLEAN : G2 === p2;
         default:
-          return T(l, y, D2, g(l, X2));
+          return S2(u, p2, N2, g(u, G2));
       }
     }
-    function g(l, y) {
+    function g(u, p2) {
       switch (true) {
-        case l === 0:
+        case u === 0:
           return Number;
-        case l === "":
+        case u === "":
           return String;
-        case !l:
-          return { name: String(l) };
+        case !u:
+          return { name: String(u) };
         default:
-          return y;
+          return p2;
       }
     }
-    function T(l, y, _2, D2) {
+    function S2(u, p2, w, N2) {
       switch (true) {
-        case (!_2 && y === l || l?.[Object[G].proxy] && y === Proxy):
+        case (!w && p2 === u || u?.[Object[X].proxy] && p2 === Proxy):
           return true;
-        case String(y) === n.NAN:
-          return String(l) === n.NAN;
-        case (l?.[Symbol.toStringTag] && typeof y == "string"):
-          return String(y) === l[Symbol.toStringTag];
+        case String(p2) === n.NAN:
+          return String(u) === n.NAN;
+        case (u?.[Symbol.toStringTag] && typeof p2 == "string"):
+          return String(p2) === u[Symbol.toStringTag];
         default:
-          return y ? A2(l, y, D2) : E2(l, D2);
+          return p2 ? _2(u, p2, N2) : b(u, N2);
       }
     }
-    function E2(l, y) {
-      return (l?.[Symbol.toStringTag] ?? l?.prototype?.[Symbol.toStringTag]) || y?.name || String(y);
+    function b(u, p2) {
+      return (u?.[Symbol.toStringTag] ?? u?.prototype?.[Symbol.toStringTag]) || p2?.name || String(p2);
     }
-    function A2(l, y, _2) {
-      return Dt({ trial: (D2) => l instanceof y }) || y === _2 || y === Object.getPrototypeOf(_2) || `${y?.name}` === _2?.name;
+    function _2(u, p2, w) {
+      return Rt({ trial: (N2) => u instanceof p2 }) || p2 === w || p2 === Object.getPrototypeOf(w) || `${p2?.name}` === w?.name;
     }
-    function h3(l, y) {
-      return function(_2) {
-        let D2 = { get value() {
-          return _2;
+    function y(u, p2) {
+      return function(w) {
+        let N2 = { get value() {
+          return w;
         }, is(...R2) {
-          return l(_2, ...R2);
+          return u(w, ...R2);
         }, get type() {
-          return y(_2);
+          return p2(w);
         } };
-        return Object[Object[G].type] && Object.defineProperties(D2, { [Object[G].type]: { get() {
-          return y(_2);
-        } }, [Object[G].is]: { value(...R2) {
-          return l(_2, ...R2);
-        } } }), Object.freeze(D2);
+        return Object[Object[X].type] && Object.defineProperties(N2, { [Object[X].type]: { get() {
+          return p2(w);
+        } }, [Object[X].is]: { value(...R2) {
+          return u(w, ...R2);
+        } } }), Object.freeze(N2);
       };
     }
     function O3() {
-      let l = (y) => {
+      let u = (p2) => {
       };
-      return function({ trial: y, whenError: _2 = l } = {}) {
+      return function({ trial: p2, whenError: w = u } = {}) {
         try {
-          return y();
-        } catch (D2) {
-          return _2(D2);
+          return p2();
+        } catch (N2) {
+          return w(N2);
         }
       };
     }
-    function m(l, y = false) {
-      let _2 = l == null;
-      return _2 = y ? _2 || p(l, 1 / 0) || p(l, NaN) : _2, _2;
+    function m(u, p2 = false) {
+      let w = u == null;
+      return w = p2 ? w || d(u, 1 / 0) || d(u, NaN) : w, w;
     }
   }
-  function ei() {
+  function Ti() {
     let e = new Intl.Collator("en", { sensitivity: "base" }), t = (i) => typeof i?.constructor == "function" ? i?.name || i?.constructor?.name : typeof i == "string" ? i : typeof i, n = (i) => [null, void 0, 1 / 0, NaN].some((a) => a === i);
     function r(i, a) {
       if (a !== i && (n(i) || a === Number && (Number.isNaN(i) || !Number.isFinite(i)))) return false;
-      let [c, S2] = [t(i), t(a)];
-      return i?.[Object[G].proxy] === a || a === i?.name || e.compare(c, S2) === 0 || e.compare(i.constructor?.name, a?.name) === 0 || i.constructor?.name === a || c === a || e.compare(Object.prototype.toString.call(i), `[object ${S2}]`) === 0;
+      let [l, A2] = [t(i), t(a)];
+      return i?.[Object[X].proxy] === a || a === i?.name || e.compare(l, A2) === 0 || e.compare(i.constructor?.name, a?.name) === 0 || i.constructor?.name === a || l === a || e.compare(Object.prototype.toString.call(i), `[object ${A2}]`) === 0;
     }
-    return function(a, ...c) {
-      if (Array.isArray(c) && c.length > 1) {
-        for (let S2 of c) if (r(a, S2)) return true;
+    return function(a, ...l) {
+      if (Array.isArray(l) && l.length > 1) {
+        for (let A2 of l) if (r(a, A2)) return true;
         return false;
       }
-      return r(a, c?.[0]);
+      return r(a, l?.[0]);
     };
   }
-  var $t = ri();
-  var ni = ai();
-  var mr = { html: "innerHTML", text: "textContent", class: "className" };
-  function ri() {
+  var kt = Ai();
+  var Ei = Oi();
+  var Er = { html: "innerHTML", text: "textContent", class: "className" };
+  function Ai() {
     let e = new Intl.Collator("en", { sensitivity: "base" }), t = (i) => typeof i?.constructor == "function" ? i?.name || i?.constructor?.name : typeof i == "string" ? i : typeof i, n = (i) => [null, void 0, 1 / 0, NaN].some((a) => a === i);
     function r(i, a) {
       if (true === (a !== i && (n(i) || a === Number && (Number.isNaN(i) || !Number.isFinite(i))))) return false;
       {
-        let [c, S2] = [t(i), t(a)];
-        return i?.[Symbol.proxy] === a || a === i?.name || e.compare(c, S2) === 0 || e.compare(i.constructor?.name, a?.name) === 0 || i.constructor?.name === a || c === a || e.compare(Object.prototype.toString.call(i), `[object ${S2}]`) === 0;
+        let [l, A2] = [t(i), t(a)];
+        return i?.[Symbol.proxy] === a || a === i?.name || e.compare(l, A2) === 0 || e.compare(i.constructor?.name, a?.name) === 0 || i.constructor?.name === a || l === a || e.compare(Object.prototype.toString.call(i), `[object ${A2}]`) === 0;
       }
     }
-    return function(a, ...c) {
-      if (Array.isArray(c) && c.length > 1) {
-        for (let S2 of c) if (r(a, S2)) return true;
+    return function(a, ...l) {
+      if (Array.isArray(l) && l.length > 1) {
+        for (let A2 of l) if (r(a, A2)) return true;
         return false;
       }
-      return r(a, c?.[0]);
+      return r(a, l?.[0]);
     };
   }
-  function oi([e, ...t]) {
+  function Si([e, ...t]) {
     return `${e.toUpperCase()}${t.join("")}`;
   }
-  function ii(e) {
+  function _i(e) {
     return e.replace(/[A-Z]/g, (t) => `-${t.toLowerCase()}`).replace(/^-|-$/, "");
   }
-  function si(e) {
-    return $t(e, String) ? e.toLowerCase().split("-").map((t, n) => n && `${oi(t)}` || t).join("") : e;
+  function wi(e) {
+    return kt(e, String) ? e.toLowerCase().split("-").map((t, n) => n && `${Si(t)}` || t).join("") : e;
   }
-  function ai() {
+  function Oi() {
     let e = (t) => {
     };
     return function({ trial: t, whenError: n = e } = {}) {
@@ -256,305 +256,303 @@ var HTMLHelpers = (() => {
       }
     };
   }
-  function ci(e) {
+  function xi(e) {
     return Object.fromEntries(Object.entries(Object.getOwnPropertyDescriptors(e)));
   }
-  function li(e) {
+  function Li(e) {
     if (Object.keys(e).length < 1) return { assignable: {}, specials: [...Array(3)] };
-    let t = ui(e);
+    let t = vi(e);
     return Object.keys(e).forEach((n) => {
       let r = n.toLowerCase();
-      r in mr && (e[mr[r]] = e[n]) && delete e[n];
+      r in Er && (e[Er[r]] = e[n]) && delete e[n];
     }), { assignable: e, specials: t };
   }
-  function ui(e) {
-    if (e = $t(e, Object) && e || void 0, !e) return Array(3);
+  function vi(e) {
+    if (e = kt(e, Object) && e || void 0, !e) return Array(3);
     let t = Object.entries(e.data ?? {}), n = Object.entries(e.attributes ?? {}), r = e.class?.split(/[ ,]/).map((i) => i.trim()).filter((i) => i.length > 1);
     return delete e.data, delete e.attributes, delete e.class, [t, n, r];
   }
-  function fi(e) {
+  function Ni(e) {
     return e?.constructor === Comment ? e?.textContent : String(e);
   }
-  function gn(e) {
+  function Tn(e) {
     return /comment/i.test(e);
   }
-  function yr(e, t) {
-    return !gn(t) && $t(e, String) && /<.*>|&[#|0-9a-z]+[^;];/i.test(e);
+  function wr(e, t) {
+    return !Tn(t) && kt(e, String) && /<.*>|&[#|0-9a-z]+[^;];/i.test(e);
   }
-  function di(e) {
+  function Di(e) {
     return e = e.toLowerCase(), typeof e == "string" && e.length > 0 && /^[a-z]/.test(e) && /^[a-z0-9-]+$/gi.test(e);
   }
-  function mi(e, t, n) {
-    return di(e) && (e in t || !$t(n(e), HTMLUnknownElement));
+  function Ri(e, t, n) {
+    return Di(e) && (e in t || !kt(n(e), HTMLUnknownElement));
   }
-  var pe = Object.create(null, {});
-  var ge = Object.create(null, {});
-  var br = (e) => {
+  var we = Object.create(null, {});
+  var Oe = Object.create(null, {});
+  var Or = (e) => {
     console.error(`tinyDOM error: "${e}" is not a valid HTML tag`);
   };
-  var ut = pi();
-  function pi() {
-    return Object.seal(new Proxy(pe, Tr()));
+  var pt = Ci();
+  function Ci() {
+    return Object.seal(new Proxy(we, xr()));
   }
-  function Tr() {
+  function xr() {
     return { get(e, t) {
       let n = String(t);
       switch (true) {
         case n in e:
           return e[n];
-        case mi(n, ge, he):
-          return pr({ tag: n, key: t });
+        case Ri(n, Oe, xe):
+          return Ar({ tag: n, key: t });
         default:
-          return pr({ tag: n, key: t, isError: true });
+          return Ar({ tag: n, key: t, isError: true });
       }
     }, set(e, t, n) {
-      return t === "setError" && typeof n == "function" && (br = n), true;
+      return t === "setError" && typeof n == "function" && (Or = n), true;
     }, enumerable: false, configurable: false };
   }
-  function pr({ tag: e, key: t, custom: n, debug: r = false, isError: i = false } = {}) {
-    let a = ci(pe);
+  function Ar({ tag: e, key: t, custom: n, debug: r = false, isError: i = false } = {}) {
+    let a = xi(we);
     if (i) return Object.defineProperty(a, e, { get() {
-      return (c) => br(t) ?? "";
-    } }), gr(a, e);
+      return (l) => Or(t) ?? "";
+    } }), Sr(a, e);
     if (e.includes("-")) {
-      let [c, S2] = e.includes("-") ? [e, si(e)] : [ii(e), e];
-      ge[c] = c, ge[S2] = c, n = S2;
+      let [l, A2] = e.includes("-") ? [e, wi(e)] : [_i(e), e];
+      Oe[l] = l, Oe[A2] = l, n = A2;
     }
     return n && Object.defineProperty(a, n, { get() {
-      return hr(e);
+      return _r(e);
     } }), Object.defineProperty(a, e, { get() {
-      return hr(e);
-    } }), gr(a, e);
+      return _r(e);
+    } }), Sr(a, e);
   }
-  function gr(e, t) {
-    return pe = Object.seal(new Proxy(e, Tr())), pe[t];
+  function Sr(e, t) {
+    return we = Object.seal(new Proxy(e, xr())), we[t];
   }
-  function gi(e, t, n) {
-    return t = t?.isJQx && t.node || ($t(t, Number) ? String(t) : t), ni({ trial: (r) => yr(t) ? e.insertAdjacentHTML("beforeend", t) : e.append(t), whenError: (r) => console.info(`${n} not created, reason
+  function Mi(e, t, n) {
+    return t = t?.isJQx && t.node || (kt(t, Number) ? String(t) : t), Ei({ trial: (r) => wr(t) ? e.insertAdjacentHTML("beforeend", t) : e.append(t), whenError: (r) => console.info(`${n} not created, reason
 `, r) });
   }
-  function hi(e, t, ...n) {
-    let r = yi(t, e);
-    return n?.forEach((i) => gi(r, i, e)), r;
+  function Pi(e, t, ...n) {
+    let r = Ii(t, e);
+    return n?.forEach((i) => Mi(r, i, e)), r;
   }
-  function yi(e, t) {
-    switch (e = gn(t) ? fi(e) : e?.isJQx ? e.node : e, true) {
-      case $t(e, String):
-        return he(t, yr(e, t) ? { html: e } : { text: e });
+  function Ii(e, t) {
+    switch (e = Tn(t) ? Ni(e) : e?.isJQx ? e.node : e, true) {
+      case kt(e, String):
+        return xe(t, wr(e, t) ? { html: e } : { text: e });
       case e instanceof Node:
-        return bi(t, e);
+        return Fi(t, e);
       default:
-        return he(t, e);
+        return xe(t, e);
     }
   }
-  function bi(e, t) {
-    let n = he(e);
+  function Fi(e, t) {
+    let n = xe(e);
     return n.append(t), n;
   }
-  function Ti(e, t) {
+  function Hi(e, t) {
     let [n, r, i] = e;
-    n?.length && n.forEach(([a, c]) => t.dataset[a] = c), r?.length && r.forEach(([a, c]) => t.setAttribute(a, c)), i?.forEach((a) => t.classList.add(a));
+    n?.length && n.forEach(([a, l]) => t.dataset[a] = l), r?.length && r.forEach(([a, l]) => t.setAttribute(a, l)), i?.forEach((a) => t.classList.add(a));
   }
-  function he(e, t) {
+  function xe(e, t) {
     t = t || {};
-    let { assignable: n, specials: r } = li(t), i = Object.assign(gn(e) ? new Comment() : document.createElement(e), n);
-    return Ti(r, i), i;
+    let { assignable: n, specials: r } = Li(t), i = Object.assign(Tn(e) ? new Comment() : document.createElement(e), n);
+    return Hi(r, i), i;
   }
-  function hr(e) {
-    return e = ge[e] ?? e, (t, ...n) => hi(e, t, ...n);
+  function _r(e) {
+    return e = Oe[e] ?? e, (t, ...n) => Pi(e, t, ...n);
   }
-  var Qt = Ei;
-  function Ei({ styleSheet: e, createWithId: t } = {}) {
-    let { tryParseAtOrNestedRules: n, ruleExists: r, checkParams: i, sheet: a, removeRules: c, consider: S2, currentSheetID: b } = Ai({ styleSheet: e, createWithId: t });
-    function L2(h3, O3) {
-      if (h3 && O3.removeProperties) {
-        Object.keys(O3.removeProperties).forEach((m) => h3.style.removeProperty(Er(m)));
+  var Zt = $i;
+  function $i({ styleSheet: e, createWithId: t } = {}) {
+    let { tryParseAtOrNestedRules: n, ruleExists: r, checkParams: i, sheet: a, removeRules: l, consider: A2, currentSheetID: T } = zi({ styleSheet: e, createWithId: t });
+    function v2(y, O3) {
+      if (y && O3.removeProperties) {
+        Object.keys(O3.removeProperties).forEach((m) => y.style.removeProperty(Lr(m)));
         return;
       }
-      Object.entries(O3).forEach(([m, l]) => {
-        m = Er(m.trim()), l = l.trim();
-        let y;
-        if (/!important/.test(l) && (l = l.slice(0, l.indexOf("!important")).trim(), y = "important"), !CSS.supports(m, l)) return console.error(`StylingFactory ${b} error: '${m}' with value '${l}' not supported (yet)`);
-        Ar(() => h3.style.setProperty(m, l, y), `StylingFactory ${b} (setRule4Selector) failed`);
+      Object.entries(O3).forEach(([m, u]) => {
+        m = Lr(m.trim()), u = u.trim();
+        let p2;
+        if (/!important/.test(u) && (u = u.slice(0, u.indexOf("!important")).trim(), p2 = "important"), !CSS.supports(m, u)) return console.error(`StylingFactory ${T} error: '${m}' with value '${u}' not supported (yet)`);
+        vr(() => y.style.setProperty(m, u, p2), `StylingFactory ${T} (setRule4Selector) failed`);
       });
     }
-    function g(h3, O3, m = a) {
-      if (h3 = h3?.trim?.(), !p(h3, String) || !h3.length || /[;,]$/g.test(h3)) return console.error(`StylingFactory ${b} (setRules): [${h3 || "[no selector given]"}] is not a valid selector`);
-      if (O3.removeRule) return c(h3);
-      let l = r(h3, true), y = l || m.cssRules[m.insertRule(`${h3} {}`, m.cssRules.length || 0)];
-      return S2(() => L2(y, O3), h3, l);
+    function g(y, O3, m = a) {
+      if (y = y?.trim?.(), !d(y, String) || !y.length || /[;,]$/g.test(y)) return console.error(`StylingFactory ${T} (setRules): [${y || "[no selector given]"}] is not a valid selector`);
+      if (O3.removeRule) return l(y);
+      let u = r(y, true), p2 = u || m.cssRules[m.insertRule(`${y} {}`, m.cssRules.length || 0)];
+      return A2(() => v2(p2, O3), y, u);
     }
-    function T(h3) {
-      let O3 = h3.trim().split(/{/, 2), m = O3.shift().trim();
-      if (!p(m, String) || !m?.trim()?.length) return console.error(`StylingFactory ${b} (doParse): no (valid) selector could be extracted from rule ${hn(h3)}`);
-      let l = Di(O3.shift());
-      return Ar(() => g(m, l), `StylingFactory ${b} (setRules) failed`);
+    function S2(y) {
+      let O3 = y.trim().split(/{/, 2), m = O3.shift().trim();
+      if (!d(m, String) || !m?.trim()?.length) return console.error(`StylingFactory ${T} (doParse): no (valid) selector could be extracted from rule ${En(y)}`);
+      let u = Qi(O3.shift());
+      return vr(() => g(m, u), `StylingFactory ${T} (setRules) failed`);
     }
-    function E2(h3) {
-      let O3 = n(h3);
-      return O3.done ? O3.existing : T(h3);
+    function b(y) {
+      let O3 = n(y);
+      return O3.done ? O3.existing : S2(y);
     }
-    function A2(h3, O3) {
-      return h3.trim().startsWith("@media") ? E2(Si(h3, O3)) : g(h3, O3);
+    function _2(y, O3) {
+      return y.trim().startsWith("@media") ? b(ki(y, O3)) : g(y, O3);
     }
-    return function(h3, O3 = {}) {
-      return i(h3, O3) && (Object.keys(O3).length ? A2(h3, O3) : E2(h3));
+    return function(y, O3 = {}) {
+      return i(y, O3) && (Object.keys(O3).length ? _2(y, O3) : b(y));
     };
   }
-  function Ai({ styleSheet: e, createWithId: t }) {
+  function zi({ styleSheet: e, createWithId: t }) {
     let n = "Note: The rule or some of its properties may not be supported by your browser (yet)", r = `for style#${t}`;
     e = t ? i(t) : e;
-    function i(E2) {
-      let A2 = document.querySelector(`#${E2}`)?.sheet;
-      if (A2) return A2;
-      let h3 = Object.assign(document.createElement("style"), { id: E2 });
-      return document.head.insertAdjacentElement("beforeend", h3), h3.sheet;
+    function i(b) {
+      let _2 = document.querySelector(`#${b}`)?.sheet;
+      if (_2) return _2;
+      let y = Object.assign(document.createElement("style"), { id: b });
+      return document.head.insertAdjacentElement("beforeend", y), y.sheet;
     }
-    function a(E2) {
-      return console.error(`StylingFactory ${r} [rule: ${E2}]
+    function a(b) {
+      return console.error(`StylingFactory ${r} [rule: ${b}]
     => @charset, @namespace and @import are not supported here`), { done: true };
     }
-    function c(E2, A2) {
-      return [...e.rules].find((h3) => A2 ? Sr(h3.selectorText || "", E2) : Oi`${wi(E2)}${[..."gim"]}`.test(h3.cssText));
+    function l(b, _2) {
+      return [...e.rules].find((y) => _2 ? Nr(y.selectorText || "", b) : Bi`${ji(b)}${[..."gim"]}`.test(y.cssText));
     }
-    function S2(E2) {
-      return /^@charset|@import|namespace/i.test(E2.trim()) ? a(E2) : E2.match(/}/g)?.length > 1 ? { existing: g(E2, 1), done: true } : { done: false };
+    function A2(b) {
+      return /^@charset|@import|namespace/i.test(b.trim()) ? a(b) : b.match(/}/g)?.length > 1 ? { existing: g(b, 1), done: true } : { done: false };
     }
-    function b(E2) {
-      let A2 = [...e.cssRules].reduce((O3, m, l) => Sr(m.selectorText || "", E2) && O3.concat(l) || O3, []), h3 = A2.length;
-      return A2.forEach((O3) => e.deleteRule(O3)), h3 > 0 ? console.info(`\u2714 Removed ${h3} instance${h3 > 1 ? "s" : ""} of selector ${E2} from ${r.slice(4)}`) : console.info(`\u2714 Remove rule: selector ${E2} does not exist in ${r.slice(4)}`);
+    function T(b) {
+      let _2 = [...e.cssRules].reduce((O3, m, u) => Nr(m.selectorText || "", b) && O3.concat(u) || O3, []), y = _2.length;
+      return _2.forEach((O3) => e.deleteRule(O3)), y > 0 ? console.info(`\u2714 Removed ${y} instance${y > 1 ? "s" : ""} of selector ${b} from ${r.slice(4)}`) : console.info(`\u2714 Remove rule: selector ${b} does not exist in ${r.slice(4)}`);
     }
-    function L2(E2, A2) {
-      return E2 && p(E2, String) && E2.trim().length > 0 && p(A2, Object) || (console.error(`StylingFactory ${r} called with invalid parameters`), false);
+    function v2(b, _2) {
+      return b && d(b, String) && b.trim().length > 0 && d(_2, Object) || (console.error(`StylingFactory ${r} called with invalid parameters`), false);
     }
-    function g(E2) {
-      E2 = E2.trim();
-      let A2 = E2.slice(0, E2.indexOf("{")).trim(), h3 = !!c(A2);
+    function g(b) {
+      b = b.trim();
+      let _2 = b.slice(0, b.indexOf("{")).trim(), y = !!l(_2);
       try {
-        return e.insertRule(`${E2}`, e.cssRules.length), h3;
+        return e.insertRule(`${b}`, e.cssRules.length), y;
       } catch (O3) {
         return console.error(`StylingFactory ${r} (tryParse) ${O3.name} Error:
 ${O3.message}
-Rule: ${hn(E2)}
-${n}`), h3;
+Rule: ${En(b)}
+${n}`), y;
       }
     }
-    function T(E2, A2, h3) {
+    function S2(b, _2, y) {
       try {
-        return E2(), h3;
+        return b(), y;
       } catch (O3) {
         return console.error(`StylingFactory ${r} (tryAddOrModify) ${O3.name} Error:
 ${O3.message}
-Rule: ${hn(A2)}
-${n}`), h3;
+Rule: ${En(_2)}
+${n}`), y;
       }
     }
-    return { sheet: e, removeRules: b, tryParseAtOrNestedRules: S2, ruleExists: c, checkParams: L2, tryParse: g, consider: T, currentSheetID: r };
+    return { sheet: e, removeRules: T, tryParseAtOrNestedRules: A2, ruleExists: l, checkParams: v2, tryParse: g, consider: S2, currentSheetID: r };
   }
-  function Si(e, t) {
-    return `${e.trim()} ${Object.entries(t).map(([n, r]) => `${n}: { ${_i(r)}`)}`;
+  function ki(e, t) {
+    return `${e.trim()} ${Object.entries(t).map(([n, r]) => `${n}: { ${Ui(r)}`)}`;
   }
-  function hn(e) {
+  function En(e) {
     let t = (e || "NO RULE").trim().slice(0, 50).replace(/\n/g, "\\n").replace(/\s{2,}/g, " ");
     return e.length > t.length ? `${t.trim()}...truncated` : t;
   }
-  function _i(e) {
+  function Ui(e) {
     return Object.entries(e).map(([t, n]) => `${t}: ${n.trim()}`).join(`;
 `);
   }
-  function wi(e) {
+  function ji(e) {
     return e.replace(/([*\[\]()-+{}.$?\\])/g, (t) => `\\${t}`);
   }
-  function Oi(e, ...t) {
+  function Bi(e, ...t) {
     let n = t.length && Array.isArray(t.slice(-1)) ? t.pop().join("") : "";
     return new RegExp((t.length && e.raw.reduce((r, i, a) => r.concat(t[a - 1] || "").concat(i), "") || e.raw.join("")).split(`
 `).map((r) => r.replace(/\s|\/\/.*$/g, "").trim().replace(/(@s!)/g, " ")).join(""), n);
   }
-  function Er(e) {
+  function Lr(e) {
     return e.replace(/[A-Z]/g, (t) => `-${t.toLowerCase()}`).replace(/[^--]^-|-$/, "");
   }
-  function Ar(e, t) {
+  function vr(e, t) {
     try {
       return e();
     } catch (n) {
       console.error(`${t || "an error occured"}: ${n.message}`);
     }
   }
-  function xi(e) {
+  function Wi(e) {
     return e.replace(/\/\*.+?\*\//gm, "").replace(/[}{\r\n]/g, "").replace(/(data:.+?);/g, (t, n) => `${n}\\3b`).split(";").map((t) => t.trim()).join(`;
 `).replaceAll("\\3b", ";").split(`
 `);
   }
-  function Li(e) {
+  function Ji(e) {
     return e.reduce((t, n) => {
       let [r, i] = [n.slice(0, n.indexOf(":")).trim(), n.slice(n.indexOf(":") + 1).trim().replace(/;$|;.+(?=\/*).+\/$/, "")];
       return r && i ? { ...t, [r]: i } : t;
     }, {});
   }
-  function Di(e) {
-    return Li(xi(e));
+  function Qi(e) {
+    return Ji(Wi(e));
   }
-  function Sr(e, t) {
+  function Nr(e, t) {
     return e?.replace("::", ":") === t?.replace("::", ":");
   }
-  function Ni(e, t) {
+  function Gi(e, t) {
     this.v = e, this.k = t;
   }
-  function _r(e, t) {
+  function Dr(e, t) {
     (t == null || t > e.length) && (t = e.length);
     for (var n = 0, r = Array(t); n < t; n++) r[n] = e[n];
     return r;
   }
-  function Ri(e) {
-    if (Array.isArray(e)) return e;
-  }
-  function vi(e, t) {
+  function Yi(e, t) {
     var n = e == null ? null : typeof Symbol < "u" && e[Symbol.iterator] || e["@@iterator"];
+    if (Array.isArray(e) && (n == null || n === (typeof Symbol < "u" && [][Symbol.iterator]) || n === []["@@iterator"])) return e;
     if (n != null) {
-      var r, i, a, c, S2 = [], b = true, L2 = false;
+      var r, i, a, l, A2 = [], T = true, v2 = false;
       try {
         if (a = (n = n.call(e)).next, t === 0) {
           if (Object(n) !== n) return;
-          b = false;
-        } else for (; !(b = (r = a.call(n)).done) && (S2.push(r.value), S2.length !== t); b = true) ;
+          T = false;
+        } else for (; !(T = (r = a.call(n)).done) && (A2.push(r.value), A2.length !== t); T = true) ;
       } catch (g) {
-        L2 = true, i = g;
+        v2 = true, i = g;
       } finally {
         try {
-          if (!b && n.return != null && (c = n.return(), Object(c) !== c)) return;
+          if (!T && n.return != null && (l = n.return(), Object(l) !== l)) return;
         } finally {
-          if (L2) throw i;
+          if (v2) throw i;
         }
       }
-      return S2;
+      return A2;
     }
   }
-  function Pi() {
+  function Vi() {
     throw new TypeError(`Invalid attempt to destructure non-iterable instance.
 In order to be iterable, non-array objects must have a [Symbol.iterator]() method.`);
   }
-  function Ci(e, t) {
-    return Ri(e) || vi(e, t) || Mi(e, t) || Pi();
+  function Xi(e, t) {
+    return Yi(e, t) || Zi(e, t) || Vi();
   }
-  function Mi(e, t) {
+  function Zi(e, t) {
     if (e) {
-      if (typeof e == "string") return _r(e, t);
+      if (typeof e == "string") return Dr(e, t);
       var n = {}.toString.call(e).slice(8, -1);
-      return n === "Object" && e.constructor && (n = e.constructor.name), n === "Map" || n === "Set" ? Array.from(e) : n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n) ? _r(e, t) : void 0;
+      return n === "Object" && e.constructor && (n = e.constructor.name), n === "Map" || n === "Set" ? Array.from(e) : n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n) ? Dr(e, t) : void 0;
     }
   }
-  function ye(e) {
+  function Le(e) {
     var t, n;
-    function r(a, c) {
+    function r(a, l) {
       try {
-        var S2 = e[a](c), b = S2.value, L2 = b instanceof Ni;
-        Promise.resolve(L2 ? b.v : b).then(function(g) {
-          if (L2) {
-            var T = a === "return" && b.k ? a : "next";
-            if (!b.k || g.done) return r(T, g);
-            g = e[T](g).value;
+        var A2 = e[a](l), T = A2.value, v2 = T instanceof Gi;
+        Promise.resolve(v2 ? T.v : T).then(function(g) {
+          if (v2) {
+            var S2 = a === "return" && T.k ? a : "next";
+            if (!T.k || g.done) return r(S2, g);
+            g = e[S2](g).value;
           }
-          i(!!S2.done, g);
+          i(!!A2.done, g);
         }, function(g) {
           r("throw", g);
         });
@@ -562,173 +560,177 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         i(2, g);
       }
     }
-    function i(a, c) {
-      a === 2 ? t.reject(c) : t.resolve({ value: c, done: a }), (t = t.next) ? r(t.key, t.arg) : n = null;
+    function i(a, l) {
+      a === 2 ? t.reject(l) : t.resolve({ value: l, done: a }), (t = t.next) ? r(t.key, t.arg) : n = null;
     }
-    this._invoke = function(a, c) {
-      return new Promise(function(S2, b) {
-        var L2 = { key: a, arg: c, resolve: S2, reject: b, next: null };
-        n ? n = n.next = L2 : (t = n = L2, r(a, c));
+    this._invoke = function(a, l) {
+      return new Promise(function(A2, T) {
+        var v2 = { key: a, arg: l, resolve: A2, reject: T, next: null };
+        n ? n = n.next = v2 : (t = n = v2, r(a, l));
       });
     }, typeof e.return != "function" && (this.return = void 0);
   }
-  ye.prototype[typeof Symbol == "function" && Symbol.asyncIterator || "@@asyncIterator"] = function() {
+  Le.prototype[typeof Symbol == "function" && Symbol.asyncIterator || "@@asyncIterator"] = function() {
     return this;
-  }, ye.prototype.next = function(e) {
+  }, Le.prototype.next = function(e) {
     return this._invoke("next", e);
-  }, ye.prototype.throw = function(e) {
+  }, Le.prototype.throw = function(e) {
     return this._invoke("throw", e);
-  }, ye.prototype.return = function(e) {
+  }, Le.prototype.return = function(e) {
     return this._invoke("return", e);
   };
-  var Fr = Object.entries;
-  var Ii = Object.keys;
-  var wr = Object.setPrototypeOf;
-  var Fi = Object.isFrozen;
-  var Hr = Object.getPrototypeOf;
-  var $r = Object.getOwnPropertyDescriptor;
-  var J = Object.freeze;
-  var k = Object.seal;
-  var Tt = Object.create;
-  var zr = typeof Reflect < "u" && Reflect;
-  var Ee = zr.apply;
-  var Ln = zr.construct;
-  J || (J = function(t) {
+  var Gr = Object.entries;
+  var Ki = Object.keys;
+  var Rr = Object.setPrototypeOf;
+  var qi = Object.isFrozen;
+  var Yr = Object.getPrototypeOf;
+  var Vr = Object.getOwnPropertyDescriptor;
+  var W = Object.freeze;
+  var $ = Object.seal;
+  var At = Object.create;
+  var Xr = typeof Reflect < "u" && Reflect;
+  var Ne = Xr.apply;
+  var Rn = Xr.construct;
+  W || (W = function(t) {
     return t;
   });
-  k || (k = function(t) {
+  $ || ($ = function(t) {
     return t;
   });
-  Ee || (Ee = function(t, n) {
+  Ne || (Ne = function(t, n) {
     for (var r = arguments.length, i = new Array(r > 2 ? r - 2 : 0), a = 2; a < r; a++) i[a - 2] = arguments[a];
     return t.apply(n, i);
   });
-  Ln || (Ln = function(t) {
+  Rn || (Rn = function(t) {
     for (var n = arguments.length, r = new Array(n > 1 ? n - 1 : 0), i = 1; i < n; i++) r[i - 1] = arguments[i];
     return new t(...r);
   });
-  var ft = C(Array.prototype.forEach);
-  var Hi = C(Array.prototype.lastIndexOf);
-  var Or = C(Array.prototype.pop);
-  var Gt = C(Array.prototype.push);
-  var $i = C(Array.prototype.slice);
-  var zi = C(Array.prototype.splice);
-  var zt = Array.isArray;
-  var yn = jr(Set);
-  var bn = C(Set.prototype.add);
-  var Yt = C(Set.prototype.has);
-  var Nt = C(String.prototype.toLowerCase);
-  var Tn = C(String.prototype.toString);
-  var ji = C(String.prototype.match);
-  var be = C(String.prototype.replace);
-  var En = C(String.prototype.indexOf);
-  var ki = C(String.prototype.trim);
-  var Ui = C(Number.prototype.toString);
-  var Wi = C(Boolean.prototype.toString);
-  var xr = typeof BigInt > "u" ? null : C(BigInt.prototype.toString);
-  var Lr = typeof Symbol > "u" ? null : C(Symbol.prototype.toString);
-  var Y = C(Object.prototype.hasOwnProperty);
-  var Vt = C(Object.prototype.toString);
-  var Bi = RegExp.prototype.test;
+  var K = I(Array.prototype.forEach);
+  var ts = I(Array.prototype.lastIndexOf);
+  var Cr = I(Array.prototype.pop);
+  var Kt = I(Array.prototype.push);
+  var Mr = I(Array.prototype.slice);
+  var es = I(Array.prototype.splice);
+  var Ut = Array.isArray;
+  var An = Cn(Set);
+  var Sn = I(Set.prototype.add);
+  var qt = I(Set.prototype.has);
+  var ns = I(Set.prototype.delete);
+  var rs = Cn(Map);
+  var Pr = I(Map.prototype.get);
+  var Ir = I(Map.prototype.set);
+  var gt = I(String.prototype.toLowerCase);
+  var _n = I(String.prototype.toString);
+  var os = I(String.prototype.match);
+  var te = I(String.prototype.replace);
+  var wn = I(String.prototype.indexOf);
+  var is = I(String.prototype.trim);
+  var ss = I(Number.prototype.toString);
+  var as = I(Boolean.prototype.toString);
+  var Fr = typeof BigInt > "u" ? null : I(BigInt.prototype.toString);
+  var Hr = typeof Symbol > "u" ? null : I(Symbol.prototype.toString);
+  var Z = I(Object.prototype.hasOwnProperty);
+  var ee = I(Object.prototype.toString);
+  var cs = RegExp.prototype.test;
   var B = function(t, n) {
-    return t instanceof RegExp && (t.lastIndex = 0), Ee(Bi, t, [n]);
+    return t instanceof RegExp && (t.lastIndex = 0), Ne(cs, t, [n]);
   };
-  var dt = jr(TypeError);
-  function C(e) {
+  var ct = Cn(TypeError);
+  function I(e) {
     return function(t) {
       for (var n = arguments.length, r = new Array(n > 1 ? n - 1 : 0), i = 1; i < n; i++) r[i - 1] = arguments[i];
-      return Ee(e, t, r);
+      return Ne(e, t, r);
     };
   }
-  function jr(e) {
+  function Cn(e) {
     return function() {
       for (var t = arguments.length, n = new Array(t), r = 0; r < t; r++) n[r] = arguments[r];
-      return Ln(e, n);
+      return Rn(e, n);
     };
   }
-  function P(e, t) {
-    let n = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : Nt;
-    if (wr && wr(e, null), !zt(t)) return e;
+  function C(e, t) {
+    let n = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : gt;
+    if (Rr && Rr(e, null), !Ut(t)) return e;
     let r = t.length;
     for (; r--; ) {
       let i = t[r];
       if (typeof i == "string") {
         let a = n(i);
-        a !== i && (Fi(t) || (t[r] = a), i = a);
+        a !== i && (qi(t) || (t[r] = a), i = a);
       }
       e[i] = true;
     }
     return e;
   }
-  function Ji(e) {
-    for (let t = 0; t < e.length; t++) Y(e, t) || (e[t] = null);
+  function ls(e) {
+    for (let t = 0; t < e.length; t++) Z(e, t) || (e[t] = null);
     return e;
   }
-  function Ae(e) {
-    let t = Tt(null);
-    for (let r of Fr(e)) {
-      var n = Ci(r, 2);
+  function De(e) {
+    let t = At(null);
+    for (let r of Gr(e)) {
+      var n = Xi(r, 2);
       let i = n[0], a = n[1];
-      Y(e, i) && (zt(a) ? t[i] = Ji(a) : a && typeof a == "object" && a.constructor === Object ? t[i] = Ae(a) : t[i] = a);
+      Z(e, i) && (Ut(a) ? t[i] = ls(a) : a && typeof a == "object" && a.constructor === Object ? t[i] = De(a) : t[i] = a);
     }
     return t;
   }
-  function Xt(e) {
-    let t = Tt(null), n = Ii(e), r = n.length;
+  function ne(e) {
+    let t = At(null), n = Ki(e), r = n.length;
     for (; r--; ) t[n[r]] = e[n[r]];
     return t;
   }
-  function Qi(e) {
+  function us(e) {
     switch (typeof e) {
       case "string":
         return e;
       case "number":
-        return Ui(e);
+        return ss(e);
       case "boolean":
-        return Wi(e);
+        return as(e);
       case "bigint":
-        return xr ? xr(e) : "0";
+        return Fr ? Fr(e) : "0";
       case "symbol":
-        return Lr ? Lr(e) : "Symbol()";
+        return Hr ? Hr(e) : "Symbol()";
       case "undefined":
-        return Vt(e);
+        return ee(e);
       case "function":
       case "object": {
-        if (e === null) return Vt(e);
-        let t = e, n = tt(t, "toString");
+        if (e === null) return ee(e);
+        let t = e, n = et(t, "toString");
         if (typeof n == "function") {
           let r = n(t);
-          return typeof r == "string" ? r : Vt(r);
+          return typeof r == "string" ? r : ee(r);
         }
-        return Vt(e);
+        return ee(e);
       }
       default:
-        return Vt(e);
+        return ee(e);
     }
   }
-  function tt(e, t) {
+  function et(e, t) {
     for (; e !== null; ) {
-      let r = $r(e, t);
+      let r = Vr(e, t);
       if (r) {
-        if (r.get) return C(r.get);
-        if (typeof r.value == "function") return C(r.value);
+        if (r.get) return I(r.get);
+        if (typeof r.value == "function") return I(r.value);
       }
-      e = Hr(e);
+      e = Yr(e);
     }
     function n() {
       return null;
     }
     return n;
   }
-  function Gi(e, t) {
+  function fs(e, t) {
     for (; e !== null; ) {
-      let n = $r(e, t);
-      if (n) return n.get ? C(n.get) : null;
-      e = Hr(e);
+      let n = Vr(e, t);
+      if (n) return n.get ? I(n.get) : null;
+      e = Yr(e);
     }
     return null;
   }
-  function Yi(e) {
+  function ds(e) {
     if (!e) return false;
     try {
       return B(e, ""), true;
@@ -736,510 +738,577 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       return false;
     }
   }
-  var Dr = J(["a", "abbr", "acronym", "address", "area", "article", "aside", "audio", "b", "bdi", "bdo", "big", "blink", "blockquote", "body", "br", "button", "canvas", "caption", "center", "cite", "code", "col", "colgroup", "content", "data", "datalist", "dd", "decorator", "del", "details", "dfn", "dialog", "dir", "div", "dl", "dt", "element", "em", "fieldset", "figcaption", "figure", "font", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header", "hgroup", "hr", "html", "i", "img", "input", "ins", "kbd", "label", "legend", "li", "main", "map", "mark", "marquee", "menu", "menuitem", "meter", "nav", "nobr", "ol", "optgroup", "option", "output", "p", "picture", "pre", "progress", "q", "rp", "rt", "ruby", "s", "samp", "search", "section", "select", "shadow", "slot", "small", "source", "spacer", "span", "strike", "strong", "style", "sub", "summary", "sup", "table", "tbody", "td", "template", "textarea", "tfoot", "th", "thead", "time", "tr", "track", "tt", "u", "ul", "var", "video", "wbr"]);
-  var An = J(["svg", "a", "altglyph", "altglyphdef", "altglyphitem", "animatecolor", "animatemotion", "animatetransform", "circle", "clippath", "defs", "desc", "ellipse", "filter", "font", "g", "glyph", "glyphref", "hkern", "image", "line", "lineargradient", "marker", "mask", "metadata", "mpath", "path", "pattern", "polygon", "polyline", "radialgradient", "rect", "stop", "style", "switch", "symbol", "text", "textpath", "title", "tref", "tspan", "view", "vkern"]);
-  var Sn = J(["feBlend", "feColorMatrix", "feComponentTransfer", "feComposite", "feConvolveMatrix", "feDiffuseLighting", "feDisplacementMap", "feDistantLight", "feDropShadow", "feFlood", "feFuncA", "feFuncB", "feFuncG", "feFuncR", "feGaussianBlur", "feImage", "feMerge", "feMergeNode", "feMorphology", "feOffset", "fePointLight", "feSpecularLighting", "feSpotLight", "feTile", "feTurbulence"]);
-  var Vi = J(["animate", "color-profile", "cursor", "discard", "font-face", "font-face-format", "font-face-name", "font-face-src", "font-face-uri", "foreignobject", "hatch", "hatchpath", "mesh", "meshgradient", "meshpatch", "meshrow", "missing-glyph", "script", "set", "solidcolor", "unknown", "use"]);
-  var _n = J(["math", "menclose", "merror", "mfenced", "mfrac", "mglyph", "mi", "mlabeledtr", "mmultiscripts", "mn", "mo", "mover", "mpadded", "mphantom", "mroot", "mrow", "ms", "mspace", "msqrt", "mstyle", "msub", "msup", "msubsup", "mtable", "mtd", "mtext", "mtr", "munder", "munderover", "mprescripts"]);
-  var Xi = J(["maction", "maligngroup", "malignmark", "mlongdiv", "mscarries", "mscarry", "msgroup", "mstack", "msline", "msrow", "semantics", "annotation", "annotation-xml", "mprescripts", "none"]);
-  var Nr = J(["#text"]);
-  var Rr = J(["accept", "action", "align", "alt", "autocapitalize", "autocomplete", "autopictureinpicture", "autoplay", "background", "bgcolor", "border", "capture", "cellpadding", "cellspacing", "checked", "cite", "class", "clear", "color", "cols", "colspan", "command", "commandfor", "controls", "controlslist", "coords", "crossorigin", "datetime", "decoding", "default", "dir", "disabled", "disablepictureinpicture", "disableremoteplayback", "download", "draggable", "enctype", "enterkeyhint", "exportparts", "face", "for", "headers", "height", "hidden", "high", "href", "hreflang", "id", "inert", "inputmode", "integrity", "ismap", "kind", "label", "lang", "list", "loading", "loop", "low", "max", "maxlength", "media", "method", "min", "minlength", "multiple", "muted", "name", "nonce", "noshade", "novalidate", "nowrap", "open", "optimum", "part", "pattern", "placeholder", "playsinline", "popover", "popovertarget", "popovertargetaction", "poster", "preload", "pubdate", "radiogroup", "readonly", "rel", "required", "rev", "reversed", "role", "rows", "rowspan", "spellcheck", "scope", "selected", "shape", "size", "sizes", "slot", "span", "srclang", "start", "src", "srcset", "step", "style", "summary", "tabindex", "title", "translate", "type", "usemap", "valign", "value", "width", "wrap", "xmlns"]);
-  var wn = J(["accent-height", "accumulate", "additive", "alignment-baseline", "amplitude", "ascent", "attributename", "attributetype", "azimuth", "basefrequency", "baseline-shift", "begin", "bias", "by", "class", "clip", "clippathunits", "clip-path", "clip-rule", "color", "color-interpolation", "color-interpolation-filters", "color-profile", "color-rendering", "cx", "cy", "d", "dx", "dy", "diffuseconstant", "direction", "display", "divisor", "dominant-baseline", "dur", "edgemode", "elevation", "end", "exponent", "fill", "fill-opacity", "fill-rule", "filter", "filterunits", "flood-color", "flood-opacity", "font-family", "font-size", "font-size-adjust", "font-stretch", "font-style", "font-variant", "font-weight", "fx", "fy", "g1", "g2", "glyph-name", "glyphref", "gradientunits", "gradienttransform", "height", "href", "id", "image-rendering", "in", "in2", "intercept", "k", "k1", "k2", "k3", "k4", "kerning", "keypoints", "keysplines", "keytimes", "lang", "lengthadjust", "letter-spacing", "kernelmatrix", "kernelunitlength", "lighting-color", "local", "marker-end", "marker-mid", "marker-start", "markerheight", "markerunits", "markerwidth", "maskcontentunits", "maskunits", "max", "mask", "mask-type", "media", "method", "mode", "min", "name", "numoctaves", "offset", "operator", "opacity", "order", "orient", "orientation", "origin", "overflow", "paint-order", "path", "pathlength", "patterncontentunits", "patterntransform", "patternunits", "pointer-events", "points", "preservealpha", "preserveaspectratio", "primitiveunits", "r", "rx", "ry", "radius", "refx", "refy", "repeatcount", "repeatdur", "restart", "result", "rotate", "scale", "seed", "shape-rendering", "slope", "specularconstant", "specularexponent", "spreadmethod", "startoffset", "stddeviation", "stitchtiles", "stop-color", "stop-opacity", "stroke-dasharray", "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-opacity", "stroke", "stroke-width", "style", "surfacescale", "systemlanguage", "tabindex", "tablevalues", "targetx", "targety", "transform", "transform-origin", "text-anchor", "text-decoration", "text-orientation", "text-rendering", "textlength", "type", "u1", "u2", "unicode", "values", "vector-effect", "viewbox", "visibility", "version", "vert-adv-y", "vert-origin-x", "vert-origin-y", "width", "word-spacing", "wrap", "writing-mode", "xchannelselector", "ychannelselector", "x", "x1", "x2", "xmlns", "y", "y1", "y2", "z", "zoomandpan"]);
-  var vr = J(["accent", "accentunder", "align", "bevelled", "close", "columnalign", "columnlines", "columnspacing", "columnspan", "denomalign", "depth", "dir", "display", "displaystyle", "encoding", "fence", "frame", "height", "href", "id", "largeop", "length", "linethickness", "lquote", "lspace", "mathbackground", "mathcolor", "mathsize", "mathvariant", "maxsize", "minsize", "movablelimits", "notation", "numalign", "open", "rowalign", "rowlines", "rowspacing", "rowspan", "rspace", "rquote", "scriptlevel", "scriptminsize", "scriptsizemultiplier", "selection", "separator", "separators", "stretchy", "subscriptshift", "supscriptshift", "symmetric", "voffset", "width", "xmlns"]);
-  var Te = J(["xlink:href", "xml:id", "xlink:title", "xml:space", "xmlns:xlink"]);
-  var Zi = k(/{{[\w\W]*|^[\w\W]*}}/g);
-  var Ki = k(/<%[\w\W]*|^[\w\W]*%>/g);
-  var qi = k(/\${[\w\W]*/g);
-  var ts = k(/{{|}}|\${|<%|%>|&lt;%|%&gt;/);
-  var es = k(/^data-[\-\w.\u00B7-\uFFFF]+$/);
-  var ns = k(/^aria-[\-\w]+$/);
-  var Pr = k(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i);
-  var rs = k(/^(?:\w+script|data):/i);
-  var os = k(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g);
-  var is = k(/^html$/i);
-  var ss = k(/^[a-z][.\w]*(-[.\w]+)+$/i);
-  var On = k(/<[/\w!]/g);
-  var Cr = k(/<[/\w]/g);
-  var as = k(/<\/no(script|embed|frames)/i);
-  var Mr = k(/\/>/i);
-  var cs = k(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i);
-  var ls = k(/^[\r\n\t ]+/);
-  var j = { element: 1, text: 3, processingInstruction: 7, comment: 8, document: 9, documentFragment: 11 };
-  var us = J(P({}, ["style", "script", "xmp", "iframe", "noembed", "noframes", "plaintext", "noscript"]));
-  var fs = function() {
+  var $r = W(["a", "abbr", "acronym", "address", "area", "article", "aside", "audio", "b", "bdi", "bdo", "big", "blink", "blockquote", "body", "br", "button", "canvas", "caption", "center", "cite", "code", "col", "colgroup", "content", "data", "datalist", "dd", "decorator", "del", "details", "dfn", "dialog", "dir", "div", "dl", "dt", "element", "em", "fieldset", "figcaption", "figure", "font", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header", "hgroup", "hr", "html", "i", "img", "input", "ins", "kbd", "label", "legend", "li", "main", "map", "mark", "marquee", "menu", "menuitem", "meter", "nav", "nobr", "ol", "optgroup", "option", "output", "p", "picture", "pre", "progress", "q", "rp", "rt", "ruby", "s", "samp", "search", "section", "select", "shadow", "slot", "small", "source", "spacer", "span", "strike", "strong", "style", "sub", "summary", "sup", "table", "tbody", "td", "template", "textarea", "tfoot", "th", "thead", "time", "tr", "track", "tt", "u", "ul", "var", "video", "wbr"]);
+  var On = W(["svg", "a", "altglyph", "altglyphdef", "altglyphitem", "animatecolor", "animatemotion", "animatetransform", "circle", "clippath", "defs", "desc", "ellipse", "filter", "font", "g", "glyph", "glyphref", "hkern", "image", "line", "lineargradient", "marker", "mask", "metadata", "mpath", "path", "pattern", "polygon", "polyline", "radialgradient", "rect", "stop", "style", "switch", "symbol", "text", "textpath", "title", "tref", "tspan", "view", "vkern"]);
+  var xn = W(["feBlend", "feColorMatrix", "feComponentTransfer", "feComposite", "feConvolveMatrix", "feDiffuseLighting", "feDisplacementMap", "feDistantLight", "feDropShadow", "feFlood", "feFuncA", "feFuncB", "feFuncG", "feFuncR", "feGaussianBlur", "feImage", "feMerge", "feMergeNode", "feMorphology", "feOffset", "fePointLight", "feSpecularLighting", "feSpotLight", "feTile", "feTurbulence"]);
+  var ms = W(["animate", "color-profile", "cursor", "discard", "font-face", "font-face-format", "font-face-name", "font-face-src", "font-face-uri", "foreignobject", "hatch", "hatchpath", "mesh", "meshgradient", "meshpatch", "meshrow", "missing-glyph", "script", "set", "solidcolor", "unknown", "use"]);
+  var Ln = W(["math", "menclose", "merror", "mfenced", "mfrac", "mglyph", "mi", "mlabeledtr", "mmultiscripts", "mn", "mo", "mover", "mpadded", "mphantom", "mroot", "mrow", "ms", "mspace", "msqrt", "mstyle", "msub", "msup", "msubsup", "mtable", "mtd", "mtext", "mtr", "munder", "munderover", "mprescripts"]);
+  var ps = W(["maction", "maligngroup", "malignmark", "mlongdiv", "mscarries", "mscarry", "msgroup", "mstack", "msline", "msrow", "semantics", "annotation", "annotation-xml", "mprescripts", "none"]);
+  var zr = W(["#text"]);
+  var kr = W(["accept", "action", "align", "alt", "autocapitalize", "autocomplete", "autopictureinpicture", "autoplay", "background", "bgcolor", "border", "capture", "cellpadding", "cellspacing", "checked", "cite", "class", "clear", "color", "cols", "colspan", "command", "commandfor", "controls", "controlslist", "coords", "crossorigin", "datetime", "decoding", "default", "dir", "disabled", "disablepictureinpicture", "disableremoteplayback", "download", "draggable", "enctype", "enterkeyhint", "exportparts", "face", "for", "headers", "height", "hidden", "high", "href", "hreflang", "id", "inert", "inputmode", "integrity", "ismap", "kind", "label", "lang", "list", "loading", "loop", "low", "max", "maxlength", "media", "method", "min", "minlength", "multiple", "muted", "name", "nonce", "noshade", "novalidate", "nowrap", "open", "optimum", "part", "pattern", "placeholder", "playsinline", "popover", "popovertarget", "popovertargetaction", "poster", "preload", "pubdate", "radiogroup", "readonly", "rel", "required", "rev", "reversed", "role", "rows", "rowspan", "spellcheck", "scope", "selected", "shape", "size", "sizes", "slot", "span", "srclang", "start", "src", "srcset", "step", "style", "summary", "tabindex", "title", "translate", "type", "usemap", "valign", "value", "width", "wrap", "xmlns"]);
+  var vn = W(["accent-height", "accumulate", "additive", "alignment-baseline", "amplitude", "ascent", "attributename", "attributetype", "azimuth", "basefrequency", "baseline-shift", "begin", "bias", "by", "class", "clip", "clippathunits", "clip-path", "clip-rule", "color", "color-interpolation", "color-interpolation-filters", "color-profile", "color-rendering", "cx", "cy", "d", "dx", "dy", "diffuseconstant", "direction", "display", "divisor", "dominant-baseline", "dur", "edgemode", "elevation", "end", "exponent", "fill", "fill-opacity", "fill-rule", "filter", "filterunits", "flood-color", "flood-opacity", "font-family", "font-size", "font-size-adjust", "font-stretch", "font-style", "font-variant", "font-weight", "fx", "fy", "g1", "g2", "glyph-name", "glyphref", "gradientunits", "gradienttransform", "height", "href", "id", "image-rendering", "in", "in2", "intercept", "k", "k1", "k2", "k3", "k4", "kerning", "keypoints", "keysplines", "keytimes", "lang", "lengthadjust", "letter-spacing", "kernelmatrix", "kernelunitlength", "lighting-color", "local", "marker-end", "marker-mid", "marker-start", "markerheight", "markerunits", "markerwidth", "maskcontentunits", "maskunits", "max", "mask", "mask-type", "media", "method", "mode", "min", "name", "numoctaves", "offset", "operator", "opacity", "order", "orient", "orientation", "origin", "overflow", "paint-order", "path", "pathlength", "patterncontentunits", "patterntransform", "patternunits", "pointer-events", "points", "preservealpha", "preserveaspectratio", "primitiveunits", "r", "rx", "ry", "radius", "refx", "refy", "repeatcount", "repeatdur", "restart", "result", "rotate", "scale", "seed", "shape-rendering", "slope", "specularconstant", "specularexponent", "spreadmethod", "startoffset", "stddeviation", "stitchtiles", "stop-color", "stop-opacity", "stroke-dasharray", "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-opacity", "stroke", "stroke-width", "style", "surfacescale", "systemlanguage", "tabindex", "tablevalues", "targetx", "targety", "transform", "transform-origin", "text-anchor", "text-decoration", "text-orientation", "text-rendering", "textlength", "type", "u1", "u2", "unicode", "values", "vector-effect", "viewbox", "visibility", "version", "vert-adv-y", "vert-origin-x", "vert-origin-y", "width", "word-spacing", "wrap", "writing-mode", "xchannelselector", "ychannelselector", "x", "x1", "x2", "xmlns", "y", "y1", "y2", "z", "zoomandpan"]);
+  var Ur = W(["accent", "accentunder", "align", "bevelled", "close", "columnalign", "columnlines", "columnspacing", "columnspan", "denomalign", "depth", "dir", "display", "displaystyle", "encoding", "fence", "frame", "height", "href", "id", "largeop", "length", "linethickness", "lquote", "lspace", "mathbackground", "mathcolor", "mathsize", "mathvariant", "maxsize", "minsize", "movablelimits", "notation", "numalign", "open", "rowalign", "rowlines", "rowspacing", "rowspan", "rspace", "rquote", "scriptlevel", "scriptminsize", "scriptsizemultiplier", "selection", "separator", "separators", "stretchy", "subscriptshift", "supscriptshift", "symmetric", "voffset", "width", "xmlns"]);
+  var ve = W(["xlink:href", "xml:id", "xlink:title", "xml:space", "xmlns:xlink"]);
+  var gs = $(/{{[\w\W]*|^[\w\W]*}}/g);
+  var hs = $(/<%[\w\W]*|^[\w\W]*%>/g);
+  var ys = $(/\${[\w\W]*/g);
+  var jr = $(/{{|}}|\${|<%|%>/);
+  var bs = $(/[^\t\n\f\r ]/);
+  var Br = $(/\u0000/g);
+  var Ts = $(/^data-[\-\w.\u00B7-\uFFFF]+$/);
+  var Es = $(/^aria-[\-\w]+$/);
+  var Wr = $(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i);
+  var As = $(/^(?:\w+script|data):/i);
+  var Ss = $(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g);
+  var _s = $(/^html$/i);
+  var ws = $(/^[a-z][.\w]*(-[.\w]+)+$/i);
+  var Nn = $(/<[/\w!]/g);
+  var Os = $(/<[/\w]/g);
+  var xs = $(/<[/\w]|^-?>|--!?>|<!-$/g);
+  var Ls = $(/<\/no(script|embed|frames)/i);
+  var Jr = $(/\/>/i);
+  var vs = $(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i);
+  var Ns = $(/^[\r\n\t ]+/);
+  var P = { element: 1, text: 3, processingInstruction: 7, comment: 8, document: 9, documentFragment: 11 };
+  var Ds = W(C({}, ["style", "script", "xmp", "iframe", "noembed", "noframes", "plaintext", "noscript"]));
+  var Rs = W(C({}, ["textarea", "title"]));
+  var Cs = W(C({}, ["area", "base", "basefont", "bgsound", "br", "col", "embed", "frame", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr"]));
+  var Ms = function() {
     return typeof window > "u" ? null : window;
   };
-  var ds = function(t, n) {
+  var Ps = function(t, n) {
     if (typeof t != "object" || typeof t.createPolicy != "function") return null;
     let r = null, i = "data-tt-policy-suffix";
     n && n.hasAttribute(i) && (r = n.getAttribute(i));
     let a = "dompurify" + (r ? "#" + r : "");
     try {
-      return t.createPolicy(a, { createHTML(c) {
-        return c;
-      }, createScriptURL(c) {
-        return c;
+      return t.createPolicy(a, { createHTML(l) {
+        return l;
+      }, createScriptURL(l) {
+        return l;
       } });
     } catch {
       return console.warn("TrustedTypes policy " + a + " could not be created."), null;
     }
   };
-  var Ir = function() {
+  var Qr = function() {
     return { afterSanitizeAttributes: [], afterSanitizeElements: [], afterSanitizeShadowDOM: [], beforeSanitizeAttributes: [], beforeSanitizeElements: [], beforeSanitizeShadowDOM: [], uponSanitizeAttribute: [], uponSanitizeElement: [], uponSanitizeShadowNode: [] };
   };
-  var bt = function(t, n, r, i) {
-    return Y(t, n) && zt(t[n]) ? P(i.base ? Xt(i.base) : {}, t[n], i.transform) : r;
+  var Et = function(t, n, r, i) {
+    return Z(t, n) && Ut(t[n]) ? C(i.base ? ne(i.base) : {}, t[n], i.transform) : r;
   };
-  var xn = function(t, n, r) {
-    let i = Y(t, n) ? t[n] : void 0;
-    return i && typeof i == "object" ? Ae(i) : r;
+  var Dn = function(t, n, r) {
+    let i = Z(t, n) ? t[n] : void 0;
+    return i && typeof i == "object" ? De(i) : r;
   };
-  function kr() {
-    let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : fs(), t = (f2) => kr(f2);
-    if (t.version = "3.4.18", t.removed = [], !e || !e.document || e.document.nodeType !== j.document || !e.Element) return t.isSupported = false, t;
-    let n = e.document, r = n, i = r.currentScript, a = e.HTMLTemplateElement, c = e.Node, S2 = e.Element, b = e.NodeFilter, L2 = e.DOMParser, g = e.trustedTypes, T = S2.prototype, E2 = tt(T, "cloneNode"), A2 = tt(T, "remove"), h3 = tt(T, "removeAttributeNode"), O3 = tt(T, "nextSibling"), m = tt(T, "childNodes"), l = tt(T, "parentNode"), y = tt(T, "shadowRoot"), _2 = tt(T, "attributes"), D2 = c && c.prototype ? tt(c.prototype, "nodeType") : null, R2 = c && c.prototype ? tt(c.prototype, "nodeName") : null, X2 = c && c.prototype ? tt(c.prototype, "ownerDocument") : null, Z2 = function(o) {
-      return D2 ? D2(o) : o.nodeType;
-    }, gt = function(o) {
-      return R2 ? R2(o) : o.nodeName;
-    }, ne2 = Gi(T, "namespaceURI"), ke2 = function(o) {
-      return ne2 ? ne2(o) : o.namespaceURI;
+  function Zr() {
+    let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : Ms(), t = (h3) => Zr(h3);
+    if (t.version = "3.5.1", t.removed = [], !e || !e.document || e.document.nodeType !== P.document || !e.Element) return t.isSupported = false, t;
+    let n = e.document, r = n, i = r.currentScript, a = e.HTMLTemplateElement, l = e.Node, A2 = e.Element, T = e.NodeFilter, v2 = e.DOMParser, g = e.MutationObserver, S2 = e.trustedTypes, b = A2.prototype, _2 = et(b, "remove"), y = et(b, "removeChild"), O3 = et(b, "removeAttributeNode"), m = et(b, "nextSibling"), u = et(b, "childNodes"), p2 = et(b, "parentNode"), w = et(b, "shadowRoot"), N2 = et(b, "attributes"), R2 = l && l.prototype ? et(l.prototype, "nodeType") : null, G2 = l && l.prototype ? et(l.prototype, "nodeName") : null, ce2 = l && l.prototype ? et(l.prototype, "ownerDocument") : null, Y2 = function(o) {
+      return R2 ? R2(o) : o.nodeType;
+    }, nt = function(o) {
+      return G2 ? G2(o) : o.nodeName;
+    }, jn = fs(b, "namespaceURI"), le2 = function(o) {
+      return jn ? jn(o) : o.namespaceURI;
+    }, So = function(o) {
+      return Y2(o) === P.element ? N2(o) : null;
     };
     if (typeof a == "function") {
-      let f2 = n.createElement("template");
-      f2.content && f2.content.ownerDocument && (n = f2.content.ownerDocument);
+      let h3 = n.createElement("template");
+      h3.content && h3.content.ownerDocument && (n = h3.content.ownerDocument);
     }
-    let K2, _t = "", Ue2, Hn = false, kt = 0, $n = function() {
-      if (kt > 0) throw dt('A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the "DOMPurify and Trusted Types" section of the README.');
-    }, Ut = function(o) {
-      $n(), kt++;
+    let tt, Ot = "", Xe, Bn = false, Bt = 0, Wn = function() {
+      if (Bt > 0) throw ct('A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the "DOMPurify and Trusted Types" section of the README.');
+    }, Wt = function(o) {
+      Wn(), Bt++;
       try {
-        return K2.createHTML(o);
+        return tt.createHTML(o);
       } finally {
-        kt--;
+        Bt--;
       }
-    }, zn = function(o) {
-      return K2 && Xe ? Ut(o) : o;
-    }, fo = function(o) {
-      $n(), kt++;
+    }, Jn = function(o) {
+      return tt && rn ? Wt(o) : o;
+    }, _o = function(o) {
+      Wn(), Bt++;
       try {
-        return K2.createScriptURL(o);
+        return tt.createScriptURL(o);
       } finally {
-        kt--;
+        Bt--;
       }
-    }, mo = function() {
-      return Hn || (Ue2 = ds(g, i), Hn = true), Ue2;
-    }, re2 = n, We2 = re2.implementation, po = re2.createNodeIterator, go = re2.createDocumentFragment, ho = re2.getElementsByTagName, yo = r.importNode, I2 = Ir();
-    t.isSupported = typeof Fr == "function" && typeof l == "function" && We2 && We2.createHTMLDocument !== void 0;
-    let bo = Zi, To = Ki, Eo = qi, Ao = es, So = ns, _o = rs, wo = os, Oo = ss, jn = Pr, F2 = null, Be2 = P({}, [...Dr, ...An, ...Sn, ..._n, ...Nr]), H2 = null, Je = P({}, [...Rr, ...wn, ...vr, ...Te]), rt = null, Wt = null, kn = null, ht = Object.seal(Tt(null, { tagCheck: { writable: true, configurable: false, enumerable: true, value: null }, attributeCheck: { writable: true, configurable: false, enumerable: true, value: null } })), Un = true, Qe2 = true, Wn = false, Ge2 = true, ct = false, wt = true, Ot = false, Ye2 = false, oe2 = null, ie2 = null, Ve2 = false, Pt = false, se2 = false, Xe = false, Bn = true, Jn = false, Qn = "user-content-", Ze2 = true, Ke = false, xt = null, Ct = false, Lt = null, Gn = P({}, ["annotation-xml", "audio", "colgroup", "desc", "foreignobject", "head", "iframe", "math", "mi", "mn", "mo", "ms", "mtext", "noembed", "noframes", "noscript", "plaintext", "script", "selectedcontent", "style", "svg", "template", "thead", "title", "video", "xmp"]), Yn = null, Vn = P({}, ["audio", "video", "img", "source", "image", "track"]), Xn = null, Zn = P({}, ["alt", "class", "for", "id", "label", "name", "pattern", "placeholder", "role", "summary", "title", "value", "style", "xmlns"]), ae2 = "http://www.w3.org/1998/Math/MathML", ce2 = "http://www.w3.org/2000/svg", ot = "http://www.w3.org/1999/xhtml", Mt = ot, qe2 = false, Kn = null, xo = P({}, [ae2, ce2, ot], Tn), Lo = J(P({}, ["mi", "mo", "mn", "ms", "mtext"])), tn = null, Do = J(P({}, ["annotation-xml"])), en = null, No = J(Tt(null)), Ro = P({}, ["title", "style", "font", "a", "script"]), Bt = null, vo = ["application/xhtml+xml", "text/html"], Po = "text/html", z2 = null, le2 = null, Co = n.createElement("form"), qn = function(o) {
+    }, wo = function() {
+      return Bn || (Xe = Ps(S2, i), Bn = true), Xe;
+    }, ue2 = n, Ze2 = ue2.implementation, Oo = ue2.createNodeIterator, xo = ue2.createDocumentFragment, Lo = ue2.getElementsByTagName, vo = r.importNode, j2 = Qr();
+    t.isSupported = typeof Gr == "function" && typeof p2 == "function" && Ze2 && Ze2.createHTMLDocument !== void 0;
+    let No = gs, Do = hs, Ro = ys, Co = Ts, Mo = Es, Po = As, Io = Ss, Fo = ws, Qn = Wr, F2 = null, Ke = C({}, [...$r, ...On, ...xn, ...Ln, ...zr]), H2 = null, qe2 = C({}, [...kr, ...vn, ...Ur, ...ve]), ot = null, Jt = null, Gn = null, bt = Object.seal(At(null, { tagCheck: { writable: true, configurable: false, enumerable: true, value: null }, attributeCheck: { writable: true, configurable: false, enumerable: true, value: null } })), Yn = true, tn = true, Vn = false, en = true, ft = false, xt = true, Lt = false, fe2 = false, de2 = null, me2 = null, nn = false, Pt = false, pe2 = false, rn = false, Xn = true, Zn = false, Kn = "user-content-", on = true, sn = false, dt = null, vt = null, It = false, Nt = null, qn = C({}, ["annotation-xml", "audio", "colgroup", "desc", "foreignobject", "head", "iframe", "math", "mi", "mn", "mo", "ms", "mtext", "noembed", "noframes", "noscript", "plaintext", "script", "selectedcontent", "style", "svg", "template", "thead", "title", "video", "xmp"]), tr = null, er = C({}, ["audio", "video", "img", "source", "image", "track"]), nr = null, rr = C({}, ["alt", "class", "for", "id", "label", "name", "pattern", "placeholder", "role", "summary", "title", "value", "style", "xmlns"]), ge2 = "http://www.w3.org/1998/Math/MathML", he2 = "http://www.w3.org/2000/svg", rt = "http://www.w3.org/1999/xhtml", Ft = rt, an = false, or = null, Ho = C({}, [ge2, he2, rt], _n), $o = W(C({}, ["mi", "mo", "mn", "ms", "mtext"])), cn = null, zo = W(C({}, ["annotation-xml"])), ln = null, ko = W(At(null)), Uo = C({}, ["title", "style", "font", "a", "script"]), Ht = null, jo = ["application/xhtml+xml", "text/html"], Bo = "text/html", k2 = null, Qt = null, ye2 = null, Wo = n.createElement("form"), ir = function(o) {
       return o instanceof RegExp || o instanceof Function;
-    }, nn = function() {
+    }, be2 = function() {
       let o = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-      (!o || typeof o != "object") && (o = {}), o = Ae(o), Bt = vo.indexOf(o.PARSER_MEDIA_TYPE) === -1 ? Po : o.PARSER_MEDIA_TYPE, z2 = Bt === "application/xhtml+xml" ? Tn : Nt, F2 = bt(o, "ALLOWED_TAGS", Be2, { transform: z2 }), H2 = bt(o, "ALLOWED_ATTR", Je, { transform: z2 }), Kn = bt(o, "ALLOWED_NAMESPACES", xo, { transform: Tn }), Xn = bt(o, "ADD_URI_SAFE_ATTR", Zn, { transform: z2, base: Zn }), Yn = bt(o, "ADD_DATA_URI_TAGS", Vn, { transform: z2, base: Vn }), Lt = bt(o, "FORBID_CONTENTS", Gn, { transform: z2 }), Wt = bt(o, "FORBID_TAGS", Tt(null), { transform: z2 }), kn = bt(o, "FORBID_ATTR", Tt(null), { transform: z2 }), Ct = Y(o, "USE_PROFILES") ? o.USE_PROFILES && typeof o.USE_PROFILES == "object" ? Ae(o.USE_PROFILES) : o.USE_PROFILES : false, Un = o.ALLOW_ARIA_ATTR !== false, Qe2 = o.ALLOW_DATA_ATTR !== false, Wn = o.ALLOW_UNKNOWN_PROTOCOLS || false, Ge2 = o.ALLOW_SELF_CLOSE_IN_ATTR !== false, ct = o.SAFE_FOR_TEMPLATES || false, wt = o.SAFE_FOR_XML !== false, Ot = o.WHOLE_DOCUMENT || false, Pt = o.RETURN_DOM || false, se2 = o.RETURN_DOM_FRAGMENT || false, Xe = o.RETURN_TRUSTED_TYPE || false, Ve2 = o.FORCE_BODY || false, Bn = o.SANITIZE_DOM !== false, Jn = o.SANITIZE_NAMED_PROPS || false, Ze2 = o.KEEP_CONTENT !== false, Ke = o.IN_PLACE || false, jn = Yi(o.ALLOWED_URI_REGEXP) ? o.ALLOWED_URI_REGEXP : Pr, Mt = typeof o.NAMESPACE == "string" ? o.NAMESPACE : ot, tn = xn(o, "MATHML_TEXT_INTEGRATION_POINTS", Lo), en = xn(o, "HTML_INTEGRATION_POINTS", Do);
-      let s = xn(o, "CUSTOM_ELEMENT_HANDLING", No);
-      if (rt = Tt(null), Y(s, "tagNameCheck") && qn(s.tagNameCheck) && (rt.tagNameCheck = s.tagNameCheck), Y(s, "attributeNameCheck") && qn(s.attributeNameCheck) && (rt.attributeNameCheck = s.attributeNameCheck), Y(s, "allowCustomizedBuiltInElements") && typeof s.allowCustomizedBuiltInElements == "boolean" && (rt.allowCustomizedBuiltInElements = s.allowCustomizedBuiltInElements), k(rt), ct && (Qe2 = false), se2 && (Pt = true), Ct && ((Y(o, "ALLOWED_TAGS") || Y(o, "ALLOWED_ATTR")) && typeof console < "u" && typeof console.warn == "function" && console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together."), F2 = P({}, Nr), H2 = Tt(null), Ct.html === true && (P(F2, Dr), P(H2, Rr)), Ct.svg === true && (P(F2, An), P(H2, wn), P(H2, Te)), Ct.svgFilters === true && (P(F2, Sn), P(H2, wn), P(H2, Te)), Ct.mathMl === true && (P(F2, _n), P(H2, vr), P(H2, Te))), ht.tagCheck = null, ht.attributeCheck = null, Y(o, "ADD_TAGS") && (typeof o.ADD_TAGS == "function" ? ht.tagCheck = o.ADD_TAGS : zt(o.ADD_TAGS) && (F2 === Be2 && (F2 = Xt(F2)), P(F2, o.ADD_TAGS, z2))), Y(o, "ADD_ATTR") && (typeof o.ADD_ATTR == "function" ? ht.attributeCheck = o.ADD_ATTR : zt(o.ADD_ATTR) && (H2 === Je && (H2 = Xt(H2)), P(H2, o.ADD_ATTR, z2))), Y(o, "ADD_FORBID_CONTENTS") && zt(o.ADD_FORBID_CONTENTS) && (Lt === Gn && (Lt = Xt(Lt)), P(Lt, o.ADD_FORBID_CONTENTS, z2)), Ze2 && (F2["#text"] = true), Ot && P(F2, ["html", "head", "body"]), F2.table && (F2.tbody = true, delete Wt.tbody), o.TRUSTED_TYPES_POLICY) {
-        if (typeof o.TRUSTED_TYPES_POLICY.createHTML != "function") throw dt('TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.');
-        if (typeof o.TRUSTED_TYPES_POLICY.createScriptURL != "function") throw dt('TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.');
-        let u = K2;
-        K2 = o.TRUSTED_TYPES_POLICY;
+      (!o || typeof o != "object") && (o = {}), o = De(o), Ht = jo.indexOf(o.PARSER_MEDIA_TYPE) === -1 ? Bo : o.PARSER_MEDIA_TYPE, k2 = Ht === "application/xhtml+xml" ? _n : gt, F2 = Et(o, "ALLOWED_TAGS", Ke, { transform: k2 }), H2 = Et(o, "ALLOWED_ATTR", qe2, { transform: k2 }), or = Et(o, "ALLOWED_NAMESPACES", Ho, { transform: _n }), nr = Et(o, "ADD_URI_SAFE_ATTR", rr, { transform: k2, base: rr }), tr = Et(o, "ADD_DATA_URI_TAGS", er, { transform: k2, base: er }), Nt = Et(o, "FORBID_CONTENTS", qn, { transform: k2 }), Jt = Et(o, "FORBID_TAGS", At(null), { transform: k2 }), Gn = Et(o, "FORBID_ATTR", At(null), { transform: k2 }), It = Z(o, "USE_PROFILES") ? o.USE_PROFILES && typeof o.USE_PROFILES == "object" ? De(o.USE_PROFILES) : o.USE_PROFILES : false, Yn = o.ALLOW_ARIA_ATTR !== false, tn = o.ALLOW_DATA_ATTR !== false, Vn = o.ALLOW_UNKNOWN_PROTOCOLS || false, en = o.ALLOW_SELF_CLOSE_IN_ATTR !== false, ft = o.SAFE_FOR_TEMPLATES || false, xt = o.SAFE_FOR_XML !== false, Lt = o.WHOLE_DOCUMENT || false, Pt = o.RETURN_DOM || false, pe2 = o.RETURN_DOM_FRAGMENT || false, rn = o.RETURN_TRUSTED_TYPE || false, nn = o.FORCE_BODY || false, Xn = o.SANITIZE_DOM !== false, Zn = o.SANITIZE_NAMED_PROPS || false, on = o.KEEP_CONTENT !== false, sn = o.IN_PLACE || false, Qn = ds(o.ALLOWED_URI_REGEXP) ? o.ALLOWED_URI_REGEXP : Wr, Ft = typeof o.NAMESPACE == "string" ? o.NAMESPACE : rt, cn = Dn(o, "MATHML_TEXT_INTEGRATION_POINTS", $o), ln = Dn(o, "HTML_INTEGRATION_POINTS", zo);
+      let s = Dn(o, "CUSTOM_ELEMENT_HANDLING", ko);
+      if (ot = At(null), Z(s, "tagNameCheck") && ir(s.tagNameCheck) && (ot.tagNameCheck = s.tagNameCheck), Z(s, "attributeNameCheck") && ir(s.attributeNameCheck) && (ot.attributeNameCheck = s.attributeNameCheck), Z(s, "allowCustomizedBuiltInElements") && typeof s.allowCustomizedBuiltInElements == "boolean" && (ot.allowCustomizedBuiltInElements = s.allowCustomizedBuiltInElements), $(ot), ft && (tn = false), pe2 && (Pt = true), It && ((Z(o, "ALLOWED_TAGS") || Z(o, "ALLOWED_ATTR")) && typeof console < "u" && typeof console.warn == "function" && console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together."), F2 = C({}, zr), H2 = At(null), It.html === true && (C(F2, $r), C(H2, kr)), It.svg === true && (C(F2, On), C(H2, vn), C(H2, ve)), It.svgFilters === true && (C(F2, xn), C(H2, vn), C(H2, ve)), It.mathMl === true && (C(F2, Ln), C(H2, Ur), C(H2, ve))), bt.tagCheck = null, bt.attributeCheck = null, Z(o, "ADD_TAGS") && (typeof o.ADD_TAGS == "function" ? bt.tagCheck = o.ADD_TAGS : Ut(o.ADD_TAGS) && (F2 === Ke && (F2 = ne(F2)), C(F2, o.ADD_TAGS, k2))), Z(o, "ADD_ATTR") && (typeof o.ADD_ATTR == "function" ? bt.attributeCheck = o.ADD_ATTR : Ut(o.ADD_ATTR) && (H2 === qe2 && (H2 = ne(H2)), C(H2, o.ADD_ATTR, k2))), Z(o, "ADD_FORBID_CONTENTS") && Ut(o.ADD_FORBID_CONTENTS) && (Nt === qn && (Nt = ne(Nt)), C(Nt, o.ADD_FORBID_CONTENTS, k2)), on && (F2["#text"] = true), Lt && C(F2, ["html", "head", "body"]), F2.table && (F2.tbody = true, delete Jt.tbody), o.TRUSTED_TYPES_POLICY) {
+        if (typeof o.TRUSTED_TYPES_POLICY.createHTML != "function") throw ct('TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.');
+        if (typeof o.TRUSTED_TYPES_POLICY.createScriptURL != "function") throw ct('TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.');
+        let c = tt;
+        tt = o.TRUSTED_TYPES_POLICY;
         try {
-          _t = Ut("");
-        } catch (d) {
-          throw K2 = u, d;
+          Ot = Wt("");
+        } catch (f2) {
+          throw tt = c, f2;
         }
-      } else o.TRUSTED_TYPES_POLICY === null ? (K2 = void 0, _t = "") : (K2 === void 0 && (K2 = mo()), K2 && typeof _t == "string" && (_t = Ut("")));
-      le2 = J(o);
-    }, tr = P({}, [...An, ...Sn, ...Vi]), er = P({}, [..._n, ...Xi]), Mo = function(o, s, u) {
-      return s === ot ? o === "svg" : s === ae2 ? o === "svg" && (u === "annotation-xml" || tn[u]) : !!tr[o];
-    }, Io = function(o, s, u) {
-      return s === ot ? o === "math" : s === ce2 ? o === "math" && en[u] : !!er[o];
-    }, Fo = function(o, s, u) {
-      return s === ce2 && !en[u] || s === ae2 && !tn[u] ? false : !er[o] && (Ro[o] || !tr[o]);
-    }, Ho = function(o) {
-      let s = ke2(o), u = Nt(gt(o)), d = l(o), w = Mt, x2 = "template";
-      return d && Z2(d) === j.element && (w = ke2(d), x2 = Nt(gt(d))), Kn[s] ? s === ce2 ? Mo(u, w, x2) : s === ae2 ? Io(u, w, x2) : s === ot ? Fo(u, w, x2) : Bt === "application/xhtml+xml" : false;
-    }, yt = function(o) {
-      Gt(t.removed, { element: o });
+      } else o.TRUSTED_TYPES_POLICY === null ? (tt = void 0, Ot = "") : (tt === void 0 && (tt = wo()), tt && typeof Ot == "string" && (Ot = Wt("")));
+      Qt = W(o);
+    }, sr = C({}, [...On, ...xn, ...ms]), ar = C({}, [...Ln, ...ps]), Jo = function(o, s, c) {
+      return s === rt ? o === "svg" : s === ge2 ? o === "svg" && (c === "annotation-xml" || cn[c]) : !!sr[o];
+    }, Qo = function(o, s, c) {
+      return s === rt ? o === "math" : s === he2 ? o === "math" && ln[c] : !!ar[o];
+    }, Go = function(o, s, c) {
+      return s === he2 && !ln[c] || s === ge2 && !cn[c] ? false : !ar[o] && (Uo[o] || !sr[o]);
+    }, Yo = function(o) {
+      let s = le2(o), c = gt(nt(o)), f2 = p2(o), E2 = Ft, x2 = "template";
+      return f2 && Y2(f2) === P.element && (E2 = le2(f2), x2 = gt(nt(f2))), or[s] ? s === he2 ? Jo(c, E2, x2) : s === ge2 ? Qo(c, E2, x2) : s === rt ? Go(c, E2, x2) : Ht === "application/xhtml+xml" : false;
+    }, Tt = function(o) {
+      Kt(t.removed, { element: o }), fr(o);
       try {
-        l(o).removeChild(o);
+        p2(o).removeChild(o);
       } catch {
-        if (A2(o), !l(o)) throw dt("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
+        if (_2(o), !p2(o)) throw ct("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
       }
-    }, nr = function(o, s, u) {
+    }, cr = function(o, s, c) {
       try {
-        h3(o, s);
+        O3(o, s);
       } catch {
         try {
-          o.removeAttribute(u);
+          o.removeAttribute(c);
         } catch {
         }
       }
-    }, rn = function(o) {
-      an(o);
-      let s = m(o);
-      s && ft($i(s), (u) => {
+    }, Vo = function(o) {
+      Gt(o);
+      let s = u(o);
+      s && K(Mr(s), (c) => {
         try {
-          A2(u);
+          y(o, c);
         } catch {
         }
-      }), Z2(o) === j.element && on(o, false);
-    }, It = function(o, s, u) {
-      if (!u) try {
-        u = s.getAttributeNode(o);
+      }), Y2(o) === P.element && un(o, false);
+    }, $t = function(o, s, c) {
+      if (!c) try {
+        c = s.getAttributeNode(o);
       } catch {
-        u = null;
+        c = null;
       }
-      if (Gt(t.removed, { attribute: u || null, from: s }), u) nr(s, u, o);
+      if (Kt(t.removed, { attribute: c || null, from: s }), c) cr(s, c, o);
       else try {
         s.removeAttribute(o);
       } catch {
       }
-      if (o === "is") if (Pt || se2) try {
-        yt(s);
+      if (o === "is") if (Pt || pe2) try {
+        Tt(s);
       } catch {
       }
       else try {
         s.setAttribute(o, "");
       } catch {
       }
-    }, on = function(o, s) {
-      let u = _2(o);
-      if (u) for (let d = u.length - 1; d >= 0; --d) {
-        let w = u[d], x2 = w && w.name;
-        typeof x2 == "string" && !(s && H2[z2(x2)]) && nr(o, w, x2);
+    }, un = function(o, s) {
+      let c = N2(o);
+      if (c) for (let f2 = c.length - 1; f2 >= 0; --f2) {
+        let E2 = c[f2], x2 = E2 && E2.name;
+        typeof x2 == "string" && !(s && H2[k2(x2)]) && cr(o, E2, x2);
       }
-    }, sn = function(o, s) {
-      let u = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : false, d = [o];
-      for (; d.length > 0; ) {
-        let w = d.pop();
-        if (s(w) === false) continue;
-        if (u && Z2(w) === j.element) {
-          let N2 = y(w);
-          Ft(N2) && d.push(N2);
+    }, fn = function(o, s) {
+      let c = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : false, f2 = [o];
+      for (; f2.length > 0; ) {
+        let E2 = f2.pop();
+        if (s(E2) === false) continue;
+        if (c && Y2(E2) === P.element) {
+          let L2 = w(E2);
+          zt(L2) && f2.push(L2);
         }
-        let x2 = m(w);
-        if (x2) for (let N2 = x2.length - 1; N2 >= 0; --N2) d.push(x2[N2]);
+        let x2 = u(E2);
+        if (x2) for (let L2 = x2.length - 1; L2 >= 0; --L2) f2.push(x2[L2]);
       }
-    }, an = function(o) {
-      sn(o, (s) => {
-        Z2(s) === j.element && on(s, true);
+    }, Gt = function(o) {
+      fn(o, (s) => {
+        Y2(s) === P.element && un(s, true);
       });
-    }, cn = function(o) {
+    }, dn = function(o) {
       let s = [];
-      return sn(o, (u) => {
-        s.push(u);
+      return fn(o, (c) => {
+        s.push(c);
       }, true), s;
-    }, $o = function(o, s) {
-      let u = yn();
-      ft(cn(o), (d) => {
-        Z2(d) === j.element && bn(u, d);
-      }), ft(s, (d) => {
-        Z2(d) === j.element && !Yt(u, d) && on(d, true);
+    }, Xo = function(o) {
+      let s = null;
+      return g && K(o, (c) => {
+        Y2(c) === P.element && k2(nt(c)) === "selectedcontent" && (s = s || new g(() => {
+        }), s.observe(c, { childList: true }));
+      }), s;
+    }, Zo = function(o) {
+      K(o.takeRecords(), (s) => {
+        K(s.addedNodes, Gt), K(s.removedNodes, Gt);
+      }), o.disconnect();
+    }, Ko = function(o, s) {
+      let c = An();
+      K(dn(o), (f2) => {
+        Y2(f2) === P.element && Sn(c, f2);
+      }), K(s, (f2) => {
+        Y2(f2) === P.element && !qt(c, f2) && un(f2, true);
       });
-    }, rr = function(o, s) {
-      let u = false;
-      return ft(t.removed, (d) => {
-        d.element && (u = u || d.element === o, an(d.element));
-      }), $o(o, s), u;
-    }, zo = 8, jo = function(o, s) {
-      let u = xt, d = null, w = () => (d || (d = yn(), ft(s, (x2) => {
-        bn(d, x2);
-      })), d);
+    }, lr = function(o, s) {
+      let c = false;
+      return K(t.removed, (f2) => {
+        f2.element && (c = c || f2.element === o, Gt(f2.element));
+      }), Ko(o, s), c;
+    }, mn = function(o, s) {
+      Vo(o), lr(o, s);
+    }, ur = 8, qo = function(o, s) {
+      let c = dt, f2 = null, E2 = () => (f2 || (f2 = An(), K(s, (x2) => {
+        Sn(f2, x2);
+      })), f2);
       for (let x2 = 0; ; x2++) {
-        let N2 = cn(o), U2 = [o], lt = false;
-        if (ft(N2, (nt) => {
-          Z2(nt) === j.documentFragment ? Gt(U2, nt) : !lt && !Yt(u, nt) && (lt = Yt(w(), nt));
-        }), !lt) return;
-        if (x2 >= zo) throw dt("the tree kept changing during in-place sanitization; refusing to return it");
-        ft(U2, (nt, q2) => {
-          ko(nt, q2 > 0, o, w());
+        let L2 = dn(o), M2 = [o], mt2 = false;
+        if (K(L2, (st) => {
+          Y2(st) === P.documentFragment ? Kt(M2, st) : !mt2 && !qt(c, st) && (mt2 = qt(E2(), st));
+        }), !mt2) return;
+        if (x2 >= ur) throw ct("the tree kept changing during in-place sanitization; refusing to return it");
+        K(M2, (st, at) => {
+          ti(st, at > 0, o, E2());
         });
       }
-    }, ko = function(o, s, u, d) {
-      let w = ue2(o), x2;
-      for (; x2 = w.nextNode(); ) !Yt(d, x2) || Yt(xt, x2) || (s && et(I2.uponSanitizeShadowNode, x2, null), dn(x2, u));
-    }, Uo = function(o) {
-      xt && bn(xt, o);
-    }, or = function(o, s) {
-      return wt ? o === "patchsrc" ? true : o === "for" && s !== "label" && s !== "output" : false;
-    }, Wo = function(o) {
-      wt && sn(o, (s) => {
-        let u = Z2(s);
-        if (u === j.processingInstruction || u === j.comment && B(Cr, s.data)) {
+    }, ti = function(o, s, c, f2) {
+      let E2 = Te2(o), x2;
+      for (; x2 = E2.nextNode(); ) !qt(f2, x2) || qt(dt, x2) || (s && it(j2.uponSanitizeShadowNode, x2, null), hn(x2, c));
+    }, ei = function(o) {
+      if (!dt) return;
+      Sn(dt, o);
+      let s = Pr(vt, o);
+      if (s !== void 0) {
+        if (s >= ur) throw ct("the tree kept changing during in-place sanitization; refusing to return it");
+        Ir(vt, o, s + 1);
+      }
+    }, fr = function(o) {
+      dt && (ns(dt, o), Pr(vt, o) === void 0 && Ir(vt, o, 0));
+    }, dr = function(o, s) {
+      return xt ? o === "patchsrc" ? true : o === "for" && s !== "label" && s !== "output" : false;
+    }, ni = function(o) {
+      xt && fn(o, (s) => {
+        let c = Y2(s);
+        if (c === P.processingInstruction || c === P.comment && B(Os, s.data)) {
           try {
-            A2(s);
+            _2(s);
           } catch {
           }
           return false;
         }
-        if (u === j.element) {
-          let d = s, w = z2(gt(s));
+        if (c === P.element) {
+          let f2 = s, E2 = k2(nt(s));
           try {
-            d.hasAttribute && d.hasAttribute("patchsrc") && d.removeAttribute("patchsrc"), d.hasAttribute && d.hasAttribute("for") && or("for", w) && d.removeAttribute("for");
+            f2.hasAttribute && f2.hasAttribute("patchsrc") && f2.removeAttribute("patchsrc"), f2.hasAttribute && f2.hasAttribute("for") && dr("for", E2) && f2.removeAttribute("for");
           } catch {
           }
         }
         return true;
       });
-    }, ir = function(o) {
-      let s = null, u = null;
-      if (Ve2) o = "<remove></remove>" + o;
+    }, mr = function(o) {
+      let s = null, c = null;
+      if (nn) o = "<remove></remove>" + o;
       else {
-        let x2 = ji(o, ls);
-        u = x2 && x2[0];
+        let x2 = os(o, Ns);
+        c = x2 && x2[0];
       }
-      Bt === "application/xhtml+xml" && Mt === ot && (o = '<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>' + o + "</body></html>");
-      let d = K2 ? Ut(o) : o;
-      if (Mt === ot) try {
-        s = new L2().parseFromString(d, Bt);
+      Ht === "application/xhtml+xml" && Ft === rt && (o = '<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>' + o + "</body></html>");
+      let f2 = tt ? Wt(o) : o;
+      if (Ft === rt) try {
+        s = new v2().parseFromString(f2, Ht);
       } catch {
       }
       if (!s || !s.documentElement) {
-        s = We2.createDocument(Mt, "template", null);
+        s = Ze2.createDocument(Ft, "template", null);
         try {
-          s.documentElement.innerHTML = qe2 ? _t : d;
+          s.documentElement.innerHTML = an ? Ot : f2;
         } catch {
         }
       }
-      let w = s.body || s.documentElement;
-      return o && u && w.insertBefore(n.createTextNode(u), w.childNodes[0] || null), Mt === ot ? ho.call(s, Ot ? "html" : "body")[0] : Ot ? s.documentElement : w;
-    }, ue2 = function(o) {
-      let s = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : false, u = X2 ? X2(o) : o.ownerDocument;
-      return po.call(u || o, o, (s ? 0 : b.SHOW_ELEMENT) | b.SHOW_COMMENT | b.SHOW_TEXT | b.SHOW_PROCESSING_INSTRUCTION | b.SHOW_CDATA_SECTION, null);
-    }, ln = function(o) {
-      return o = be(o, bo, " "), o = be(o, To, " "), o = be(o, Eo, " "), o;
-    }, un = function(o) {
+      let E2 = s.body || s.documentElement;
+      return o && c && E2.insertBefore(n.createTextNode(c), E2.childNodes[0] || null), Ft === rt ? Lo.call(s, Lt ? "html" : "body")[0] : Lt ? s.documentElement : E2;
+    }, Te2 = function(o) {
+      let s = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : false, c = ce2 ? ce2(o) : o.ownerDocument;
+      return Oo.call(c || o, o, (s ? 0 : T.SHOW_ELEMENT) | T.SHOW_COMMENT | T.SHOW_TEXT | T.SHOW_PROCESSING_INSTRUCTION | T.SHOW_CDATA_SECTION, null);
+    }, Ee2 = function(o) {
+      return o = te(o, No, " "), o = te(o, Do, " "), o = te(o, Ro, " "), o;
+    }, pn = function(o) {
       var s;
-      fn(o);
-      let u = (s = o.querySelectorAll) === null || s === void 0 ? void 0 : s.call(o, "template");
-      u && ft(u, (d) => {
-        Ft(d.content) && un(d.content);
+      gn(o);
+      let c = (s = o.querySelectorAll) === null || s === void 0 ? void 0 : s.call(o, "template");
+      c && K(c, (f2) => {
+        zt(f2.content) && pn(f2.content);
       });
-    }, fn = function(o) {
-      o.normalize();
-      let s = ue2(o, true), u = s.nextNode();
-      for (; u; ) u.data = ln(u.data), u = s.nextNode();
-    }, fe2 = function(o) {
-      let s = R2 ? R2(o) : null;
-      return typeof s != "string" || z2(s) !== "form" ? false : typeof o.nodeName != "string" || typeof o.textContent != "string" || typeof o.removeChild != "function" || o.attributes !== _2(o) || typeof o.removeAttribute != "function" || typeof o.removeAttributeNode != "function" || typeof o.getAttributeNode != "function" || typeof o.setAttribute != "function" || typeof o.namespaceURI != "string" || typeof o.insertBefore != "function" || typeof o.hasChildNodes != "function" || o.nodeType !== D2(o) || o.childNodes !== m(o);
-    }, sr = function(o) {
-      if (!D2 || typeof o != "object" || o === null) return null;
+    }, ri = "table,tbody,thead,tfoot,tr,colgroup", oi = C({}, ["caption", "colgroup", "col", "thead", "tbody", "tfoot", "tr", "td", "th", "style", "script", "template"]), ii = function(o) {
+      var s;
+      if (Ht === "application/xhtml+xml") return;
+      let c = (s = o.querySelectorAll) === null || s === void 0 ? void 0 : s.call(o, ri);
+      !c || c.length === 0 || K(c, (f2) => {
+        K(Mr(u(f2)), (E2) => {
+          let x2 = Y2(E2);
+          if (!(x2 === P.text ? B(bs, E2.data) : x2 === P.element && !oi[gt(nt(E2))])) return;
+          let L2 = f2;
+          for (; L2 && gt(nt(L2)) !== "table"; ) L2 = L2 === o ? null : p2(L2);
+          let M2 = L2 && L2 !== o ? p2(L2) : null;
+          if (M2) try {
+            M2.insertBefore(E2, L2);
+          } catch {
+          }
+        });
+      });
+    }, gn = function(o) {
+      ii(o), o.normalize();
+      let s = Te2(o, true), c = null, f2 = s.nextNode();
+      for (; f2; ) {
+        let E2 = f2.data;
+        if (B(Br, E2) && (E2 = te(E2, Br, ""), f2.data = E2), B(jr, E2) && (E2 = Ee2(E2), f2.data = E2), E2 && Y2(f2) === P.text) {
+          if (c) {
+            let x2 = c.data, L2 = x2[x2.length - 1] + E2[0];
+            B(jr, L2) && (c.data = Ee2(x2 + E2[0]));
+          }
+          c = f2;
+        }
+        f2 = s.nextNode();
+      }
+    }, Ae2 = function(o) {
+      let s = G2 ? G2(o) : null;
+      return typeof s != "string" || k2(s) !== "form" ? false : typeof o.nodeName != "string" || typeof o.textContent != "string" || typeof o.removeChild != "function" || o.attributes !== N2(o) || typeof o.removeAttribute != "function" || typeof o.removeAttributeNode != "function" || typeof o.getAttributeNode != "function" || typeof o.setAttribute != "function" || typeof o.namespaceURI != "string" || typeof o.insertBefore != "function" || typeof o.hasChildNodes != "function" || o.nodeType !== R2(o) || o.childNodes !== u(o);
+    }, pr = function(o) {
+      if (!R2 || typeof o != "object" || o === null) return null;
       try {
-        let s = D2(o);
+        let s = R2(o);
         return typeof s == "number" ? s : null;
       } catch {
         return null;
       }
-    }, Ft = function(o) {
-      return sr(o) === j.documentFragment;
-    }, Jt = function(o) {
-      return sr(o) !== null;
+    }, zt = function(o) {
+      return pr(o) === P.documentFragment;
+    }, Yt = function(o) {
+      return pr(o) !== null;
     };
-    function et(f2, o, s) {
-      f2.length !== 0 && ft(f2, (u) => {
-        u.call(t, o, s, le2);
+    function it(h3, o, s) {
+      h3.length !== 0 && K(h3, (c) => {
+        c.call(t, o, s, Qt);
       });
     }
-    let Bo = function(o, s, u) {
-      return !!(wt && u === j.element && o.hasChildNodes() && !Jt(o.firstElementChild) && B(On, o.textContent) && B(On, o.innerHTML) || wt && us[s] && u === j.element && ke2(o) === ot && (Jt(o.firstElementChild) || typeof o.textContent == "string" && B(On, o.textContent)) || u === j.processingInstruction || wt && u === j.comment && B(Cr, o.data));
-    }, de2 = function(o, s) {
+    let si = function(o, s) {
+      let c = !!Cs[s], f2 = !!Ds[s];
+      return !c && !f2 && !Rs[s] || le2(o) !== rt ? false : c ? o.hasChildNodes() : Yt(o.firstElementChild) ? true : f2 && typeof o.textContent == "string" && B(Nn, o.textContent);
+    }, ai = function(o, s, c, f2) {
+      return !!(xt && c === P.element && !(s === "body" && p2(o) === f2) && o.hasChildNodes() && !Yt(o.firstElementChild) && B(Nn, o.textContent) && B(Nn, o.innerHTML) || xt && c === P.element && si(o, s) || c === P.processingInstruction || xt && c === P.comment && B(xs, o.data));
+    }, Se2 = function(o, s) {
       if (o instanceof RegExp) return B(o, s);
       if (o instanceof Function) {
-        for (var u = arguments.length, d = new Array(u > 2 ? u - 2 : 0), w = 2; w < u; w++) d[w - 2] = arguments[w];
-        return !!o(s, ...d);
+        for (var c = arguments.length, f2 = new Array(c > 2 ? c - 2 : 0), E2 = 2; E2 < c; E2++) f2[E2 - 2] = arguments[E2];
+        return !!o(s, ...f2);
       }
       return false;
-    }, Jo = function(o, s, u) {
-      if (!Wt[s] && lr(s) && de2(rt.tagNameCheck, s)) return false;
-      if (Ze2 && !Lt[s] && !Lt[Nt(s)]) {
-        let d = l(o), w = m(o);
-        if (w && d) {
-          let x2 = w.length;
-          for (let N2 = x2 - 1; N2 >= 0; --N2) {
-            let U2 = o === u ? E2(w[N2], true) : w[N2];
-            d.insertBefore(U2, O3(o));
-          }
+    }, ci = function(o, s, c) {
+      if (!Jt[s] && yr(s) && Se2(ot.tagNameCheck, s)) return false;
+      if (on && !Nt[s] && !Nt[gt(s)]) {
+        let f2 = p2(o), E2 = u(o);
+        if (E2 && f2 && o !== c) {
+          let x2 = E2.length;
+          for (let L2 = x2 - 1; L2 >= 0; --L2) f2.insertBefore(E2[L2], m(o));
         }
       }
-      return yt(o), true;
-    }, ar = function(o, s, u, d) {
-      return o.length === 0 ? s : s === u || s === d ? Xt(s) : s;
-    }, Ht = function(o, s) {
-      return o === s || l(o) !== null ? false : (Ke && an(o), true);
-    }, Qo = function(o, s) {
-      if (Uo(o), et(I2.beforeSanitizeElements, o, null), Ht(o, s)) return true;
-      if (fe2(o)) return yt(o), true;
-      let u = z2(gt(o)), d = Z2(o);
-      if (F2 = ar(I2.uponSanitizeElement, F2, Be2, oe2), et(I2.uponSanitizeElement, o, { tagName: u, allowedTags: F2 }), Ht(o, s)) return true;
-      if (Bo(o, u, d)) return yt(o), true;
-      if (Wt[u] || !(ht.tagCheck instanceof Function && ht.tagCheck(u)) && !F2[u]) {
-        let w = Jo(o, u, s);
-        return w === false && (et(I2.afterSanitizeElements, o, null), Ht(o, s)) ? true : w;
+      return Tt(o), true;
+    }, gr = function(o, s, c, f2) {
+      return o.length === 0 ? s : s === c || s === f2 ? ne(s) : s;
+    }, Vt = function(o, s) {
+      return o === s || p2(o) !== null ? false : (sn && Gt(o), fr(o), true);
+    }, li = function(o, s) {
+      if (ei(o), it(j2.beforeSanitizeElements, o, null), Vt(o, s)) return true;
+      if (Ae2(o)) return Tt(o), true;
+      let c = k2(nt(o)), f2 = Y2(o);
+      if (F2 = gr(j2.uponSanitizeElement, F2, Ke, de2), it(j2.uponSanitizeElement, o, { tagName: c, allowedTags: F2 }), Vt(o, s)) return true;
+      if (ai(o, c, f2, s)) return Tt(o), true;
+      if ((Jt[c] || !(bt.tagCheck instanceof Function && bt.tagCheck(c)) && !F2[c]) && ci(o, c, s)) return true;
+      if (f2 === P.element && !Yo(o) || (c === "noscript" || c === "noembed" || c === "noframes") && B(Ls, o.innerHTML)) return Tt(o), true;
+      if (ft && f2 === P.text) {
+        let E2 = o.textContent, x2 = Ee2(E2);
+        E2 !== x2 && (Kt(t.removed, { element: o.cloneNode() }), o.textContent = x2);
       }
-      if (d === j.element && !Ho(o) || (u === "noscript" || u === "noembed" || u === "noframes") && B(as, o.innerHTML)) return yt(o), true;
-      if (ct && d === j.text) {
-        let w = o.textContent, x2 = ln(w);
-        w !== x2 && (Gt(t.removed, { element: o.cloneNode() }), o.textContent = x2);
-      }
-      return et(I2.afterSanitizeElements, o, null), Ht(o, s);
-    }, cr = function(o, s, u) {
-      if (kn[s] || or(s, o) || Bn && (s === "id" || s === "name") && (u in n || u in Co)) return false;
-      let d = H2[s] || ht.attributeCheck instanceof Function && ht.attributeCheck(s, o);
-      if (Qe2 && B(Ao, s) || Un && B(So, s)) return true;
-      if (!d) return lr(o) && de2(rt.tagNameCheck, o) && de2(rt.attributeNameCheck, s, o) || s === "is" && rt.allowCustomizedBuiltInElements && de2(rt.tagNameCheck, u);
-      if (Xn[s]) return true;
-      let w = be(u, wo, "");
-      return B(jn, w) || (s === "src" || s === "xlink:href" || s === "href") && o !== "script" && En(u, "data:") === 0 && Yn[o] || Wn && !B(_o, w) ? true : !u;
-    }, Go = P({}, ["annotation-xml", "color-profile", "font-face", "font-face-format", "font-face-name", "font-face-src", "font-face-uri", "missing-glyph"]), lr = function(o) {
-      return !Go[Nt(o)] && B(Oo, o);
-    }, Yo = function(o, s, u, d) {
-      if (K2 && typeof g == "object" && typeof g.getAttributeType == "function" && !u) switch (g.getAttributeType(o, s)) {
+      return it(j2.afterSanitizeElements, o, null), Vt(o, s);
+    }, hr = function(o, s, c) {
+      if (Gn[s] || dr(s, o) || Xn && (s === "id" || s === "name") && (c in n || c in Wo)) return false;
+      let f2 = H2[s] || bt.attributeCheck instanceof Function && bt.attributeCheck(s, o);
+      if (tn && B(Co, s) || Yn && B(Mo, s)) return true;
+      if (!f2) return yr(o) && Se2(ot.tagNameCheck, o) && Se2(ot.attributeNameCheck, s, o) || s === "is" && ot.allowCustomizedBuiltInElements && Se2(ot.tagNameCheck, c);
+      if (nr[s]) return true;
+      let E2 = te(c, Io, "");
+      return B(Qn, E2) || (s === "src" || s === "xlink:href" || s === "href") && o !== "script" && wn(c, "data:") === 0 && tr[o] || Vn && !B(Po, E2) ? true : !c;
+    }, ui = C({}, ["annotation-xml", "color-profile", "font-face", "font-face-format", "font-face-name", "font-face-src", "font-face-uri", "missing-glyph"]), yr = function(o) {
+      return !ui[gt(o)] && B(Fo, o);
+    }, fi = function(o, s, c, f2) {
+      if (tt && typeof S2 == "object" && typeof S2.getAttributeType == "function" && !c) switch (S2.getAttributeType(o, s)) {
         case "TrustedHTML":
-          return Ut(d);
+          return Wt(f2);
         case "TrustedScriptURL":
-          return fo(d);
+          return _o(f2);
       }
-      return d;
-    }, Vo = function(o, s, u, d) {
+      return f2;
+    }, di = function(o, s, c, f2) {
       try {
-        return u ? o.setAttributeNS(u, s, d) : o.setAttribute(s, d), fe2(o) ? (yt(o), false) : true;
+        return c ? o.setAttributeNS(c, s, f2) : o.setAttribute(s, f2), Ae2(o) ? (Tt(o), false) : true;
       } catch {
-        return It(s, o), false;
+        return $t(s, o), false;
       }
-    }, ur = function(o, s) {
-      return wt && B(cs, s) ? true : Nt(o) === "attributename" && En(s, "href") !== -1;
-    }, Xo = function(o, s) {
-      if (et(I2.beforeSanitizeAttributes, o, null), Ht(o, s)) return;
-      let u = o.attributes;
-      if (!u || fe2(o)) return;
-      H2 = ar(I2.uponSanitizeAttribute, H2, Je, ie2);
-      let d = { attrName: "", attrValue: "", keepAttr: true, allowedAttributes: H2, forceKeepAttr: void 0 }, w = u.length, x2 = z2(gt(o));
-      for (; w--; ) {
-        let N2 = u[w], U2 = N2.name, lt = N2.namespaceURI, nt = N2.value, q2 = z2(U2), it = nt, Q2 = U2 === "value" ? it : ki(it), fr = false;
-        if (d.attrName = q2, d.attrValue = Q2, d.keepAttr = true, d.forceKeepAttr = void 0, et(I2.uponSanitizeAttribute, o, d), Q2 = d.attrValue, Jn && (q2 === "id" || q2 === "name") && En(Q2, Qn) !== 0 && (It(U2, o, N2), Q2 = Qn + Q2, fr = true), ur(U2, Q2)) {
-          It(U2, o, N2);
+    }, br = function(o, s) {
+      return xt && B(vs, s) ? true : gt(o) === "attributename" && wn(s, "href") !== -1;
+    }, mi = function(o, s) {
+      if (it(j2.beforeSanitizeAttributes, o, null), Vt(o, s)) return;
+      let c = So(o);
+      if (!c || Ae2(o)) return;
+      H2 = gr(j2.uponSanitizeAttribute, H2, qe2, me2);
+      let f2 = { attrName: "", attrValue: "", keepAttr: true, allowedAttributes: H2, forceKeepAttr: void 0 }, E2 = c.length, x2 = k2(nt(o));
+      for (; E2--; ) {
+        let L2 = c[E2];
+        if (!L2) continue;
+        let M2 = L2.name, mt2 = L2.namespaceURI, st = L2.value, at = k2(M2), Dt = st, Q2 = M2 === "value" ? Dt : is(Dt), V2 = false;
+        if (f2.attrName = at, f2.attrValue = Q2, f2.keepAttr = true, f2.forceKeepAttr = void 0, it(j2.uponSanitizeAttribute, o, f2), Q2 = f2.attrValue, Zn && (at === "id" || at === "name") && wn(Q2, Kn) !== 0 && ($t(M2, o, L2), Q2 = Kn + Q2, V2 = true), br(M2, Q2)) {
+          $t(M2, o, L2);
           continue;
         }
-        if (!d.forceKeepAttr) {
-          if (!d.keepAttr) {
-            It(U2, o, N2);
+        if (!f2.forceKeepAttr) {
+          if (!f2.keepAttr) {
+            $t(M2, o, L2);
             continue;
           }
-          if (!Ge2 && B(Mr, Q2)) {
-            It(U2, o, N2);
+          if (!en && B(Jr, Q2)) {
+            $t(M2, o, L2);
             continue;
           }
-          if (ct && (Q2 = ln(Q2)), !cr(x2, q2, Q2)) {
-            It(U2, o, N2);
+          if (ft && (Q2 = Ee2(Q2)), !hr(x2, at, Q2)) {
+            $t(M2, o, L2);
             continue;
           }
-          Q2 = Yo(x2, q2, lt, Q2), Q2 !== it && Vo(o, U2, lt, Q2) && fr && Or(t.removed);
+          Q2 = fi(x2, at, mt2, Q2), Q2 !== Dt && di(o, M2, mt2, Q2) && V2 && Cr(t.removed);
         }
       }
-      et(I2.afterSanitizeAttributes, o, null), Ht(o, s);
-    }, dn = function(o, s) {
-      Qo(o, s), Xo(o, s), Ft(o.content) && mn(o.content);
-    }, mn = function(o) {
-      let s = null, u = ue2(o);
-      for (et(I2.beforeSanitizeShadowDOM, o, null); s = u.nextNode(); ) if (et(I2.uponSanitizeShadowNode, s, null), dn(s, o), Z2(s) === j.element) {
-        let d = y(s);
-        Ft(d) && (pn(d), mn(d));
+      it(j2.afterSanitizeAttributes, o, null), Vt(o, s);
+    }, hn = function(o, s) {
+      li(o, s), mi(o, s), zt(o.content) && yn(o.content);
+    }, yn = function(o) {
+      let s = null, c = Te2(o);
+      for (it(j2.beforeSanitizeShadowDOM, o, null); s = c.nextNode(); ) if (it(j2.uponSanitizeShadowNode, s, null), hn(s, o), Y2(s) === P.element) {
+        let f2 = w(s);
+        zt(f2) && (bn(f2), yn(f2));
       }
-      ct && fn(o), et(I2.afterSanitizeShadowDOM, o, null);
-    }, pn = function(o) {
+      ft && gn(o), it(j2.afterSanitizeShadowDOM, o, null);
+    }, bn = function(o) {
       let s = [{ node: o, shadow: null }];
       for (; s.length > 0; ) {
-        let u = s.pop();
-        if (u.shadow) {
-          mn(u.shadow);
+        let c = s.pop();
+        if (c.shadow) {
+          yn(c.shadow);
           continue;
         }
-        let d = u.node, w = Z2(d) === j.element, x2 = m(d);
-        if (x2) for (let N2 = x2.length - 1; N2 >= 0; --N2) s.push({ node: x2[N2], shadow: null });
-        if (w) {
-          let N2 = R2 ? R2(d) : null;
-          if (typeof N2 == "string" && z2(N2) === "template") {
-            let U2 = d.content;
-            Ft(U2) && s.push({ node: U2, shadow: null });
+        let f2 = c.node, E2 = Y2(f2) === P.element, x2 = u(f2);
+        if (x2) for (let L2 = x2.length - 1; L2 >= 0; --L2) s.push({ node: x2[L2], shadow: null });
+        if (E2) {
+          let L2 = G2 ? G2(f2) : null;
+          if (typeof L2 == "string" && k2(L2) === "template") {
+            let M2 = f2.content;
+            zt(M2) && s.push({ node: M2, shadow: null });
           }
         }
-        if (w) {
-          let N2 = y(d);
-          Ft(N2) && s.push({ node: null, shadow: N2 }, { node: N2, shadow: null });
+        if (E2) {
+          let L2 = w(f2);
+          zt(L2) && s.push({ node: null, shadow: L2 }, { node: L2, shadow: null });
         }
       }
-    };
-    return t.sanitize = function(f2) {
-      let o = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, s = null, u = null, d = null, w = null;
-      if (qe2 = !f2, qe2 && (f2 = "<!-->"), typeof f2 != "string" && !Jt(f2) && (f2 = Qi(f2), typeof f2 != "string")) throw dt("dirty is not a string, aborting");
-      if (!t.isSupported) return f2;
-      Ye2 ? (F2 = oe2, H2 = ie2) : nn(o), t.removed = [];
-      let x2 = Ke && typeof f2 != "string" && Jt(f2), N2 = [], U2 = xt;
-      if (x2) {
-        Wo(f2);
-        let it = gt(f2);
-        if (typeof it == "string") {
-          let Q2 = z2(it);
-          if (!F2[Q2] || Wt[Q2]) throw rn(f2), dt("root node is forbidden and cannot be sanitized in-place");
+    }, pi = function(o) {
+      let s = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, c = null, f2 = null, E2 = null, x2 = null;
+      if (an = !o, an && (o = "<!-->"), typeof o != "string" && !Yt(o) && (o = us(o), typeof o != "string")) throw ct("dirty is not a string, aborting");
+      if (!t.isSupported) return o;
+      fe2 ? (F2 = de2, H2 = me2) : be2(s), ye2 = Qt, t.removed = [];
+      let L2 = sn && typeof o != "string" && Yt(o), M2 = [], mt2 = dt, st = vt;
+      if (L2) {
+        ni(o), M2 = dn(o);
+        let V2 = nt(o);
+        if (typeof V2 == "string") {
+          let Xt = k2(V2);
+          if (!F2[Xt] || Jt[Xt]) throw mn(o, M2), ct("root node is forbidden and cannot be sanitized in-place");
         }
-        if (fe2(f2)) throw rn(f2), dt("root node is clobbered and cannot be sanitized in-place");
-        N2 = cn(f2), xt = yn();
-      } else if (Jt(f2)) s = ir("<!---->"), u = s.ownerDocument.importNode(f2, true), u.nodeType === j.element && u.nodeName === "BODY" || u.nodeName === "HTML" ? s = u : s.appendChild(u), pn(s);
-      else {
-        if (!Pt && !ct && !Ot && f2.indexOf("<") === -1) return zn(f2);
-        if (s = ir(f2), !s) return Pt ? null : Xe ? _t : "";
+        if (Ae2(o)) throw mn(o, M2), ct("root node is clobbered and cannot be sanitized in-place");
+        dt = An(), vt = rs();
+      } else if (Yt(o)) {
+        c = mr("<!---->");
+        let V2 = c.ownerDocument;
+        f2 = V2.importNode(o, true);
+        let Xt = f2.nodeType === P.element && le2(f2) === rt;
+        Xt && V2.body && f2.nodeName === "BODY" ? (V2.documentElement.replaceChild(f2, V2.body), c = f2) : Xt && f2.nodeName === "HTML" ? (V2.replaceChild(f2, V2.documentElement), c = f2) : c.appendChild(f2), bn(c);
+      } else {
+        if (!Pt && !ft && !Lt && o.indexOf("<") === -1) return Jn(o);
+        if (c = mr(o), !c) return Pt ? null : rn ? Ot : "";
       }
-      s && Ve2 && yt(s.firstChild);
-      let lt = x2 ? f2 : s;
+      c && nn && Tt(c.firstChild);
+      let at = L2 ? o : c, Dt = null;
       try {
-        x2 && pn(f2);
-        let it = ue2(lt);
-        for (; d = it.nextNode(); ) dn(d, lt);
-        x2 && jo(f2, N2);
-      } catch (it) {
-        throw x2 && (rn(f2), rr(f2, N2)), it;
+        L2 && (Dt = Xo(M2), bn(o));
+        let V2 = Te2(at);
+        for (; E2 = V2.nextNode(); ) hn(E2, at);
+        L2 && qo(o, M2);
+      } catch (V2) {
+        throw L2 && mn(o, M2), V2;
       } finally {
-        xt = U2;
+        Dt && Zo(Dt), dt = mt2, vt = st;
       }
-      if (x2) {
-        if (rr(f2, N2)) throw dt("a node selected for removal could not be safely returned; refusing to sanitize in place");
-        return ct && un(f2), f2;
+      if (L2) {
+        if (lr(o, M2)) throw ct("a node selected for removal could not be safely returned; refusing to sanitize in place");
+        return ft && pn(o), o;
       }
       if (Pt) {
-        if (ct && un(s), se2) for (w = go.call(s.ownerDocument); s.firstChild; ) w.appendChild(s.firstChild);
-        else w = s;
-        return (H2.shadowroot || H2.shadowrootmode) && (w = yo.call(r, w, true)), w;
+        if (ft && pn(c), pe2) for (x2 = xo.call(c.ownerDocument); c.firstChild; ) x2.appendChild(c.firstChild);
+        else x2 = c;
+        return (H2.shadowroot || H2.shadowrootmode) && (x2 = vo.call(r, x2, true)), x2;
       }
-      let nt = () => Ot ? s.outerHTML : s.innerHTML, q2 = nt();
-      return ct && B(ts, q2) && (fn(s), q2 = nt()), Ot && F2["!doctype"] && s.ownerDocument && s.ownerDocument.doctype && s.ownerDocument.doctype.name && B(is, s.ownerDocument.doctype.name) && (q2 = "<!DOCTYPE " + s.ownerDocument.doctype.name + `>
-` + q2), zn(q2);
+      ft && gn(c);
+      let Q2 = Lt ? c.outerHTML : c.innerHTML;
+      return Lt && F2["!doctype"] && c.ownerDocument && c.ownerDocument.doctype && c.ownerDocument.doctype.name && B(_s, c.ownerDocument.doctype.name) && (Q2 = "<!DOCTYPE " + c.ownerDocument.doctype.name + `>
+` + Q2), Jn(Q2);
+    };
+    return t.sanitize = function(h3) {
+      let o = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, s = ye2, c = F2, f2 = H2, E2 = t.removed;
+      ye2 = null;
+      try {
+        return pi(h3, o);
+      } finally {
+        ye2 = s, s && (fe2 || be2(s), F2 = c, H2 = f2, t.removed = E2);
+      }
     }, t.setConfig = function() {
-      let f2 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-      nn(f2), Ye2 = true, oe2 = F2, ie2 = H2;
+      let h3 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
+      be2(h3), fe2 = true, de2 = F2, me2 = H2;
     }, t.clearConfig = function() {
-      le2 = null, Ye2 = false, oe2 = null, ie2 = null, K2 = Ue2, _t = "";
-    }, t.isValidAttribute = function(f2, o, s) {
-      le2 || nn({});
-      let u = z2(f2), d = z2(o);
-      return typeof s == "string" && (ur(o, s) || !Ge2 && B(Mr, s)) ? false : cr(u, d, s);
-    }, t.addHook = function(f2, o) {
-      typeof o == "function" && Y(I2, f2) && Gt(I2[f2], o);
-    }, t.removeHook = function(f2, o) {
-      if (Y(I2, f2)) {
+      Qt = null, fe2 = false, de2 = null, me2 = null, tt = Xe, Ot = "";
+    }, t.isValidAttribute = function(h3, o, s) {
+      Qt || be2({});
+      let c = k2(h3), f2 = k2(o);
+      return typeof s == "string" && (br(o, s) || !en && B(Jr, s)) ? false : hr(c, f2, s);
+    }, t.addHook = function(h3, o) {
+      typeof o == "function" && Z(j2, h3) && Kt(j2[h3], o);
+    }, t.removeHook = function(h3, o) {
+      if (Z(j2, h3)) {
         if (o !== void 0) {
-          let s = Hi(I2[f2], o);
-          return s === -1 ? void 0 : zi(I2[f2], s, 1)[0];
+          let s = ts(j2[h3], o);
+          return s === -1 ? void 0 : es(j2[h3], s, 1)[0];
         }
-        return Or(I2[f2]);
+        return Cr(j2[h3]);
       }
-    }, t.removeHooks = function(f2) {
-      Y(I2, f2) && (I2[f2] = []);
+    }, t.removeHooks = function(h3) {
+      Z(j2, h3) && (j2[h3] = []);
     }, t.removeAllHooks = function() {
-      I2 = Ir();
+      j2 = Qr();
     }, t;
   }
-  var Se = kr();
-  var Et = ms();
-  function ms() {
+  var Re = Zr();
+  var St = Is();
+  function Is() {
     let e = { USE_PROFILES: { html: true, svg: true, svgFilters: true }, IN_PLACE: true, KEEP_CONTENT: true, ADD_TAGS: [], FORBID_TAGS: [], FORBID_ATTR: [], ADD_ATTR: ["target"], FORCE_BODY: false, SANITIZE_DOM: true }, t = false;
     return { get current() {
       return e;
@@ -1259,250 +1328,250 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       n(r, "FORBID_ATTR", "ADD_ATTR");
     } };
     function n(r, i, a) {
-      e[i].push(r), e[i] = [...new Set(e[i])], e[a].includes(r) && e[a].splice(e[a].findIndex((c) => c === r), 1);
+      e[i].push(r), e[i] = [...new Set(e[i])], e[a].includes(r) && e[a].splice(e[a].findIndex((l) => l === r), 1);
     }
   }
-  function Ur(e, t) {
-    let n = t || typeof e == "string" ? Et.notInPlaceConfig : Et.current, r = Se.sanitize(e, n);
-    return r?.target && r.target === "_blank" && (r.setAttribute("rel", "noopener"), v.log('JQx sanitizer: added rel="noopener" to targeted element')), window[r.id] && !e.isConnected && (v.warn(`JQx sanitizer: DOM clobbering for id "${r.id}" prevented`), r.id = `user-content-${r.id}`), window[r.name] && !e.isConnected && (v.warn(`JQx sanitizer: DOM clobbering for name "${r.name}" prevented`), r.name = `user-content-${r.name}`), Se.removed.length > 0 && gs(Se.removed, e), r;
+  function Kr(e, t) {
+    let n = t || typeof e == "string" ? St.notInPlaceConfig : St.current, r = Re.sanitize(e, n);
+    return r?.target && r.target === "_blank" && (r.setAttribute("rel", "noopener"), D.log('JQx sanitizer: added rel="noopener" to targeted element')), window[r.id] && !e.isConnected && (D.warn(`JQx sanitizer: DOM clobbering for id "${r.id}" prevented`), r.id = `user-content-${r.id}`), window[r.name] && !e.isConnected && (D.warn(`JQx sanitizer: DOM clobbering for name "${r.name}" prevented`), r.name = `user-content-${r.name}`), Re.removed.length > 0 && Hs(Re.removed, e), r;
   }
-  function W(e) {
+  function J(e) {
     try {
-      return Ur(e);
+      return Kr(e);
     } catch {
-      return Ur(e, true);
+      return Kr(e, true);
     }
   }
-  function ps(e) {
+  function Fs(e) {
     if (typeof e == "string") return e;
     if (e.outerHTML) {
       let t = e.outerHTML;
-      return Et.forDebug ? e.outerHTML : Zt(e.outerHTML.replace(/\n/g, "").replace(/ {2,}/g, " "), { at: 45, wordBoundary: true });
+      return St.forDebug ? e.outerHTML : re(e.outerHTML.replace(/\n/g, "").replace(/ {2,}/g, " "), { at: 45, wordBoundary: true });
     }
     return e.nodeName;
   }
-  function gs(e, t) {
-    t = ps(t);
+  function Hs(e, t) {
+    t = Fs(t);
     for (let [, n] of Object.entries(e)) {
-      let r, i = "JQx: sanitized input => " + Object.entries(n).reduce((a, [c, S2]) => a + `, ${c} ${S2.nodeName} ${/from/i.test(c) ? `(${t.trim()})` : ""}`, "").slice(2).replace(/ , /g, ", ");
-      v.error(i);
+      let r, i = "JQx: sanitized input => " + Object.entries(n).reduce((a, [l, A2]) => a + `, ${l} ${A2.nodeName} ${/from/i.test(l) ? `(${t.trim()})` : ""}`, "").slice(2).replace(/ , /g, ", ");
+      D.error(i);
     }
   }
-  function hs(e) {
+  function $s(e) {
     let t = document.createElement("div");
-    return t.insertAdjacentHTML(V.end, e), t.childNodes.length ? W(t) : void 0;
+    return t.insertAdjacentHTML(q.end, e), t.childNodes.length ? J(t) : void 0;
   }
-  function ys(e, t, n) {
+  function zs(e, t, n) {
     switch (true) {
-      case p(e, Comment):
+      case d(e, Comment):
         return t.insertAdjacentHTML(n, `<!--${e.data}-->`);
-      case p(e, Text):
+      case d(e, Text):
         return t.insertAdjacentText(n, e.data || e.textContent);
       default:
         return;
     }
   }
-  function Rt(e = [], t = document.body, n = V.BeforeEnd) {
-    return n = n || V.BeforeEnd, t = t?.isJQx ? t.node : t || document.body, e.reduce((r, i) => {
-      let a = mt(i) && bs(i, t, n);
+  function Ct(e = [], t = document.body, n = q.BeforeEnd) {
+    return n = n || q.BeforeEnd, t = t?.isJQx ? t.node : t || document.body, e.reduce((r, i) => {
+      let a = ht(i) && ks(i, t, n);
       return a ? [...r, a] : r;
     }, []);
   }
-  function bs(e, t = document.body, n = V.BeforeEnd) {
-    return n = n || V.BeforeEnd, t = t?.isJQx ? t?.[0] : t, p(e, Comment, Text) ? ys(e, t, n) : p(e, HTMLElement) ? t.insertAdjacentElement(n, e) : void 0;
+  function ks(e, t = document.body, n = q.BeforeEnd) {
+    return n = n || q.BeforeEnd, t = t?.isJQx ? t?.[0] : t, d(e, Comment, Text) ? zs(e, t, n) : d(e, HTMLElement) ? t.insertAdjacentElement(n, e) : void 0;
   }
-  function st(e) {
-    if (p(e, Text, Comment)) return e;
+  function lt(e) {
+    if (d(e, Text, Comment)) return e;
     let t = e?.trim(), n = t?.split(/<text>|<\/text>/i) ?? [];
     if (n?.length && (n = n.length > 1 ? n.filter((i) => i.length).shift() : void 0), t.startsWith("<!--") && t.endsWith("-->")) return document.createComment(e.replace(/<!--|-->$/g, ""));
-    if (n || p(t, String) && !/^<(.+)[^>]+>/m.test(t)) return document.createTextNode(n ?? t);
-    let r = hs(e);
-    return !r || r.childNodes.length < 1 ? st(`<span data-jqxcreationerror="1">${Wr(e, 60)}</span>`) : r?.children[0] ?? document.createElement("span");
+    if (n || d(t, String) && !/^<(.+)[^>]+>/m.test(t)) return document.createTextNode(n ?? t);
+    let r = $s(e);
+    return !r || r.childNodes.length < 1 ? lt(`<span data-jqxcreationerror="1">${qr(e, 60)}</span>`) : r?.children[0] ?? document.createElement("span");
   }
-  var Br = Ts();
-  function Ts() {
+  var to = Us();
+  function Us() {
     return ["::backdrop{background-color:grey;opacity:0.2;}", `#jqxPopup{overflow:hidden;background-color:transparent;outline:none;border:none;inset:0;animation:fade-out 0.5s ease-out;&[open]{display:flex;align-items:center;justify-content:center;animation:fade-in 0.5s ease;}#jqxPopupContent{background-color:white;border:solid 1px #eee;box-shadow:1px 2px 8px #999;border-radius:4px;padding:12px;vertical-align:middle;max-height:40vh;max-width:50vw;overflow:auto;margin:0 auto;div:not(#closeHandleIcon){clear:both;}@media (width <= 640px){max-width:80vw;max-height:60vh;}#closeHandleIcon{cursor:pointer;width:24px;height:24px;display:inline;position:absolute;top:4px;right:4px;justify-content:right;background-image:url("data:image/svg+xml;utf8,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22iso-8859-1%22%3F%3E%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20version%3D%221.1%22%20id%3D%22Layer_1%22%20x%3D%220px%22%20y%3D%220px%22%20viewBox%3D%220%200%20128%20128%22%20style%3D%22enable-background%3Anew%200%200%20128%20128%3B%22%20xml%3Aspace%3D%22preserve%22%3E%3Crect%20x%3D%22-368%22%20y%3D%226%22%20style%3D%22display%3Anone%3Bfill%3A%23E0E0E0%3B%22%20width%3D%22866%22%20height%3D%221018%22%2F%3E%3Ccircle%20style%3D%22fill%3A%23FFFFFF%3B%22%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%2248%22%2F%3E%3Ccircle%20style%3D%22fill%3A%238CCFB9%3B%22%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%2239%22%2F%3E%3Ccircle%20style%3D%22fill%3Anone%3Bstroke%3A%23444B54%3Bstroke-width%3A6%3Bstroke-miterlimit%3A10%3B%22%20cx%3D%2264%22%20cy%3D%2264%22%20r%3D%2248%22%2F%3E%3Cpolyline%20style%3D%22fill%3Anone%3Bstroke%3A%23FFFFFF%3Bstroke-width%3A6%3Bstroke-linecap%3Around%3Bstroke-miterlimit%3A10%3B%22%20points%3D%2242%2C69%2055.55%2C81%20%20%2086%2C46%20%22%2F%3E%3C%2Fsvg%3E");@media (width <= 640px){background-image:none;position:relative;margin:-15px -15px 4px 0;float:right;vertical-align:middle;border:1px solid #AAA;padding:2px;border-radius:50%;width:12px;height:12px;font-size:12px;line-height:12px;font-weight:bold;text-align:center;&:after{content:'\\2714';color:green;}}}.warn{display:none;text-align:center;color:red;border-top:1px solid #999;margin-top:1em;padding-top:3px;animation:warn-fade-out 0.2s ease-out;}.warn.active{opacity:1;display:block;animation:warn-fade-in 0.2s ease-in;}}}`, "@keyframes fade-in{0%{opacity:0;transform:scale(0, 0);display:none;}100%{opacity:1;transform:scale(1, 1);display:flex;}}", "@keyframes fade-out{0%{opacity:1;transform:scale(1, 1);display:flex;}100%{opacity:0;transform:scale(0, 0);display:none;}}", "@keyframes warn-fade-in{0%{opacity:0;transform:scale(0, 0);display:none;}100%{opacity:1;transform:scale(1,1 );display:block;}}", "@keyframes warn-fade-out{0%{opacity:1;transform:scale(1, 1);display:block;}100%{opacity:0;transform:scale(0, 0);display:none;}}"];
   }
-  function _e(e) {
+  function Ce(e) {
     if (e.node("#jqxPopup")) return;
-    e.logger.log("JQx: [JQx].Popup first call. Dialog element created."), e('<dialog id="jqxPopup"><div id="jqxPopupContent"></div></dialog>'), e.editCssRules(...Br);
+    e.logger.log("JQx: [JQx].Popup first call. Dialog element created."), e('<dialog id="jqxPopup"><div id="jqxPopupContent"></div></dialog>'), e.editCssRules(...to);
     let t = [], [n, r] = [e("#jqxPopupContent"), e.node("#jqxPopup")], i = {};
-    return e.handle({ type: "click, cancel", handlers: E2, name: "genericPopupCloseHandler", capture: true, about: "A generic handler for JQx popups" }), Object.freeze({ show: a, remove: c, removeModal: T });
+    return e.handle({ type: "click, cancel", handlers: b, name: "genericPopupCloseHandler", capture: true, about: "A generic handler for JQx popups" }), Object.freeze({ show: a, remove: l, removeModal: S2 });
     function a(m) {
-      if (r.open) return true === S2(m) ? void 0 : (c(), setTimeout(() => a(m), 200));
+      if (r.open) return true === A2(m) ? void 0 : (l(), setTimeout(() => a(m), 200));
       i = { ...m };
-      let { content: l } = i;
-      return e.IS(l, String, HTMLElement) || l?.isJQx ? b() : true;
+      let { content: u } = i;
+      return e.IS(u, String, HTMLElement) || u?.isJQx ? T() : true;
     }
-    function c() {
-      return i.modal ? O3(i.warnMessage) : L2();
+    function l() {
+      return i.modal ? O3(i.warnMessage) : v2();
     }
-    function S2(m) {
-      for (let [l, y] of Object.entries(i)) if (y !== m[l]) return false;
+    function A2(m) {
+      for (let [u, p2] of Object.entries(i)) if (p2 !== m[u]) return false;
       return true;
     }
-    function b() {
+    function T() {
       n.clear();
-      let { content: m, modal: l, closeAfter: y } = i;
-      l = e.IS(l, Boolean) ? l : false;
-      let _2 = l ? "" : e('<div id="closeHandleIcon">');
-      n.append(_2, e.IS(m, String) ? e(`<div>${m}</div>`) : m), r.showModal(), !l && e.IS(y, Number) && A2(c, y);
+      let { content: m, modal: u, closeAfter: p2 } = i;
+      u = e.IS(u, Boolean) ? u : false;
+      let w = u ? "" : e('<div id="closeHandleIcon">');
+      n.append(w, e.IS(m, String) ? e(`<div>${m}</div>`) : m), r.showModal(), !u && e.IS(p2, Number) && _2(l, p2);
     }
-    function L2() {
+    function v2() {
       if (r.close(i.returnValue), g(), e.IS(i.callback, Function)) return t.push(setTimeout(() => i.callback(i.returnValue), 200));
       i = {};
     }
     function g() {
       t.forEach((m) => clearTimeout(m)), t = [];
     }
-    function T({ callback: m, value: l } = {}) {
-      i.returnValue = l, i.modal = false, i.callback = m || i.callback, c();
+    function S2({ callback: m, value: u } = {}) {
+      i.returnValue = u, i.modal = false, i.callback = m || i.callback, l();
     }
-    function E2({ evt: m }) {
-      if (!(Object.keys(i).length < 1 || !r.open) && (m.type === "cancel" && i.modal && m.preventDefault(), m.target.closest("#closeHandleIcon") || !m.target.closest("#jqxPopupContent"))) return i.activeTimer && clearTimeout(i.activeTimer), c();
+    function b({ evt: m }) {
+      if (!(Object.keys(i).length < 1 || !r.open) && (m.type === "cancel" && i.modal && m.preventDefault(), m.target.closest("#closeHandleIcon") || !m.target.closest("#jqxPopupContent"))) return i.activeTimer && clearTimeout(i.activeTimer), l();
     }
-    function A2(m, l) {
-      e.IS(m, Function) && e.IS(l, Number) && l > 0 && (g(), t.push(setTimeout(m, l * 1e3)));
+    function _2(m, u) {
+      e.IS(m, Function) && e.IS(u, Number) && u > 0 && (g(), t.push(setTimeout(m, u * 1e3)));
     }
-    function h3(m) {
+    function y(m) {
       return (m.node ?? m).outerHTML ?? m;
     }
     function O3(m) {
       if (!e.IS(m, String, HTMLElement) && !m?.isJQx) return;
-      m = h3(m);
-      let l = n.find$(".warn");
+      m = y(m);
+      let u = n.find$(".warn");
       switch (true) {
-        case l.is.empty:
-          l = e(`<div class="warn">${m}</div>`);
+        case u.is.empty:
+          u = e(`<div class="warn">${m}</div>`);
         default:
-          n.append(l.addClass("active")), A2(() => n.find$(".warn").removeClass("active"), 5);
+          n.append(u.addClass("active")), _2(() => n.find$(".warn").removeClass("active"), 5);
       }
     }
   }
-  function we(e) {
+  function Me(e) {
     let t = {}, n = "anonymous_";
     function r(g) {
       if (g) {
-        let { handler: T, capture: E2, type: A2 } = g;
-        document.addEventListener(A2, T, { capture: E2 });
+        let { handler: S2, capture: b, type: _2 } = g;
+        document.addEventListener(_2, S2, { capture: b });
       }
     }
     function i(g) {
       if (g) {
-        let { type: T, handler: E2, capture: A2 } = g;
-        document.removeEventListener(T, E2, { capture: A2 });
+        let { type: S2, handler: b, capture: _2 } = g;
+        document.removeEventListener(S2, b, { capture: _2 });
       }
     }
-    function a(g, T, E2, A2) {
-      return function(h3) {
-        if (!$(T)) return g({ evt: h3 });
-        let O3 = h3.target.closest(T);
+    function a(g, S2, b, _2) {
+      return function(y) {
+        if (!U(S2)) return g({ evt: y });
+        let O3 = y.target.closest(S2);
         if (O3) {
           let m = e(O3);
-          g({ self: m, me: m, evt: h3 }), E2 && b(h3.type, A2);
+          g({ self: m, me: m, evt: y }), b && T(y.type, _2);
         }
         return true;
       };
     }
-    function c(g) {
+    function l(g) {
       return t[g] = t[g] || {}, t[g];
     }
-    function S2(g, T) {
-      return Object.entries(c(g)).find(([E2]) => E2 === T);
+    function A2(g, S2) {
+      return Object.entries(l(g)).find(([b]) => b === S2);
     }
-    function b(g, T) {
-      let E2 = S2(g, T);
-      E2 && (i(E2[1]), delete t[g][T], delete Oe[T], v.warn(`Removed listener [${T}] for event type [${g}].`));
+    function T(g, S2) {
+      let b = A2(g, S2);
+      b && (i(b[1]), delete t[g][S2], delete Pe[S2], D.warn(`Removed listener [${S2}] for event type [${g}].`));
     }
-    function L2(g) {
-      let { type: T, handler: E2, name: A2, capture: h3, once: O3, selector: m, node: l, about: y } = g;
-      t[T] = t[T] || {};
-      let _2 = Dn(A2 || E2.name), D2 = E2;
-      if (l instanceof HTMLElement) {
-        let R2 = l.dataset.hid || _2;
-        l.dataset.hid = R2, m = `[data-hid=${R2}]`;
+    function v2(g) {
+      let { type: S2, handler: b, name: _2, capture: y, once: O3, selector: m, node: u, about: p2 } = g;
+      t[S2] = t[S2] || {};
+      let w = Mn(_2 || b.name), N2 = b;
+      if (u instanceof HTMLElement) {
+        let R2 = u.dataset.hid || w;
+        u.dataset.hid = R2, m = `[data-hid=${R2}]`;
       }
-      return true === !t[T][_2] ? (v.log(`JQx: created listener for event type ${T}, with handler name ${_2}`), t[T][_2] = { name: _2, handler: a(E2, m, O3, _2), capture: Jr(T, h3), once: !!O3, type: T, initialHandler: D2, selector: !!m && m || false, about: !!y && y || false, unListen() {
-        b(T, _2);
-      } }, t[T][_2]) : console.warn(`The listener [${_2}] for [${T}] exists, it is not re-assigned.`);
+      return true === !t[S2][w] ? (D.log(`JQx: created listener for event type ${S2}, with handler name ${w}`), t[S2][w] = { name: w, handler: a(b, m, O3, w), capture: eo(S2, y), once: !!O3, type: S2, initialHandler: N2, selector: !!m && m || false, about: !!p2 && p2 || false, unListen() {
+        T(S2, w);
+      } }, t[S2][w]) : console.warn(`The listener [${w}] for [${S2}] exists, it is not re-assigned.`);
     }
     return { remove(...g) {
-      return b(...g);
+      return T(...g);
     }, listen: function(g) {
-      let { type: T, handler: E2 } = g;
-      if (!$(T) || !p(E2, Function)) return;
-      let A2 = L2(g);
-      if (A2) return r(A2), { type: T, name: A2.name, unListen() {
-        b(T, A2.name);
+      let { type: S2, handler: b } = g;
+      if (!U(S2) || !d(b, Function)) return;
+      let _2 = v2(g);
+      if (_2) return r(_2), { type: S2, name: _2.name, unListen() {
+        T(S2, _2.name);
       } };
     }, get ListenerStore() {
       return Object.freeze({ ...t });
     } };
   }
-  function Qr(e, t) {
-    return t ? Et.addTag(e) : Et.removeTag(e);
+  function no(e, t) {
+    return t ? St.addTag(e) : St.removeTag(e);
   }
-  function Gr(e, t) {
-    return t ? Et.addAttribute(e) : Et.removeAttribute(e);
+  function ro(e, t) {
+    return t ? St.addAttribute(e) : St.removeAttribute(e);
   }
-  var at = { allowTag(e) {
-    Qr(e, true);
+  var ut = { allowTag(e) {
+    no(e, true);
   }, prohibitTag(e) {
-    Qr(e, false);
+    no(e, false);
   }, allowAttributes(e) {
-    Gr(e, true);
+    ro(e, true);
   }, prohibitAttributes(e) {
-    Gr(e, false);
+    ro(e, false);
   } };
-  dr();
-  var v = Ss();
-  var Es = ["load", "unload", "scroll", "focus", "blur", "DOMNodeRemovedFromDocument", "DOMNodeInsertedIntoDocument", "loadstart", "progress", "error", "abort", "load", "loadend", "pointerenter", "pointerleave", "readystatechange"];
-  var V = Object.freeze(new Proxy({ start: "afterbegin", afterbegin: "afterbegin", end: "beforeend", beforeend: "beforeend", before: "beforebegin", beforebegin: "beforebegin", after: "afterend", afterend: "afterend" }, { get(e, t) {
+  Tr();
+  var D = Ws();
+  var js = ["load", "unload", "scroll", "focus", "blur", "DOMNodeRemovedFromDocument", "DOMNodeInsertedIntoDocument", "loadstart", "progress", "error", "abort", "load", "loadend", "pointerenter", "pointerleave", "readystatechange"];
+  var q = Object.freeze(new Proxy({ start: "afterbegin", afterbegin: "afterbegin", end: "beforeend", beforeend: "beforeend", before: "beforebegin", beforebegin: "beforebegin", after: "afterend", afterend: "afterend" }, { get(e, t) {
     return e[String(t).toLowerCase()] ?? e[t];
   } }));
-  var As = [...Array(26)].map((e, t) => String.fromCharCode(t + 65)).concat([...Array(26)].map((e, t) => String.fromCharCode(t + 97))).concat([...Array(10)].map((e, t) => `${t}`));
-  var Rn = Object.freeze({ get(e, t) {
-    return e[St(t)] || e[t];
+  var Bs = [...Array(26)].map((e, t) => String.fromCharCode(t + 65)).concat([...Array(26)].map((e, t) => String.fromCharCode(t + 97))).concat([...Array(10)].map((e, t) => `${t}`));
+  var In = Object.freeze({ get(e, t) {
+    return e[wt(t)] || e[t];
   }, enumerable: false, configurable: false });
-  var Oe = {};
-  var Aa = !!document.createElement("span").setHTML;
-  function vn() {
+  var Pe = {};
+  var Ba = !!document.createElement("span").setHTML;
+  function Fn() {
     let e = setTimeout(() => {
     });
     for (; e >= 0; ) clearTimeout(e--);
   }
-  function Dn(e) {
-    return $(e) && !/^handler|handlers$/gi.test(e.trim()) ? e.trim() : Yr();
+  function Mn(e) {
+    return U(e) && !/^handler|handlers$/gi.test(e.trim()) ? e.trim() : oo();
   }
-  function Yr(e) {
+  function oo(e) {
     let t = `anonymous_${Math.random().toString(36).slice(2)}`;
-    return Oe[t] ? Yr() : (Oe[t] = t, t);
+    return Pe[t] ? oo() : (Pe[t] = t, t);
   }
-  function Jr(e, t) {
-    return !!Es.find((n) => n === e) || !!t;
+  function eo(e, t) {
+    return !!js.find((n) => n === e) || !!t;
   }
-  function De(e) {
+  function He(e) {
     return e && (e.textContent = "");
   }
-  function Kt(e, t = 0, n = true) {
-    return e = e?.parentElement, t += e ? e[n ? "scrollTop" : "scrollLeft"] : 0, e ? Kt(e, t, n) : t;
+  function oe(e, t = 0, n = true) {
+    return e = e?.parentElement, t += e ? e[n ? "scrollTop" : "scrollLeft"] : 0, e ? oe(e, t, n) : t;
   }
-  function $(e, t = 1) {
-    return t = p(t, Number) && t || 1, p(e, String) && e.length >= t;
+  function U(e, t = 1) {
+    return t = d(t, Number) && t || 1, d(e, String) && e.length >= t;
   }
-  function Wr(e, t = 120) {
+  function qr(e, t = 120) {
     return `${e}`.trim().slice(0, t).replace(/>\s+</g, "><").replace(/</g, "&lt;").replace(/\s{2,}/g, " ").replace(/\n/g, "\\n") + (e.length > t ? " &hellip;" : "").trim();
   }
   function jt(e) {
-    if (true === p(e, String)) {
+    if (true === d(e, String)) {
       let t = document.createElement("div");
       return t.append(e), t.innerHTML;
     } else return e;
   }
-  function Nn(e) {
-    return p(e, String) && Object.assign(document.createElement("textarea"), { innerHTML: e }).textContent || e;
+  function Pn(e) {
+    return d(e, String) && Object.assign(document.createElement("textarea"), { innerHTML: e }).textContent || e;
   }
-  function Ss() {
+  function Ws() {
     let [e, t] = [false, true], n = [], r = { get on() {
       return e = true, r;
     }, get off() {
@@ -1520,16 +1589,16 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     function a() {
       t = false;
     }
-    function c(...L2) {
-      return n.unshift(...L2.map((g) => `${Le()} \u2A3B ${Nn(g)}`)), console.error(n.slice(0, L2.length).join(`
+    function l(...v2) {
+      return n.unshift(...v2.map((g) => `${Fe()} \u2A3B ${Pn(g)}`)), console.error(n.slice(0, v2.length).join(`
 `)), r;
     }
-    function S2(...L2) {
-      return n.unshift(...L2.map((g) => `${Le()} \u26A0 ${Nn(g)}`)), console.warn(n.slice(0, L2.length).join(`
+    function A2(...v2) {
+      return n.unshift(...v2.map((g) => `${Fe()} \u26A0 ${Pn(g)}`)), console.warn(n.slice(0, v2.length).join(`
 `)), r;
     }
-    function b(...L2) {
-      let g = L2.map((T) => `${Le()} \u2714 ${Nn(T)}`);
+    function T(...v2) {
+      let g = v2.map((S2) => `${Fe()} \u2714 ${Pn(S2)}`);
       switch (!t && n.unshift(...g), e) {
         case true:
           console.log(g.join(`
@@ -1538,110 +1607,110 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
           return r;
       }
     }
-    return Object.defineProperties(r, { log: { value: b, enumerable: false }, error: { value: c, enumerable: false }, warn: { value: S2, enumerable: false } }), Object.freeze(r);
+    return Object.defineProperties(r, { log: { value: T, enumerable: false }, error: { value: l, enumerable: false }, warn: { value: A2, enumerable: false } }), Object.freeze(r);
   }
-  function Le() {
-    return ((e) => `[${xe(e.getHours())}:${xe(e.getMinutes())}:${xe(e.getSeconds())}.${xe(e.getMilliseconds(), 3)}]`)(/* @__PURE__ */ new Date());
+  function Fe() {
+    return ((e) => `[${Ie(e.getHours())}:${Ie(e.getMinutes())}:${Ie(e.getSeconds())}.${Ie(e.getMilliseconds(), 3)}]`)(/* @__PURE__ */ new Date());
   }
-  function Ne(e, t) {
+  function $e(e, t) {
     if (e) for (let [n, r] of Object.entries(t)) {
-      if (n = pt(n.trim()), /javascript:/i.test(String(r))) {
-        v.error(`[instance].attr: ${r}  not allowed`);
+      if (n = yt(n.trim()), /javascript:/i.test(String(r))) {
+        D.error(`[instance].attr: ${r}  not allowed`);
         continue;
       }
-      if (n.startsWith("data")) return Pe(e, r);
-      if (Re(e, n)) return ve(e, t);
-      p(r, String) && (e.setAttribute(n, r.split(/[, ]/)?.join(" ")), W(e));
+      if (n.startsWith("data")) return Ue(e, r);
+      if (ze(e, n)) return ke(e, t);
+      d(r, String) && (e.setAttribute(n, r.split(/[, ]/)?.join(" ")), J(e));
     }
   }
-  function Re(e, t) {
+  function ze(e, t) {
     let n = e.cloneNode();
     return n[t] = 42, !!n.getAttribute(t);
   }
-  function _s(e) {
+  function Js(e) {
     return e.replace(/data/i, "").replace(/^-/, "");
   }
-  function ve(e, t) {
-    for (let [n, r] of Object.entries(t)) switch (n = n.trim(), n = !/^data/.test(n) && /-/.test(n) ? St(n) : n, true) {
+  function ke(e, t) {
+    for (let [n, r] of Object.entries(t)) switch (n = n.trim(), n = !/^data/.test(n) && /-/.test(n) ? wt(n) : n, true) {
       case n.startsWith("on"):
-        v.error(`JQx: [instance].prop => '${n}' not allowed`);
+        D.error(`JQx: [instance].prop => '${n}' not allowed`);
         break;
       case (typeof r == "function" || /javascript/i.test(String(r))):
-        v.error(`JQx: [instance].prop => '${n}: ${r.toString()}' not allowed`);
+        D.error(`JQx: [instance].prop => '${n}: ${r.toString()}' not allowed`);
         break;
       case n.startsWith("data"):
-        n = _s(n), r = p(r, Object) ? r : { [n]: r }, Ne(e, { data: r });
+        n = Js(n), r = d(r, Object) ? r : { [n]: r }, $e(e, { data: r });
         break;
       default:
         e[n] = r;
     }
-    W(e);
+    J(e);
   }
-  function Pe(e, t) {
-    if (e && p(t, Object)) {
-      for (let [n, r] of Object.entries(t)) n = n.replace(/[^a-zA-Z0-9-_]/g, ""), e.setAttribute(`data-${pt(n)}`, r);
-      W(e);
+  function Ue(e, t) {
+    if (e && d(t, Object)) {
+      for (let [n, r] of Object.entries(t)) n = n.replace(/[^a-zA-Z0-9-_]/g, ""), e.setAttribute(`data-${yt(n)}`, r);
+      J(e);
     }
   }
-  function Ce(e) {
-    return e ? e.EL ? [e.EL] : p(e, NodeList) ? [...e] : mt(e) ? [e] : ee(e) ? e : e.isJQx ? e.collection : void 0 : [];
+  function je(e) {
+    return e ? e.EL ? [e.EL] : d(e, NodeList) ? [...e] : ht(e) ? [e] : ae(e) ? e : e.isJQx ? e.collection : void 0 : [];
   }
-  function ws(e) {
+  function Qs(e) {
     return [...e.matchAll(/\p{Pe}|\p{Z}/gu)].at(-1)?.index ?? e.length;
   }
-  function Zt(e, { at: t, html: n = false, wordBoundary: r = false } = {}) {
+  function re(e, { at: t, html: n = false, wordBoundary: r = false } = {}) {
     if (n = n?.constructor === Boolean && n || false, r = r?.constructor === Boolean && r || false, e.length <= t) return e;
-    let i = e.slice(0, t - 1), a = n ? "&hellip;" : "...", c = r ? ws(i) : i.length;
-    return (r ? i.slice(0, c + 1).trim() : i) + a;
+    let i = e.slice(0, t - 1), a = n ? "&hellip;" : "...", l = r ? Qs(i) : i.length;
+    return (r ? i.slice(0, l + 1).trim() : i) + a;
   }
-  function vt(e, t, n = true, ...r) {
-    if (e.is.empty) return v.log("[JQx instance].[before(Me) | after(Me) | andThen]: instance is empty."), e;
-    if (r = r.map((a) => a.isJQx ? a.node : p(a, String) ? t(a).node ?? a : W(a)), r.find((a) => !p(a, String, Element))) {
+  function Mt(e, t, n = true, ...r) {
+    if (e.is.empty) return D.log("[JQx instance].[before(Me) | after(Me) | andThen]: instance is empty."), e;
+    if (r = r.map((a) => a.isJQx ? a.node : d(a, String) ? t(a).node ?? a : J(a)), r.find((a) => !d(a, String, Element))) {
       let a = n ? "after" : "before";
-      return v.log(`[JQx instance].[${a}(Me)]: invalid/-sufficient input.`), e;
+      return D.log(`[JQx instance].[${a}(Me)]: invalid/-sufficient input.`), e;
     }
     return e.node[n ? "after" : "before"](...r), e;
   }
-  function mt(e) {
-    return p(e, Text, HTMLElement, Comment);
+  function ht(e) {
+    return d(e, Text, HTMLElement, Comment);
   }
-  function qt(e, t) {
-    if (p(t, Object)) for (let [n, r] of Object.entries(t)) {
+  function ie(e, t) {
+    if (d(t, Object)) for (let [n, r] of Object.entries(t)) {
       let i;
-      /!important/i.test(r) && (r = r.slice(0, r.indexOf("!")).trim(), i = "important"), e.style.setProperty(pt(n), r, i);
+      /!important/i.test(r) && (r = r.slice(0, r.indexOf("!")).trim(), i = "important"), e.style.setProperty(yt(n), r, i);
     }
   }
-  function At(e) {
+  function _t(e) {
     let t = e.cloneNode(true);
     return t.removeAttribute && t.removeAttribute("id"), e.isConnected ? e.remove() : e = null, t;
   }
-  function Vr(e) {
-    if (!p(e, HTMLElement)) return;
-    let t = e.style, n = getComputedStyle(e), r = !![t.visibility, n.visibility].includes("hidden"), i = !![t.display, n.display].includes("none"), a = !!e.hidden, c = parseInt(n.height) < 1 || parseInt(n.width) < 1, S2 = e.offsetTop < 0 || e.offsetLeft + e.offsetWidth < 0 || e.offsetLeft > document.body.offsetWidth, b = +n.opacity == 0 || +(t.opacity || 1) == 0;
-    return !(a || S2 || b || i || r || c);
+  function io(e) {
+    if (!d(e, HTMLElement)) return;
+    let t = e.style, n = getComputedStyle(e), r = !![t.visibility, n.visibility].includes("hidden"), i = !![t.display, n.display].includes("none"), a = !!e.hidden, l = parseInt(n.height) < 1 || parseInt(n.width) < 1, A2 = e.offsetTop < 0 || e.offsetLeft + e.offsetWidth < 0 || e.offsetLeft > document.body.offsetWidth, T = +n.opacity == 0 || +(t.opacity || 1) == 0;
+    return !(a || A2 || T || i || r || l);
   }
-  function Xr(e) {
+  function so(e) {
     return e?.isConnected ? !![...document.querySelectorAll(":is(:read-write)")].find((t) => t === e) : false;
   }
-  function Zr(e) {
-    return e?.filter((t) => t).reduce((t, n) => t.concat(Mn(n) ? `<!--${n.data}-->` : Ie(n) ? n.textContent : n.outerHTML), "");
+  function ao(e) {
+    return e?.filter((t) => t).reduce((t, n) => t.concat(zn(n) ? `<!--${n.data}-->` : We(n) ? n.textContent : n.outerHTML), "");
   }
-  function xe(e, t = 2) {
+  function Ie(e, t = 2) {
     return `${e}`.padStart(t, "0");
   }
-  function Kr(e, t = 0) {
+  function co(e, t = 0) {
     return [e, t] = [Math.floor(e), Math.ceil(t)], Math.floor([...crypto.getRandomValues(new Uint32Array(1))].shift() / 2 ** 32 * (e - t + 1) + t);
   }
-  function Me() {
-    return `_${Os(As).slice(0, 8).join("")}`;
+  function Be() {
+    return `_${Gs(Bs).slice(0, 8).join("")}`;
   }
-  function Pn(e) {
-    return e = p(e, String) && /,/.test(e) ? e.split(",").map((t) => t.trim().toLowerCase()).filter((t) => t.length > 0) : e, p(e, Array) ? e : p(e, String) && e?.trim().toLowerCase() || "";
+  function Hn(e) {
+    return e = d(e, String) && /,/.test(e) ? e.split(",").map((t) => t.trim().toLowerCase()).filter((t) => t.length > 0) : e, d(e, Array) ? e : d(e, String) && e?.trim().toLowerCase() || "";
   }
-  function qr(e) {
+  function lo(e) {
     return e?.isConnected ? !![...document.querySelectorAll(":is(:modal)")].find((t) => t === e) : false;
   }
-  function Cn(e, t) {
+  function $n(e, t) {
     switch (e = String(e).trim(), true) {
       case /^(0|false|f)$/i.test(e):
         return false;
@@ -1651,78 +1720,78 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         return t;
     }
   }
-  function Os(e) {
+  function Gs(e) {
     let t = e.length;
     for (; t--; ) {
-      let n = Kr(t);
+      let n = co(t);
       [e[t], e[n]] = [e[n], e[t]];
     }
     return e;
   }
-  function St(e) {
-    return p(e, String) ? e.toLowerCase().split("-").map((t, n) => n && `${xs(t)}` || t).join("") : e;
+  function wt(e) {
+    return d(e, String) ? e.toLowerCase().split("-").map((t, n) => n && `${Ys(t)}` || t).join("") : e;
   }
-  function pt(e) {
+  function yt(e) {
     return e.replace(/[A-Z]/g, (t) => `-${t.toLowerCase()}`).replace(/^-|-$/, "");
   }
-  function xs([e, ...t]) {
+  function Ys([e, ...t]) {
     return `${e?.toUpperCase() ?? e}${t.join("")}`;
   }
-  function Ie(e) {
-    return p(e, Comment, Text);
+  function We(e) {
+    return d(e, Comment, Text);
   }
-  function Mn(e) {
-    return p(e, Comment);
+  function zn(e) {
+    return d(e, Comment);
   }
-  function to(e) {
-    return p(e, Text);
+  function uo(e) {
+    return d(e, Text);
   }
-  function te(e) {
-    return p(e, String) && /^<|>$/.test(`${e}`.trim());
+  function se(e) {
+    return d(e, String) && /^<|>$/.test(`${e}`.trim());
   }
-  function ee(e) {
-    return p(e, Array) && !e?.find((t) => !mt(t));
+  function ae(e) {
+    return d(e, Array) && !e?.find((t) => !ht(t));
   }
-  function Fe(e) {
-    return p(e, Array) && !e?.find((t) => !te(t));
+  function Je(e) {
+    return d(e, Array) && !e?.find((t) => !se(t));
   }
-  function M(e, t) {
-    let n = e.collection.filter((r) => !Ie(r));
+  function z(e, t) {
+    let n = e.collection.filter((r) => !We(r));
     for (let r = 0; r < n.length; r += 1) t(n[r], r);
     return e;
   }
-  function eo(e) {
+  function fo(e) {
     if (e.node) {
-      let t = p(e.node, Comment) ? `<!--${e.node.textContent}-->` : e.HTML.get(1).split(">")[0];
+      let t = d(e.node, Comment) ? `<!--${e.node.textContent}-->` : e.HTML.get(1).split(">")[0];
       return t.length > 45 ? `${t.slice(0, 35)} ...` : `${t}>`;
     }
     return "";
   }
-  function In(e, t, n) {
-    let r = t !== document.body && p(e, String) && e.toLowerCase() !== "body" ? t : document;
-    if (!(!p(e, String) || e.trim().length < 1)) try {
+  function kn(e, t, n) {
+    let r = t !== document.body && d(e, String) && e.toLowerCase() !== "body" ? t : document;
+    if (!(!d(e, String) || e.trim().length < 1)) try {
       n.collection = [...r.querySelectorAll(e)];
     } catch {
-      v.warn(`JQx: Invalid CSS querySelector "${p(e, String) ? e : "Not a string!"}"`);
+      D.warn(`JQx: Invalid CSS querySelector "${d(e, String) ? e : "Not a string!"}"`);
     }
   }
-  function no() {
-    return { isCommentOrTextNode: Ie, isNode: mt, isComment: Mn, isText: to, isHtmlString: te, isArrayOfHtmlElements: ee, isArrayOfHtmlStrings: Fe, ElemArray2HtmlString: Zr, input2Collection: Ce, setCollectionFromCssSelector: In, cssRuleEdit: Qt({ createWithId: "JQxStylesheet" }) };
+  function mo() {
+    return { isCommentOrTextNode: We, isNode: ht, isComment: zn, isText: uo, isHtmlString: se, isArrayOfHtmlElements: ae, isArrayOfHtmlStrings: Je, ElemArray2HtmlString: ao, input2Collection: je, setCollectionFromCssSelector: kn, cssRuleEdit: Zt({ createWithId: "JQxStylesheet" }) };
   }
-  function ro() {
+  function po() {
     let t = Object.freeze({ notInDOM: "n/a", writable: "n/a", modal: "n/a", empty: true, open: "n/a", visible: "n/a" });
     return (n) => {
       let r = n.node;
-      return p(r, Node) ? Object.freeze({ get writable() {
-        return Xr(r);
+      return d(r, Node) ? Object.freeze({ get writable() {
+        return so(r);
       }, get modal() {
-        return qr(r);
+        return lo(r);
       }, get inDOM() {
         return r.isConnected;
       }, get open() {
         return r.open ?? false;
       }, get visible() {
-        return Vr(r);
+        return io(r);
       }, get disabled() {
         return r.hasAttribute("readonly") || r.hasAttribute("disabled");
       }, get empty() {
@@ -1732,34 +1801,34 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       } }) : t;
     };
   }
-  function oo(e, t, n, r) {
-    W(e), n && p(t, String) && (t = { [t]: n === "-" ? "" : n });
+  function go(e, t, n, r) {
+    J(e), n && d(t, String) && (t = { [t]: n === "-" ? "" : n });
     let i;
-    t.className && (i = t.className, delete t.className), i = [...e.classList].find((c) => c.startsWith("JQxClass-") || i && c === i) || i || `JQxClass-${Me().slice(1)}`, r.editCssRule(`.${i}`, t), e.classList.add(i);
+    t.className && (i = t.className, delete t.className), i = [...e.classList].find((l) => l.startsWith("JQxClass-") || i && l === i) || i || `JQxClass-${Be().slice(1)}`, r.editCssRule(`.${i}`, t), e.classList.add(i);
   }
-  var Ls = ro();
-  function io(e) {
-    return { factoryExtensions: Ds(e), instanceExtensions: Ns(e) };
+  var Vs = po();
+  function ho(e) {
+    return { factoryExtensions: Xs(e), instanceExtensions: Zs(e) };
   }
-  function Ds(e) {
+  function Xs(e) {
     return { data(t) {
       return { get all() {
-        return new Proxy(t[0]?.dataset ?? {}, Rn);
+        return new Proxy(t[0]?.dataset ?? {}, In);
       }, set(n = {}) {
-        if (!t.is.empty && p(n, Object)) for (let [r, i] of Object.entries(n)) t.setData({ [r]: i });
+        if (!t.is.empty && d(n, Object)) for (let [r, i] of Object.entries(n)) t.setData({ [r]: i });
         return t;
       }, get(n, r) {
         return t.data.all[n] ?? r;
       }, add(n = {}) {
-        if (!t.is.empty && p(n, Object)) for (let [r, i] of Object.entries(n)) t.setData({ [r]: i });
+        if (!t.is.empty && d(n, Object)) for (let [r, i] of Object.entries(n)) t.setData({ [r]: i });
         return t;
       }, remove(n) {
-        return t[0]?.removeAttribute(`data-${pt(n)}`), t;
+        return t[0]?.removeAttribute(`data-${yt(n)}`), t;
       } };
     }, dimensions(t) {
-      if (t.is.empty) return v.error("[JQx instance].dimensions called on empty instance"), { error: "[JQx instance].dimensions: NO ELEMENTS" };
+      if (t.is.empty) return D.error("[JQx instance].dimensions called on empty instance"), { error: "[JQx instance].dimensions: NO ELEMENTS" };
       let { node: n } = t, r = n.getBoundingClientRect().toJSON();
-      return r.scrollTopDistance = Kt(n, 0), r.scrollLeftDistance = Kt(n, 0, false), r;
+      return r.scrollTopDistance = oe(n, 0), r.scrollLeftDistance = oe(n, 0, false), r;
     }, node(t) {
       return t[0];
     }, HTML(t) {
@@ -1768,17 +1837,17 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         return r ? jt(i ?? "") : i;
       }, set(n, r = false, i = false) {
         n = n.isJQx ? n.HTML.get(1) : n;
-        let a = p(n, String);
+        let a = d(n, String);
         return n = a && i ? jt(n) : n, a && (n || "").trim().length && t.html(n, r), t;
       }, replace(n, r = false) {
         return t.HTML.set(n, false, r);
       }, append(n, r = false) {
-        return n = p(n, HTMLElement) ? e(n).HTML.get(1) : n.isJQx ? n.HTML.get(1) : n, t.HTML.set(n, true, r);
+        return n = d(n, HTMLElement) ? e(n).HTML.get(1) : n.isJQx ? n.HTML.get(1) : n, t.HTML.set(n, true, r);
       }, insert(n, r = false) {
-        return n = p(n, HTMLElement) ? e(n).HTML.get(1) : n.isJQx ? n.HTML.get(1) : n, t.HTML.set(n + t.HTML.get(), false, r);
+        return n = d(n, HTMLElement) ? e(n).HTML.get(1) : n.isJQx ? n.HTML.get(1) : n, t.HTML.set(n + t.HTML.get(), false, r);
       } };
     }, is(t) {
-      return Ls(t);
+      return Vs(t);
     }, length(t) {
       return t.collection.length;
     }, outerHtml(t) {
@@ -1796,62 +1865,62 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       }, inSheet(n) {
         return t.css(n);
       }, valueOf(n) {
-        return t.is.empty ? void 0 : getComputedStyle(t[0])[pt(n)];
+        return t.is.empty ? void 0 : getComputedStyle(t[0])[yt(n)];
       }, nwRule(n) {
         return t.Style.byRule({ rules: n });
       }, byRule({ classes2Apply: n = [], rules: r = [] } = {}) {
-        let a = p(r, String) && !n.length ? r.split("{")[0].trim() : "";
-        if (r = r && p(r, String) ? [r] : r, n = n && p(n, String) ? [n] : n, (r?.length || n?.length) && (r?.length && e.editCssRules(...r), n)) for (let c of n) t.addClass(c);
+        let a = d(r, String) && !n.length ? r.split("{")[0].trim() : "";
+        if (r = r && d(r, String) ? [r] : r, n = n && d(n, String) ? [n] : n, (r?.length || n?.length) && (r?.length && e.editCssRules(...r), n)) for (let l of n) t.addClass(l);
         return a?.startsWith(".") && t.addClass(a.slice(1)), a?.startsWith("#") && !t.attr("id") && t.prop({ id: a.slice(1) }), t;
       } };
     } };
   }
-  function Ns(e) {
+  function Zs(e) {
     return { addClass(t, ...n) {
-      return M(t, (r) => r && n.forEach((i) => $(i) && r.classList.add(i)));
+      return z(t, (r) => r && n.forEach((i) => U(i) && r.classList.add(i)));
     }, after(t, ...n) {
-      return vt(t, e, true, ...n);
+      return Mt(t, e, true, ...n);
     }, afterMe(t, ...n) {
-      return vt(t, e, true, ...n);
+      return Mt(t, e, true, ...n);
     }, andThen(t, ...n) {
-      return vt(t, e, true, ...n);
+      return Mt(t, e, true, ...n);
     }, append(t, ...n) {
       if (t.is.empty || n.length < 1) return t;
       let r = t.length === 1;
       for (let i of n) {
-        if (!i.isJQx && $(i)) {
-          let a = i.trim(), S2 = !/^<(.+)[^>]+>$/m.test(a) ? e.text(i) : st(i);
-          M(t, (b) => b.append(r ? S2 : At(S2)));
+        if (!i.isJQx && U(i)) {
+          let a = i.trim(), A2 = !/^<(.+)[^>]+>$/m.test(a) ? e.text(i) : lt(i);
+          z(t, (T) => T.append(r ? A2 : _t(A2)));
         }
-        mt(i) && (W(i), M(t, (a) => a.append(r ? i : At(i)))), i.isJQx && !i.is.empty && M(t, (a) => i.collection.forEach((c) => a.append(r ? c : At(c))));
+        ht(i) && (J(i), z(t, (a) => a.append(r ? i : _t(i)))), i.isJQx && !i.is.empty && z(t, (a) => i.collection.forEach((l) => a.append(r ? l : _t(l))));
       }
       return t;
     }, appendTo(t, n) {
-      return n = typeof n == "string" ? e(n) : n, true === (!n?.isJQx && !p(n, HTMLElement) || n?.collection?.length < 1) ? (e.warn("[JQx instance].appendTo: invalid input"), t) : ((n.isJQx ? n : e(n)).append(t), t);
+      return n = typeof n == "string" ? e(n) : n, true === (!n?.isJQx && !d(n, HTMLElement) || n?.collection?.length < 1) ? (e.warn("[JQx instance].appendTo: invalid input"), t) : ((n.isJQx ? n : e(n)).append(t), t);
     }, attr(t, n, r) {
-      if (!t.node || p(t.node, Text, Comment)) return t;
-      if (!r && $(n)) return n = pt(n), n === "class" ? [...t.node.classList].join(" ") : t.node.getAttribute(n);
-      if ($(n) && r && (n = pt(n), true === n.startsWith("data-") ? n = { data: { [n.replace("data-", "")]: r } } : n = { [n]: r }), p(n, Object) && !t.is.empty) {
+      if (!t.node || d(t.node, Text, Comment)) return t;
+      if (!r && U(n)) return n = yt(n), n === "class" ? [...t.node.classList].join(" ") : t.node.getAttribute(n);
+      if (U(n) && r && (n = yt(n), true === n.startsWith("data-") ? n = { data: { [n.replace("data-", "")]: r } } : n = { [n]: r }), d(n, Object) && !t.is.empty) {
         let i = Object.keys(n).find((a) => a.trim().startsWith("on"));
-        i && (v.error(`JQx: [instance].attr => '${i}' not allowed.`), delete n[i]), Ne(t.node, n);
+        i && (D.error(`JQx: [instance].attr => '${i}' not allowed.`), delete n[i]), $e(t.node, n);
       }
       return t;
     }, before(t, ...n) {
-      return vt(t, e, false, ...n);
+      return Mt(t, e, false, ...n);
     }, beforeMe(t, ...n) {
-      vt(t, e, false, ...n);
+      Mt(t, e, false, ...n);
     }, clear(t) {
-      return M(t, De);
+      return z(t, He);
     }, closest(t, n) {
-      let r = $(n) ? t.node?.closest(n) : void 0;
+      let r = U(n) ? t.node?.closest(n) : void 0;
       return r ? e(r) : t;
     }, computedStyle(t, n) {
       let { node: r } = t;
       return r && getComputedStyle(r)[n];
     }, css(t, n, r) {
-      return M(t, (i) => oo(i, n, r, e));
+      return z(t, (i) => go(i, n, r, e));
     }, duplicate(t, n = false, r = document.body) {
-      if (true === t.is.empty) return v.error("Duplicating an empty JQx instance is not possible"), t;
+      if (true === t.is.empty) return D.error("Duplicating an empty JQx instance is not possible"), t;
       {
         let i = t.collection[0].cloneNode(true);
         return i.childNodes.forEach((a) => {
@@ -1859,9 +1928,9 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         }), n ? e(i).toDOM(r) : e.virtual(i);
       }
     }, each(t, n) {
-      return M(t, n);
+      return z(t, n);
     }, empty(t) {
-      return M(t, De);
+      return z(t, He);
     }, find(t, n) {
       return t.collection.length > 0 ? [...t.first()?.querySelectorAll(n)] : [];
     }, find$(t, n) {
@@ -1875,93 +1944,93 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }, hasClass(t, ...n) {
       return t.is.empty || !t.node.classList.length ? false : n.find((r) => t.node.classList.contains(r)) && true || false;
     }, hide(t) {
-      return M(t, (n) => qt(n, { display: "none !important" }));
+      return z(t, (n) => ie(n, { display: "none !important" }));
     }, html(t, n, r) {
-      switch (n = W(n), true) {
-        case (t.is.empty && !$(n)):
+      switch (n = J(n), true) {
+        case (t.is.empty && !U(n)):
           return "";
-        case !$(n):
+        case !U(n):
           return t.node?.getHTML() ?? "";
         default:
-          let i = st(`<div>${n.isJQx ? n.HTML.get(true) : n}</div>`);
-          return M(t, (c) => (c.textContent = r ? c.textContent : "", c.insertAdjacentHTML(e.at.end, i.getHTML())));
+          let i = lt(`<div>${n.isJQx ? n.HTML.get(true) : n}</div>`);
+          return z(t, (l) => (l.textContent = r ? l.textContent : "", l.insertAdjacentHTML(e.at.end, i.getHTML())));
       }
     }, htmlFor(t, n, r = "", i = false) {
-      if (t.is.empty || !$(n) || !$(r)) return t;
+      if (t.is.empty || !U(n) || !U(r)) return t;
       let a = t.find$(n);
       if (a.length < 1) return t;
-      let c = st(`<span>${W(r)}</span>`);
-      return a.each((S2) => {
-        i || (S2.textContent = ""), S2.insertAdjacentHTML(e.at.end, c?.getHTML());
+      let l = lt(`<span>${J(r)}</span>`);
+      return a.each((A2) => {
+        i || (A2.textContent = ""), A2.insertAdjacentHTML(e.at.end, l?.getHTML());
       }), t;
     }, isEmpty(t) {
       return !t.node;
     }, nth$(t, n) {
       return t.single(n);
     }, on(t, n, ...r) {
-      return true === (t.is.empty || !p(n, String, Array) || !$(n) || r.length < 1) || e.handle({ type: n, node: t.node, handler: r }), t;
+      return true === (t.is.empty || !d(n, String, Array) || !U(n) || r.length < 1) || e.handle({ type: n, node: t.node, handler: r }), t;
     }, once(t, n, ...r) {
-      return true === (t.is.empty || !p(n, String, Array) || !$(n) || r.length < 1) || e.handle({ type: n, once: true, node: t.node, handler: r }), t;
+      return true === (t.is.empty || !d(n, String, Array) || !U(n) || r.length < 1) || e.handle({ type: n, once: true, node: t.node, handler: r }), t;
     }, prepend(t, ...n) {
       if (t.is.empty || !n) return;
       let r = t.length === 1;
       for (let i of n) {
-        if ($(i)) {
+        if (U(i)) {
           i = i.trim();
-          let c = !/^<(.+)[^>]+>$/m.test(i) ? e.text(i) : st(i);
-          c = r ? c : At(c), M(t, (S2) => S2.prepend(c.cloneNode(true)));
+          let l = !/^<(.+)[^>]+>$/m.test(i) ? e.text(i) : lt(i);
+          l = r ? l : _t(l), z(t, (A2) => A2.prepend(l.cloneNode(true)));
         }
-        mt(i) && M(t, (a) => a.prepend(r ? i : At(i))), i.isJQx && !i.is.empty && (i.collection.length > 1 && i.collection.reverse(), M(t, (a) => M(i, (c) => a.prepend(r ? c : At(c)))), i.collection.reverse());
+        ht(i) && z(t, (a) => a.prepend(r ? i : _t(i))), i.isJQx && !i.is.empty && (i.collection.length > 1 && i.collection.reverse(), z(t, (a) => z(i, (l) => a.prepend(r ? l : _t(l)))), i.collection.reverse());
       }
       return t;
     }, prependTo(t, n) {
-      return n = typeof n == "string" ? e(n) : n, true === (!n?.isJQx && !p(n, HTMLElement) || n?.collection?.length < 1) ? (e.warn("[JQx instance].appendTo: invalid input"), t) : ((n.isJQx ? n : e(n)).prepend(t), t);
+      return n = typeof n == "string" ? e(n) : n, true === (!n?.isJQx && !d(n, HTMLElement) || n?.collection?.length < 1) ? (e.warn("[JQx instance].appendTo: invalid input"), t) : ((n.isJQx ? n : e(n)).prepend(t), t);
     }, prop(t, n, r) {
       let i = t.node;
-      if (p(n, String) && !r && !t.is.empty) {
-        let c = n.trim(), S2 = Re(i, c);
-        return true === /^data/.test(c) ? t.attr(c) : (c = /-/.test(c) && !/^aria/.test(c) && S2 ? St(c) : c, S2 ? i.getAttribute(c) : i[c] ?? null);
+      if (d(n, String) && !r && !t.is.empty) {
+        let l = n.trim(), A2 = ze(i, l);
+        return true === /^data/.test(l) ? t.attr(l) : (l = /-/.test(l) && !/^aria/.test(l) && A2 ? wt(l) : l, A2 ? i.getAttribute(l) : i[l] ?? null);
       }
-      let a = p(n, String) ? { [n]: r } : n;
-      return ve(t.node, a), t;
+      let a = d(n, String) ? { [n]: r } : n;
+      return ke(t.node, a), t;
     }, remove(t, n) {
       let r = (a) => a.remove(), i = () => t.collection = t.collection.filter((a) => document.documentElement.contains(a));
       if (n) {
         let a = t.find$(n);
-        return a.is.empty || (M(a, r), i()), t;
+        return a.is.empty || (z(a, r), i()), t;
       }
-      return M(t, r), i(), t;
+      return z(t, r), i(), t;
     }, rmAttr(t, ...n) {
       for (let r of n) t.node.removeAttribute(r);
       return t;
     }, removeClass(t, ...n) {
-      return M(t, (r) => {
+      return z(t, (r) => {
         if (r) for (let i of n) r.classList.remove(i);
       });
     }, renderTo(t, n, r) {
-      return n = p(n, HTMLElement) || n.isJQx ? n : document.body, r = p(r, String) && e.at[r] ? r : e.at.end, t.first$().toDOM(n, r), t;
+      return n = d(n, HTMLElement) || n.isJQx ? n : document.body, r = d(r, String) && e.at[r] ? r : e.at.end, t.first$().toDOM(n, r), t;
     }, replace(t, n, r) {
       let i = t.node;
-      return !n || !p(r, HTMLElement) && !r?.isJQx ? (e.logger.error("JQx replace: invalid replacement value"), t) : ((r.isJQx || p(r, NodeList)) && (r = r[0]), i && n && (n = p(n, String) ? i.querySelectorAll(n) : n.isJQx ? n.collection : n, p(n, HTMLElement, NodeList, Array) && p(r, HTMLElement) && (W(r), (p(n, HTMLElement) ? [n] : [...n]).forEach((a) => a.replaceWith(r.cloneNode(true))))), t);
+      return !n || !d(r, HTMLElement) && !r?.isJQx ? (e.logger.error("JQx replace: invalid replacement value"), t) : ((r.isJQx || d(r, NodeList)) && (r = r[0]), i && n && (n = d(n, String) ? i.querySelectorAll(n) : n.isJQx ? n.collection : n, d(n, HTMLElement, NodeList, Array) && d(r, HTMLElement) && (J(r), (d(n, HTMLElement) ? [n] : [...n]).forEach((a) => a.replaceWith(r.cloneNode(true))))), t);
     }, replaceClass(t, n, ...r) {
-      return M(t, (i) => {
+      return z(t, (i) => {
         i.classList.remove(n);
         for (let a of r) i.classList.add(a);
       });
     }, replaceMe(t, n) {
       return t.replaceWith(n);
     }, replaceWith(t, n) {
-      return n = p(n, Element) ? n : n.isJQx ? n[0] : void 0, n && (t[0].replaceWith(n), t = e.virtual(n)), t;
+      return n = d(n, Element) ? n : n.isJQx ? n[0] : void 0, n && (t[0].replaceWith(n), t = e.virtual(n)), t;
     }, setData(t, n) {
-      return Pe(t.node, n), t;
+      return Ue(t.node, n), t;
     }, show(t) {
-      return M(t, (n) => qt(n, { display: "revert-layer !important" }));
+      return z(t, (n) => ie(n, { display: "revert-layer !important" }));
     }, single(t, n) {
       let r = t.collection.length > 0;
       switch (n = n ?? 0, true) {
-        case (r && p(n, String)):
+        case (r && d(n, String)):
           return t.find$(n);
-        case (r && p(n, Number)):
+        case (r && d(n, Number)):
           return e(t.collection[n]);
         case r:
           return t.collection[0];
@@ -1969,175 +2038,175 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
           return t;
       }
     }, style(t, n, r) {
-      return M(t, (a) => {
-        r && p(n, String) && (n = { [n]: r || "none" }), W(a), qt(a, n);
+      return z(t, (a) => {
+        r && d(n, String) && (n = { [n]: r || "none" }), J(a), ie(a, n);
       });
     }, text(t, n, r = false) {
       switch (true) {
         case t.isEmpty():
           return t;
-        case !p(n, String):
+        case !d(n, String):
           return t.node.textContent;
         default:
-          return M(t, (i) => i.textContent = r ? i.textContent + n : n);
+          return z(t, (i) => i.textContent = r ? i.textContent + n : n);
       }
-    }, toDOM(t, n = document.body, r = V.BeforeEnd) {
-      return t.isVirtual = false, Rt(t.collection, n, r), t;
+    }, toDOM(t, n = document.body, r = q.BeforeEnd) {
+      return t.isVirtual = false, Ct(t.collection, n, r), t;
     }, toggleClass(t, n) {
-      return M(t, (r) => r.classList.toggle(n));
+      return z(t, (r) => r.classList.toggle(n));
     }, toNodeList(t) {
       return [...t.collection].map((n) => document.importNode(n, true));
     }, trigger(t, n, r, i) {
-      r = p(r, Function) ? r : Event, i = p(i, Object) ? { ...i, bubbles: i.bubbles ?? true } : { bubbles: true };
+      r = d(r, Function) ? r : Event, i = d(i, Object) ? { ...i, bubbles: i.bubbles ?? true } : { bubbles: true };
       let a = new r(n, i);
-      return t.is.empty || t.each((c) => c.dispatchEvent(a)), t;
+      return t.is.empty || t.each((l) => l.dispatchEvent(a)), t;
     }, val(t, n) {
       switch (true) {
-        case (t.is.empty || !p(t.node, HTMLInputElement, HTMLSelectElement, HTMLTextAreaElement)):
+        case (t.is.empty || !d(t.node, HTMLInputElement, HTMLSelectElement, HTMLTextAreaElement)):
           return t;
-        case !p(n, String):
+        case !d(n, String):
           return t.node.value;
         default:
-          return t.prop({ value: p(n, String) ? n : "" }), t;
+          return t.prop({ value: d(n, String) ? n : "" }), t;
       }
     } };
   }
-  var He;
-  var $e;
-  var { isComment: Pa, isText: Ca, isHtmlString: Ma, isArrayOfHtmlElements: Ia, isArrayOfHtmlStrings: Fa, ElemArray2HtmlString: Ha, cssRuleEdit: Fn, addFn: Rs } = vs();
-  var ze = Ws();
-  function vs() {
-    return { ...no(), addFn: Ps };
+  var Qe;
+  var Ge;
+  var { isComment: tc, isText: ec, isHtmlString: nc, isArrayOfHtmlElements: rc, isArrayOfHtmlStrings: oc, ElemArray2HtmlString: ic, cssRuleEdit: Un, addFn: Ks } = qs();
+  var Ye = fa();
+  function qs() {
+    return { ...mo(), addFn: ta };
   }
-  function Ps(e, t, n) {
-    return e = e?.trim(), !$(e) || !p(t, Function) ? v.error("JQx.fn: method invalid parameter(s)") : (!!n === true ? He[e] = (r) => t(r) : $e[e] = (r, ...i) => t(r, ...i), v.log(`JQx: added instance extension ${n ? "getter" : "function"} [${e}]`));
+  function ta(e, t, n) {
+    return e = e?.trim(), !U(e) || !d(t, Function) ? D.error("JQx.fn: method invalid parameter(s)") : (!!n === true ? Qe[e] = (r) => t(r) : Ge[e] = (r, ...i) => t(r, ...i), D.log(`JQx: added instance extension ${n ? "getter" : "function"} [${e}]`));
   }
-  function je(e) {
-    return new Proxy(e, { get: (t, n) => Ms(t, n, e) });
+  function Ve(e) {
+    return new Proxy(e, { get: (t, n) => na(t, n, e) });
   }
-  function so(e, t, n = false) {
-    t = t[Symbol.proxy] ? t : je(t);
+  function yo(e, t, n = false) {
+    t = t[Symbol.proxy] ? t : Ve(t);
     let r = function(...i) {
       return e(t, ...i);
     };
     return n ? r() : r;
   }
-  function Cs(e) {
+  function ea(e) {
     return `Proxy for JQx${e.collection.length < 1 ? " (empty)" : ""} instance`;
   }
-  function Ms(e, t, n) {
+  function na(e, t, n) {
     switch (true) {
       case t === Symbol.proxy:
-        return Cs(n);
+        return ea(n);
       case typeof t == "symbol":
-        return Dt({ trial: () => e[t], whenError: () => e });
+        return Rt({ trial: () => e[t], whenError: () => e });
       case (!Number.isNaN(+t) && typeof +t == "number"):
         return e.collection?.[t] || void 0;
-      case He.hasOwnProperty(t):
-        return so(He[t], n, true);
-      case $e.hasOwnProperty(t):
-        return so($e[t], n);
+      case Qe.hasOwnProperty(t):
+        return yo(Qe[t], n, true);
+      case Ge.hasOwnProperty(t):
+        return yo(Ge[t], n);
       default:
         return Reflect.get(e, t);
     }
   }
-  function lo(e) {
-    let { factoryExtensions: t, instanceExtensions: n } = io(e);
-    He = t, $e = n;
-    for (let [r, i] of Object.entries(Object.getOwnPropertyDescriptors(Bs(e)))) Object.defineProperty(e, r, i);
+  function Eo(e) {
+    let { factoryExtensions: t, instanceExtensions: n } = ho(e);
+    Qe = t, Ge = n;
+    for (let [r, i] of Object.entries(Object.getOwnPropertyDescriptors(da(e)))) Object.defineProperty(e, r, i);
     return e;
   }
-  function Is(e) {
+  function ra(e) {
     return { allowTags(t) {
       let n = /-/.test(t);
-      if (at.allowTag(t), n) {
+      if (ut.allowTag(t), n) {
         let r = t;
-        ut[r], t = n ? St(t) : t.toLowerCase(), at.allowTag(t), at.allowTag(r);
+        pt[r], t = n ? wt(t) : t.toLowerCase(), ut.allowTag(t), ut.allowTag(r);
       }
     }, prohibitTags(t) {
       let n = /-/.test(t);
-      at.prohibitTag(t), n && at.prohibitTag(St(t));
+      ut.prohibitTag(t), n && ut.prohibitTag(wt(t));
     } };
   }
-  function Fs(e) {
-    let t = Is(e);
+  function oa(e) {
+    let t = ra(e);
     return { allowTags: function(...n) {
       for (let r of n) t.allowTags(r);
-      setTimeout((r) => v.log(`JQx: tags allowed => ${n.join(", ")}`));
+      setTimeout((r) => D.log(`JQx: tags allowed => ${n.join(", ")}`));
     }, prohibitTags: function(...n) {
       for (let r of n) t.prohibitTags(r);
-      setTimeout((r) => v.log(`JQx: tags prohibited => ${n.join(", ")}`));
+      setTimeout((r) => D.log(`JQx: tags prohibited => ${n.join(", ")}`));
     }, allowAttributes(...n) {
-      for (let r of n) at.allowAttributes(r);
-      setTimeout((r) => v.log(`JQx: attributes allowed => ${n.join(", ")}`));
+      for (let r of n) ut.allowAttributes(r);
+      setTimeout((r) => D.log(`JQx: attributes allowed => ${n.join(", ")}`));
     }, prohibitAttributes(...n) {
-      for (let r of n) at.prohibitAttributes(r);
-      setTimeout((r) => v.log(`JQx: attributes prohibited => ${n.join(", ")}`));
+      for (let r of n) ut.prohibitAttributes(r);
+      setTimeout((r) => D.log(`JQx: attributes prohibited => ${n.join(", ")}`));
     } };
   }
-  function ao(...e) {
+  function bo(...e) {
     if (e.length === 1) {
       let t = String(e.shift().trim());
       e = t.startsWith("!") ? [t.slice(1, -1)] : t.split(",").map((n) => n.trim());
     }
-    for (let t of e.map((n) => n.startsWith("!") ? n.slice(1, -1) : n)) Fn(t, { removeRule: 1 });
+    for (let t of e.map((n) => n.startsWith("!") ? n.slice(1, -1) : n)) Un(t, { removeRule: 1 });
   }
-  function Hs(e) {
+  function ia(e) {
     return function(t, n, r) {
-      n = n?.isJQx ? n?.[0] : n, r = r && Object.values(V).find((a) => r === a);
+      n = n?.isJQx ? n?.[0] : n, r = r && Object.values(q).find((a) => r === a);
       let i = e(t, document.createElement("br"));
-      if (n && !p(n, HTMLBRElement)) for (let a of i.collection) r ? n.insertAdjacentElement(r, a) : n.append(a);
+      if (n && !d(n, HTMLBRElement)) for (let a of i.collection) r ? n.insertAdjacentElement(r, a) : n.append(a);
       return i;
     };
   }
-  function $s(e) {
+  function sa(e) {
     return function(t, n, ...r) {
-      p(n, Function) && (r.push(n), n = void 0), e({ type: t, selector: n, handlers: r });
+      d(n, Function) && (r.push(n), n = void 0), e({ type: t, selector: n, handlers: r });
     };
   }
-  function zs(e) {
+  function aa(e) {
     return function(t) {
-      let { type: n, types: r, origin: i, selector: a, handler: c, handlers: S2, node: b, name: L2, capture: g, once: T, about: E2 } = t;
-      c = S2 || c, n = r || n, a = i || a;
-      let A2 = Pn(n), h3 = L2;
-      c = p(c, Function) ? [c] : c;
-      let O3 = { type: A2, selector: a || i, capture: g, name: h3, once: T, node: b, about: E2 };
+      let { type: n, types: r, origin: i, selector: a, handler: l, handlers: A2, node: T, name: v2, capture: g, once: S2, about: b } = t;
+      l = A2 || l, n = r || n, a = i || a;
+      let _2 = Hn(n), y = v2;
+      l = d(l, Function) ? [l] : l;
+      let O3 = { type: _2, selector: a || i, capture: g, name: y, once: S2, node: T, about: b };
       switch (true) {
-        case (p(A2, Array) && A2.length > 0):
-          for (let m of A2) O3.type = m, co(c, O3, e);
+        case (d(_2, Array) && _2.length > 0):
+          for (let m of _2) O3.type = m, To(l, O3, e);
           break;
         default:
-          return co(c, O3, e);
+          return To(l, O3, e);
       }
     };
   }
-  function co(e, t, n) {
+  function To(e, t, n) {
     for (let r of e) n.listen({ ...t, handler: r });
   }
-  function js(e) {
+  function ca(e) {
     return function(t, n) {
-      return n = $(n) && n, t = $(t) && t, n && t && e.listenerStore[t][n];
+      return t = U(t) && t || null, n = U(n) && n || null, n && t ? e.listenerStore[t]?.[n] : null;
     };
   }
-  function ks(e) {
-    return e.activePopup || (e.activePopup = _e(e)), e.activePopup;
+  function la(e) {
+    return e.activePopup || (e.activePopup = Ce(e)), e.activePopup;
   }
-  function Us(e) {
-    let t = (g, T) => Fn(g, T), n = function(g) {
-      return Qt({ createWithId: g || `jqx${Me()}` });
+  function ua(e) {
+    let t = (g, S2) => Un(g, S2), n = function(g) {
+      return Zt({ createWithId: g || `jqx${Be()}` });
     }, r = function(...g) {
-      for (let T of g) Fn(T);
-    }, i = Fs(e), a = we(e), c = zs(a);
-    return { editCssRule: t, createStyle: n, editCssRules: r, allowProhibit: i, handle: c, capturedHandling: c, log: (...g) => v.on.log(...g).off, warn: (...g) => v.on.warn(...g).off, error: (...g) => v.on.error(...g).off, handlerWrapper: a };
+      for (let S2 of g) Un(S2);
+    }, i = oa(e), a = Me(e), l = aa(a);
+    return { editCssRule: t, createStyle: n, editCssRules: r, allowProhibit: i, handle: l, capturedHandling: l, log: (...g) => D.on.log(...g).off, warn: (...g) => D.on.warn(...g).off, error: (...g) => D.on.error(...g).off, handlerWrapper: a };
   }
-  function Ws() {
+  function fa() {
     let e = {};
     return { create({ name: n, method: r, isGetter: i } = {}) {
-      let { nameOk: a, methodOk: c } = t(n, r);
+      let { nameOk: a, methodOk: l } = t(n, r);
       if (a) return Object.defineProperty(e, a, i ? { get() {
         return r;
-      } } : { value(...b) {
-        return c(...b);
+      } } : { value(...T) {
+        return l(...T);
       } });
     }, hasKey(n) {
       return Object.hasOwn(e, n);
@@ -2147,35 +2216,35 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     function t(n, r) {
       if (n = typeof n == "string" && n.length > 1 ? n : r?.name !== "method" && r?.name, !n || typeof r != "function") {
         let i = `${n ? "name ok" : "no name"}${r && typeof r == "function" ? ", method ok" : ", no/invalid method"}`;
-        return v.error(`JQx: staticFn insufficient parameters (${i})`), {};
+        return D.error(`JQx: staticFn insufficient parameters (${i})`), {};
       }
       return e[n] ? {} : { nameOk: n, methodOk: r };
     }
   }
-  function Bs(e) {
-    let { editCssRule: t, createStyle: n, editCssRules: r, allowProhibit: i, handle: a, capturedHandling: c, log: S2, warn: b, error: L2, handlerWrapper: g } = Us(e), T = js(e), E2;
-    return Object.freeze({ log: S2, warn: b, error: L2, editCssRules: r, createStyle: n, editStylesheet: n, editCssRule: t, escHtml: jt, logger: v, proxyWrapper: me, text(A2, h3 = false) {
-      h3 && e.allowTags("#comment");
-      let O3 = h3 ? e.comment(A2) : document.createTextNode(A2);
+  function da(e) {
+    let { editCssRule: t, createStyle: n, editCssRules: r, allowProhibit: i, handle: a, capturedHandling: l, log: A2, warn: T, error: v2, handlerWrapper: g } = ua(e), S2 = ca(e), b;
+    return Object.freeze({ log: A2, warn: T, error: v2, editCssRules: r, createStyle: n, editStylesheet: n, editCssRule: t, escHtml: jt, logger: D, proxyWrapper: _e, text(_2, y = false) {
+      y && e.allowTags("#comment");
+      let O3 = y ? e.comment(_2) : document.createTextNode(_2);
       return e.prohibitTags("#comment"), O3;
-    }, node(A2, h3 = document) {
-      return h3.querySelector(A2, h3);
-    }, nodes(A2, h3 = document) {
-      return [...h3.querySelectorAll(A2, h3)];
-    }, clearAllTimers: vn, staticFn({ name: A2, method: h3, isGetter: O3 } = {}) {
-      ze.create({ name: A2, method: h3, isGetter: O3 });
-    }, set activePopup(A2) {
-      E2 = A2;
+    }, node(_2, y = document) {
+      return y.querySelector(_2, y);
+    }, nodes(_2, y = document) {
+      return [...y.querySelectorAll(_2, y)];
+    }, clearAllTimers: Fn, staticFn({ name: _2, method: y, isGetter: O3 } = {}) {
+      Ye.create({ name: _2, method: y, isGetter: O3 });
+    }, set activePopup(_2) {
+      b = _2;
     }, get activePopup() {
-      return E2;
+      return b;
     }, get HTMLSanitizer() {
-      return W;
+      return J;
     }, get toBool() {
-      return Cn;
+      return $n;
     }, get getNamedListener() {
-      return T;
+      return S2;
     }, get virtual() {
-      return Hs(e);
+      return ia(e);
     }, get allowTag() {
       return i.allowTags;
     }, get allowTags() {
@@ -2189,85 +2258,85 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }, get prohibitAttributes() {
       return i.prohibitAttributes;
     }, get removeCssRule() {
-      return ao;
+      return bo;
     }, get removeCssRules() {
-      return ao;
+      return bo;
     }, get delegate() {
-      return $s(c);
+      return sa(l);
     }, get delegateCaptured() {
-      return c;
+      return l;
     }, get handle() {
-      return c;
+      return l;
     }, get listen() {
       return g.listen;
     }, get lenient() {
       return "deprecated, use allow-/prohibitTags";
     }, get at() {
-      return V;
+      return q;
     }, get setStyle() {
       return t;
     }, get fn() {
-      return Rs;
+      return Ks;
     }, get Popup() {
-      return ks(e);
+      return la(e);
     }, get IS() {
-      return p;
+      return d;
     }, get listenerStore() {
       return g.ListenerStore;
     } });
   }
-  var uo = Gs();
-  function Js() {
-    let e = lo(function(t, n, r = V.BeforeEnd) {
-      let i = p(n, HTMLBRElement) || n === true;
-      n = (!i && n && n.isJQx ? n[0] : n) || document.body, r = r && Object.values(V).find((g) => r === g) ? r : void 0;
-      let a = te(t), S2 = !a && Fe(t) || a, b = { collection: Ce(t) ?? [], isVirtual: i, isJQx: true }, L2 = ee(b.collection);
+  var Ao = ga();
+  function ma() {
+    let e = Eo(function(t, n, r = q.BeforeEnd) {
+      let i = d(n, HTMLBRElement) || n === true;
+      n = (!i && n && n.isJQx ? n[0] : n) || document.body, r = r && Object.values(q).find((g) => r === g) ? r : void 0;
+      let a = se(t), A2 = !a && Je(t) || a, T = { collection: je(t) ?? [], isVirtual: i, isJQx: true }, v2 = ae(T.collection);
       switch (true) {
-        case (b.collection.length && L2 && !i):
-          for (let g of b.collection) n.contains(g) || Rt([g], n, r);
+        case (T.collection.length && v2 && !i):
+          for (let g of T.collection) n.contains(g) || Ct([g], n, r);
           break;
-        case S2:
-          for (let g of [t].flat()) b.collection.push(st(g));
-          if (b.collection.length > 0) {
-            let g = b.collection.filter((h3) => h3?.dataset?.jqxcreationerror);
-            b.collection = b.collection.filter((h3) => !h3?.dataset?.jqxcreationerror);
-            let E2 = b.collection.map((h3) => `${String(h3.constructor).split(/function|\(/)[1].trim()}`).length > 1;
-            b = je(b);
-            let A2 = b.collection.length > 0 ? eo(b) : "sanitized: no elements remaining";
-            v.log(`JQx: created ${b.isVirtual ? "(virtual)" : ""} instance from ${A2}`), b.isVirtual || Rt(b.collection, n, r);
+        case A2:
+          for (let g of [t].flat()) T.collection.push(lt(g));
+          if (T.collection.length > 0) {
+            let g = T.collection.filter((y) => y?.dataset?.jqxcreationerror);
+            T.collection = T.collection.filter((y) => !y?.dataset?.jqxcreationerror);
+            let b = T.collection.map((y) => `${String(y.constructor).split(/function|\(/)[1].trim()}`).length > 1;
+            T = Ve(T);
+            let _2 = T.collection.length > 0 ? fo(T) : "sanitized: no elements remaining";
+            D.log(`JQx: created ${T.isVirtual ? "(virtual)" : ""} instance from ${_2}`), T.isVirtual || Ct(T.collection, n, r);
           }
           break;
         default:
-          In(t, n, b);
+          kn(t, n, T);
       }
-      return je(b);
+      return Ve(T);
     });
-    return ut.setError = (t) => {
+    return pt.setError = (t) => {
     }, e;
   }
-  function Qs(e, t) {
+  function pa(e, t) {
     return function(...n) {
-      let r = t(W(ut.div(ut[e](...n)).firstChild), true), i = r.outerHtml;
-      return i && v.log(`JQx: created instance from ${Zt(i.replace(/\n/g, ""), { at: 60, wordBoundary: true })}`), r;
+      let r = t(J(pt.div(pt[e](...n)).firstChild), true), i = r.outerHtml;
+      return i && D.log(`JQx: created instance from ${re(i.replace(/\n/g, ""), { at: 60, wordBoundary: true })}`), r;
     };
   }
-  function Gs() {
+  function ga() {
     let e = { get(n, r) {
-      let i = !!ut[r]();
+      let i = !!pt[r]();
       switch (true) {
-        case ze.hasKey(r):
-          return ze.getMethod(r);
+        case Ye.hasKey(r):
+          return Ye.getMethod(r);
         case Object.hasOwn(n, r):
           return n[r];
         case i:
-          return Qs(r, n);
+          return pa(r, n);
         default:
-          return v.warn(`JQx: "${String(r)}" not a JQx property.`), n;
+          return D.warn(`JQx: "${String(r)}" not a JQx property.`), n;
       }
-    } }, t = Js();
+    } }, t = ma();
     return new Proxy(Object.freeze(t), e);
   }
-  var Wa = uo;
+  var fc = Ao;
 
   // ../Resource/Externals/ticktock.min.js
   var S = Ce2();
@@ -2290,19 +2359,19 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       }, get units() {
         return m.match(s.re) || [];
       }, finalize(f2 = "", w = "", b = "", $2 = "") {
-        return m.replace(/~([\d+]?)/g, "$1").replace(/dtf/, f2).replace(/era/, b).replace(/dp\b|~dp\b/, w).replace(/yn\b/, $2).replace(/\[(\d+?)]/g, (v3, Oe2) => g[Oe2].trim()).trim();
+        return m.replace(/~([\d+]?)/g, "$1").replace(/dtf/, f2).replace(/era/, b).replace(/dp\b|~dp\b/, w).replace(/yn\b/, $2).replace(/\[(\d+?)]/g, (v2, Oe2) => g[Oe2].trim()).trim();
       } };
     }, u = (c) => c.replace(/\s+/g, ""), i = (...c) => c?.reduce((y, m) => ({ ...y, ...s.retrieveDyn(m) || s.fixed[m] }), s.fixed.dl), l = (c, y, m) => {
       let g = i(...u(m).split(",")), f2 = Intl.DateTimeFormat(g.locale, g).format(c);
       return y.finalize(f2);
-    }, d = (c, y, m, g) => c.toLocaleString(y, { timeZone: m, month: g ? t : n }), T = (c, y, m) => {
-      let g = i(...y.units.concat(u(m).split(",")).flat()), f2 = { ...s.fixed }, w = ($2, v3) => g[$2] === "numeric" && v3.startsWith("0") ? v3.slice(1) : v3, b = Intl.DateTimeFormat(g.locale, g).formatToParts(c).reduce(($2, v3) => v3.type === "literal" && /[ ,/-]/.test(v3.value) ? $2 : { ...$2, [v3.type]: w(v3.type, v3.value) }, {});
-      return f2.ms = g.fractionalSecondDigits ? f2.msp : f2.ms, f2.yyyy = b.relatedYear ? f2.ry : f2.yyyy, y.formatStr = y.formatStr.replace(s.re, ($2) => /^(M|MM)$/.test($2) ? d(c, g.locale, g.timeZone, /^M$/.test($2)) : b[Object.keys(f2[$2]).shift()] || $2), y.finalize(void 0, b.dayPeriod, b.era, b.yearName);
+    }, d2 = (c, y, m, g) => c.toLocaleString(y, { timeZone: m, month: g ? t : n }), T = (c, y, m) => {
+      let g = i(...y.units.concat(u(m).split(",")).flat()), f2 = { ...s.fixed }, w = ($2, v2) => g[$2] === "numeric" && v2.startsWith("0") ? v2.slice(1) : v2, b = Intl.DateTimeFormat(g.locale, g).formatToParts(c).reduce(($2, v2) => v2.type === "literal" && /[ ,/-]/.test(v2.value) ? $2 : { ...$2, [v2.type]: w(v2.type, v2.value) }, {});
+      return f2.ms = g.fractionalSecondDigits ? f2.msp : f2.ms, f2.yyyy = b.relatedYear ? f2.ry : f2.yyyy, y.formatStr = y.formatStr.replace(s.re, ($2) => /^(M|MM)$/.test($2) ? d2(c, g.locale, g.timeZone, /^M$/.test($2)) : b[Object.keys(f2[$2]).shift()] || $2), y.finalize(void 0, b.dayPeriod, b.era, b.yearName);
     };
     return (c, y, m = "l:default") => /ds:|ts:/.test(m) ? l(c, o(), m) : T(c, o(y || void 0), m);
   }
-  var ae = ke;
-  function ke() {
+  var ae2 = ke2;
+  function ke2() {
     let e = (t, a) => {
       let s = isNaN(new Date(t)), o = isNaN(new Date(a));
       if (o) {
@@ -2322,18 +2391,18 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     return function({ start: t, end: a, diffs: s = {} } = {}) {
       let o = e(t, a), u = a > t ? "+" : "-";
       if (o.error) return o;
-      let i = Math.abs(t - a), l = new Date(i), d = l.getUTCFullYear() - 1970, T = l.getUTCMonth(), c = l.getUTCDate() - 1, y = c % 7, m = Math.floor(c / 7), g = l.getUTCHours(), f2 = l.getUTCMinutes(), w = l.getUTCSeconds(), b = l.getUTCMilliseconds(), $2 = Math.floor(i / 864e5);
-      s = { ...s, fromUTC: t, toUTC: a, sign: "", years: d, months: T, days: c, hours: g, minutes: f2, seconds: w, milliseconds: b, diffInDays: $2 }, s.full = r({ values: s, full: true }), s.clean = r({ values: s }), s.equalDates = s.clean === "Dates are equal";
-      let v3 = g + f2 + w > 0 ? "T" : "";
-      return s.clean !== "Dates are equal" && (s.sign = u, s.jsPeriod = `${u}P${d > 0 ? `${d}Y` : ""}${T > 0 ? `${T}M` : ""}${m > 0 ? `${m}W` : ""}${y > 0 ? `${y}D` : ""}${v3}${g > 0 ? `${g}H` : ""}${f2 > 0 ? `${f2}M` : ""}${w > 0 ? `${w}S` : ""}`, s.ISOPeriod = `P${d > 0 ? `${d}Y` : ""}${T > 0 ? `${T}M` : ""}${c > 0 ? `${c}D` : ""}${v3}${g > 0 ? `${g}H` : ""}${f2 > 0 ? `${f2}M` : ""}${w > 0 ? `${w}S` : ""}`), s;
+      let i = Math.abs(t - a), l = new Date(i), d2 = l.getUTCFullYear() - 1970, T = l.getUTCMonth(), c = l.getUTCDate() - 1, y = c % 7, m = Math.floor(c / 7), g = l.getUTCHours(), f2 = l.getUTCMinutes(), w = l.getUTCSeconds(), b = l.getUTCMilliseconds(), $2 = Math.floor(i / 864e5);
+      s = { ...s, fromUTC: t, toUTC: a, sign: "", years: d2, months: T, days: c, hours: g, minutes: f2, seconds: w, milliseconds: b, diffInDays: $2 }, s.full = r({ values: s, full: true }), s.clean = r({ values: s }), s.equalDates = s.clean === "Dates are equal";
+      let v2 = g + f2 + w > 0 ? "T" : "";
+      return s.clean !== "Dates are equal" && (s.sign = u, s.jsPeriod = `${u}P${d2 > 0 ? `${d2}Y` : ""}${T > 0 ? `${T}M` : ""}${m > 0 ? `${m}W` : ""}${y > 0 ? `${y}D` : ""}${v2}${g > 0 ? `${g}H` : ""}${f2 > 0 ? `${f2}M` : ""}${w > 0 ? `${w}S` : ""}`, s.ISOPeriod = `P${d2 > 0 ? `${d2}Y` : ""}${T > 0 ? `${T}M` : ""}${c > 0 ? `${c}D` : ""}${v2}${g > 0 ? `${g}H` : ""}${f2 > 0 ? `${f2}M` : ""}${w > 0 ? `${w}S` : ""}`), s;
     };
     function n() {
-      let t = (...l) => (d) => l.reduce((T, c) => c(T), d), a = (l, d) => l === 1 ? d.slice(0, -1) : d;
-      return t(({ values: l, full: d }) => [Object.entries(l).filter(([T]) => /^(years|month|days|hours|minutes|seconds)/i.test(T)), d], ([l, d]) => d ? l : l.filter(([, T]) => d ? +T : T > 0), (l) => l.reduce((d, [T, c]) => [...d, `${c} ${a(c, T)}`], []), (l) => l.length < 1 ? "Dates are equal" : `${l.slice(0, -1).join(", ")}${l.length > 1 ? " and " : ""}${l.slice(-1).shift()}`);
+      let t = (...l) => (d2) => l.reduce((T, c) => c(T), d2), a = (l, d2) => l === 1 ? d2.slice(0, -1) : d2;
+      return t(({ values: l, full: d2 }) => [Object.entries(l).filter(([T]) => /^(years|month|days|hours|minutes|seconds)/i.test(T)), d2], ([l, d2]) => d2 ? l : l.filter(([, T]) => d2 ? +T : T > 0), (l) => l.reduce((d2, [T, c]) => [...d2, `${c} ${a(c, T)}`], []), (l) => l.length < 1 ? "Dates are equal" : `${l.slice(0, -1).join(", ")}${l.length > 1 ? " and " : ""}${l.slice(-1).shift()}`);
     }
   }
-  var se = Ae2;
-  function Ae2() {
+  var se2 = Ae;
+  function Ae() {
     let e = Object.entries({ year: "FullYear", month: "Month", date: "Date", day: "Date", hour: "Hours", minute: "Minutes", second: "Seconds", millisecond: "Milliseconds" }).reduce((t, [a, s]) => ({ ...t, [a]: s, [`${a}s`]: s }), {}), r = false;
     function n(...t) {
       let a = t.length === 1;
@@ -2355,28 +2424,28 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       }), t;
     };
   }
-  var de = ae();
-  var { weekday2Index: ge2, wdLong: Ue } = je2();
-  var Z = se();
+  var de = ae2();
+  var { weekday2Index: ge, wdLong: Ue2 } = je2();
+  var Z2 = se2();
   function E(e, r = false) {
     let n = e.month + 1, t = e.month;
     if (e.month += r ? -1 : 1, !r && e.month >= n) for (; e.month > n; ) e.dateNr -= 1;
     return e;
   }
-  function V2(e, ...r) {
-    let n = Z(e, ...r);
+  function V(e, ...r) {
+    let n = Z2(e, ...r);
     return e;
   }
-  function ye2(e, { startDay: r } = {}) {
-    let n = e.clone.setHours(12), t = q(n, { startDay: r }), a = [t];
+  function ye(e, { startDay: r } = {}) {
+    let n = e.clone.setHours(12), t = q2(n, { startDay: r }), a = [t];
     return { weekStart: t.zoneFormat("WD", "l:en-GB"), inputDate: e, dates: a.concat([...Array(6)].map((s, o) => t.clone.addDays(o + 1))) };
   }
-  function We(e) {
+  function We2(e) {
     let r = new Intl.Locale(e.locale), n = r.weekInfo ? r.weekInfo.firstDay : r.getWeekInfo ? r.getWeekInfo().firstDay : 1;
-    return n = n === 7 ? 0 : n, Ue[n];
+    return n = n === 7 ? 0 : n, Ue2[n];
   }
-  function q(e, { startDay: r } = {}) {
-    let n = r ?? We(e);
+  function q2(e, { startDay: r } = {}) {
+    let n = r ?? We2(e);
     return x(e, { day: n, preserveTodayWhenEqual: true });
   }
   function A(e, { start: r, end: n, future: t, past: a, include: s = { start: false, end: false } } = {}) {
@@ -2386,31 +2455,31 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     return t ? r > n : a ? r < n : u && i;
   }
   function H(e, { zoneFormat: r = false, formatStr: n, moreOptions: t } = {}) {
-    return t = r ? e.localeInfo.formatOptions + (t ? `,${t}` : "") : D.formatOptions + (t ? `,${t}` : ""), r ? (e.localeInfo || (e.localeInfo = D), S(e, n, t)) : xe2(e, n, `l:${e.locale}`);
+    return t = r ? e.localeInfo.formatOptions + (t ? `,${t}` : "") : D2.formatOptions + (t ? `,${t}` : ""), r ? (e.localeInfo || (e.localeInfo = D2), S(e, n, t)) : xe2(e, n, `l:${e.locale}`);
   }
   function xe2(e, r, n) {
     return n = (n || "").startsWith("+") ? `${e.localeInfo.formatOptions},${n.slice(1)}` : n || e.localeInfo.formatOptions, S(e.value, r, n);
   }
-  function he2(e, r) {
+  function he(e, r) {
     let n = de({ start: e, end: r || e });
     return parseInt(`${n.sign}${n.diffInDays}`);
   }
   function _(e, r = false) {
-    let { locale: n, timeZone: t } = r ? e.localeInfo : D, a = ne(n, t), s = e.format("MM|WD", a).split("|");
-    return { locale: n, timeZone: t, monthName: s[0], dayName: s[1], dayNames: re(n), monthNames: j2(n) };
+    let { locale: n, timeZone: t } = r ? e.localeInfo : D2, a = ne2(n, t), s = e.format("MM|WD", a).split("|");
+    return { locale: n, timeZone: t, monthName: s[0], dayName: s[1], dayNames: re2(n), monthNames: j(n) };
   }
   function B2(e, r = false) {
-    let [n, t, a, s] = U(e, r), u = { values4Timezone: r ? D.timeZone : e.timeZone, hours: n, minutes: t, seconds: a, milliseconds: s };
+    let [n, t, a, s] = U2(e, r), u = { values4Timezone: r ? D2.timeZone : e.timeZone, hours: n, minutes: t, seconds: a, milliseconds: s };
     return Object.freeze(u);
   }
-  function U(e, r = false) {
-    let t = `l:en-CA,${r ? `tz:${D.timeZone}` : `tz:${e.timeZone}`},hrc:23,ts:medium`;
+  function U2(e, r = false) {
+    let t = `l:en-CA,${r ? `tz:${D2.timeZone}` : `tz:${e.timeZone}`},hrc:23,ts:medium`;
     return e[r ? "format" : "zoneFormat"]("h:mi:s", t).split(/:/g).map(Number).concat(e.getMilliseconds());
   }
-  function G2(e, r) {
-    let n = r ? `tz:${D.timeZone}` : `,tz:${e.timeZone}`, t = r ? "format" : "zoneFormat", [a, s, o] = e[t]("yyyy-mm-dd", e.localeInfo.formatOptions).split(/-/).map(Number);
+  function G(e, r) {
+    let n = r ? `tz:${D2.timeZone}` : `,tz:${e.timeZone}`, t = r ? "format" : "zoneFormat", [a, s, o] = e[t]("yyyy-mm-dd", e.localeInfo.formatOptions).split(/-/).map(Number);
     s -= 1;
-    let u = r ? D.timeZone : e.timeZone;
+    let u = r ? D2.timeZone : e.timeZone;
     return Object.freeze({ values4Timezone: u, year: a, month: s, date: o });
   }
   function Q(e, r = true) {
@@ -2424,53 +2493,53 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     let a = { uren: -n[0] + t[0], minuten: -n[1] + t[1] };
     return a.teken = a.uren > 0 ? "-" : "+", a;
   }
-  function z({ start: e, end: r } = {}) {
+  function z2({ start: e, end: r } = {}) {
     r = !r && !r?.value ? e.clone : r, r?.clone || (r = h(r, { timeZone: e.timeZone })), e = h(le(e, e.timeZone), { timeZone: e.timeZone }), r = h(le(r, r.timeZone), { timeZone: r.timeZone });
     let n = de({ start: e, end: r, diffs: { timeZoneStart: e.timeZone, timeZoneEnd: r.timeZone } }), t = Le2(e, r), a = t.teken === "+" ? "ahead of" : "behind";
     n.sign = t.teken;
-    let [s, o] = Object.values(t).filter((l) => Number.isInteger(l)).map((l) => Math.abs(l)), [u, i] = [`${s} ${ie(s, "hour")}`, `${o} ${ie(o, "minute")}`];
+    let [s, o] = Object.values(t).filter((l) => Number.isInteger(l)).map((l) => Math.abs(l)), [u, i] = [`${s} ${ie2(s, "hour")}`, `${o} ${ie2(o, "minute")}`];
     return n.timeZonesOffsetDifference = n.sign.length < 1 || s + o === 0 ? `Offsets of ${e.timeZone} and ${r.timeZone} are equal` : `${e.timeZone} is ${u}${o > 0 ? ` and ${i}` : ""} ${a} ${r.timeZone}`, n;
   }
   function R(e, r) {
-    r = String(r).toLowerCase() === "utc" || r.timeZone === "UTC" ? e.clone.relocate({ timeZone: "UTC" }) : h(e.value, { timeZone: r.timeZone || D.timeZone });
-    let t = z({ start: e.clone, end: r }), s = `${t.sign}${ue(t.hours)}:${ue(t.minutes)}`;
+    r = String(r).toLowerCase() === "utc" || r.timeZone === "UTC" ? e.clone.relocate({ timeZone: "UTC" }) : h(e.value, { timeZone: r.timeZone || D2.timeZone });
+    let t = z2({ start: e.clone, end: r }), s = `${t.sign}${ue(t.hours)}:${ue(t.minutes)}`;
     return { fromTZ: e.timeZone, toTZ: r.timeZone, offset: s, offsetText: t.timeZonesOffsetDifference };
   }
   function ue(e, r = 2) {
     return `${e}`.padStart(r, "0");
   }
-  function ie(e, r) {
+  function ie2(e, r) {
     return `${r}${e > 1 || e === 0 ? "s" : ""}`;
   }
   function De2(e, { withFormat: r, withFormatOptions: n, local: t = false } = {}) {
     if (r) return t ? S(e.value, r, $D.localeInformation.formatOptions) : S(e.value, r, n);
-    let a = t ? D.formatOptions : p2({ l: "en-CA", tz: e.timeZone }).formatOptions + ",hrc:23", s = S(e.value, "tz", a + ",tzn:longOffset").replace(/:/, ""), o = S(e.value, "tz", a + ",tzn:long"), u = `wd M dd yyyy hh:mmi:ss ${s} (${o})`;
+    let a = t ? D2.formatOptions : p({ l: "en-CA", tz: e.timeZone }).formatOptions + ",hrc:23", s = S(e.value, "tz", a + ",tzn:longOffset").replace(/:/, ""), o = S(e.value, "tz", a + ",tzn:long"), u = `wd M dd yyyy hh:mmi:ss ${s} (${o})`;
     return S(e.value, u, a);
   }
   function J2(e, r = false) {
-    let n = Intl.DateTimeFormat("en", { timeZone: r ? e.timeZone : D.timeZone, weekday: "short" });
-    return ge2(n.format(e));
+    let n = Intl.DateTimeFormat("en", { timeZone: r ? e.timeZone : D2.timeZone, weekday: "short" });
+    return ge(n.format(e));
   }
-  function Te2(e) {
-    let r = D, n = e.localeInfo, t = e.clone.relocate({ locale: r.locale, timeZone: r.timeZone }), a = e.zoneFormat("hh:mmi:ss dp", "hrc:12"), s = t.format("hh:mmi:ss dp", "hrc:12"), o = e.offsetFrom(t), u = t.offsetFrom(e), i = r, l = n, d = { note: "'user' are values for your locale/timeZone, 'remote' (if applicable) idem for the instance", locales: { user: { locale: i.locale, timeZone: i.timeZone } }, dateTime: { user: { ...e.dateTime, monthName: t.monthName, weekdayNr: t.day, weekdayName: t.dayName, dayPeriodTime: s, hasDST: t.hasDST, DSTActive: t.DSTActive, offsetFromRemote: o.offset, string: t.toString() } }, offset: { fromUTC: e.UTC.offsetFrom(e).offsetText } };
-    return n.timeZone !== r.timeZone && (d.locales.remote = { locale: l.locale, timeZone: l.timeZone }, d.dateTime.remote = { ...e.zoneDateTime, monthName: e.zoneNames.monthName, weekdayNr: J2(e, true), weekdayName: e.zoneNames.dayName, dayPeriodTime: a, hasDST: e.hasDST, DSTActive: e.DSTActive, offsetFromUser: u.offset, string: e.toString() }, d.offset.fromUserTime = u.offsetText), d;
+  function Te(e) {
+    let r = D2, n = e.localeInfo, t = e.clone.relocate({ locale: r.locale, timeZone: r.timeZone }), a = e.zoneFormat("hh:mmi:ss dp", "hrc:12"), s = t.format("hh:mmi:ss dp", "hrc:12"), o = e.offsetFrom(t), u = t.offsetFrom(e), i = r, l = n, d2 = { note: "'user' are values for your locale/timeZone, 'remote' (if applicable) idem for the instance", locales: { user: { locale: i.locale, timeZone: i.timeZone } }, dateTime: { user: { ...e.dateTime, monthName: t.monthName, weekdayNr: t.day, weekdayName: t.dayName, dayPeriodTime: s, hasDST: t.hasDST, DSTActive: t.DSTActive, offsetFromRemote: o.offset, string: t.toString() } }, offset: { fromUTC: e.UTC.offsetFrom(e).offsetText } };
+    return n.timeZone !== r.timeZone && (d2.locales.remote = { locale: l.locale, timeZone: l.timeZone }, d2.dateTime.remote = { ...e.zoneDateTime, monthName: e.zoneNames.monthName, weekdayNr: J2(e, true), weekdayName: e.zoneNames.dayName, dayPeriodTime: a, hasDST: e.hasDST, DSTActive: e.DSTActive, offsetFromUser: u.offset, string: e.toString() }, d2.offset.fromUserTime = u.offsetText), d2;
   }
   function O(e, r) {
     if (r) return [e.getFullYear(), e.getMonth(), e.getDate(), e.getHours(), e.getMinutes(), e.getSeconds(), e.getMilliseconds()];
     let n = S(e.value, "yyyy-m-d-hh-mmi-ss", `${e.localeInfo.formatOptions + ",hrc23:true"}`).split(/-/).map(Number).concat(e.getMilliseconds());
     return n[1] -= 1, n;
   }
-  function K(e) {
+  function K2(e) {
     return new Date(e.year, e.month + 1, 0, 0, 0, 0).getDate();
   }
   function W2(e, r) {
-    r = p2({ locale: r || e.localeInfo.locale }).locale;
+    r = p({ locale: r || e.localeInfo.locale }).locale;
     let n = e.clone.relocate({ locale: r });
-    return n.date = { date: 1 }, [n].concat([...Array(K(n) - 1)].map((t, a) => n.clone.addDays(a + 1)));
+    return n.date = { date: 1 }, [n].concat([...Array(K2(n) - 1)].map((t, a) => n.clone.addDays(a + 1)));
   }
   function x(e, { day: r, next: n = false, preserveTodayWhenEqual: t = false } = {}) {
     r = (r || "monday").toLowerCase() || "-";
-    let a = ge2(r);
+    let a = ge(r);
     if (a < 0) return console.error(`[TickTock instance].next/previous invalid day value ${r}`), e.clone;
     let s = n ? 1 : -1, o = h(new Date(...e.dateTimeValues), e.localeInfo);
     return t && a === o.day ? o : Pe2(o.addDays(n ? 1 : -1), a, s);
@@ -2489,17 +2558,17 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     let n = { timeZone: r, hourCycle: "h23" };
     return new Date(new Date(e).toLocaleString("en", n));
   }
-  function M2(e, { year: r, month: n, date: t } = {}) {
+  function M(e, { year: r, month: n, date: t } = {}) {
     return N(r) && e.setFullYear(parseInt(r)), N(t) && e.setDate(parseInt(t)), N(n) && e.setMonth(parseInt(n)), e;
   }
-  function I(e, { hours: r, minutes: n, seconds: t, milliseconds: a } = {}) {
+  function I2(e, { hours: r, minutes: n, seconds: t, milliseconds: a } = {}) {
     return Number.isInteger(r) && e.setHours(r), Number.isInteger(n) && e.setMinutes(n), Number.isInteger(t) && e.setSeconds(t), Number.isInteger(a) && e.setMilliseconds(a), e;
   }
-  function pe2(e) {
+  function pe(e) {
     return (e?.value || e) instanceof Date;
   }
-  function X(e, r) {
-    return pe2(r) ? h(r?.value || r, e.localeInfo) : h.from(...e.dateTimeValues).relocate(e.localeInfo);
+  function X2(e, r) {
+    return pe(r) ? h(r?.value || r, e.localeInfo) : h.from(...e.dateTimeValues).relocate(e.localeInfo);
   }
   function je2() {
     let e = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"], r = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
@@ -2516,12 +2585,12 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   function $e2(e) {
     return e.revalue(new Date(e.year, e.month, e.dateNr, 0, 0, 0, 0));
   }
-  function me2(e, r) {
+  function me(e, r) {
     return Intl.DateTimeFormat("en-CA", { timeZone: r, timeZoneName: "long" }).format(e).split(/,/)[1].trim();
   }
   function L(e, r) {
-    r = r || e?.timeZone || D.timeZone, e = e?.value ? e : e?.constructor === Date ? h(e, { timeZone: r }) : h({ timeZone: r });
-    let n = e.year || e.getFullYear(), t = me2(new Date(n, 0, 1), r), a = me2(new Date(n, 5, 1), r);
+    r = r || e?.timeZone || D2.timeZone, e = e?.value ? e : e?.constructor === Date ? h(e, { timeZone: r }) : h({ timeZone: r });
+    let n = e.year || e.getFullYear(), t = me(new Date(n, 0, 1), r), a = me(new Date(n, 5, 1), r);
     return t !== a;
   }
   function fe(e, r) {
@@ -2529,18 +2598,18 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     return (Date.UTC(+t.year, t.month - 1, +t.day, +t.hour, +t.minute, +t.second) - Math.floor(r.getTime() / 1e3) * 1e3) / 6e4;
   }
   function P2(e) {
-    let r = e.timeZone || D.timeZone, n = e.getUTCFullYear(), t = Array.from({ length: 13 }, (a, s) => fe(r, new Date(Date.UTC(n, s, 1))));
+    let r = e.timeZone || D2.timeZone, n = e.getUTCFullYear(), t = Array.from({ length: 13 }, (a, s) => fe(r, new Date(Date.UTC(n, s, 1))));
     return fe(r, e) > Math.min(...t);
   }
   function ve2(e, { locale: r, timeZone: n, l: t, tz: a } = {}) {
-    return e.localeInfo = p2({ locale: t || r || e.l || e.locale, timeZone: a || n || e.tz || e.timeZone }), e;
+    return e.localeInfo = p({ locale: t || r || e.l || e.locale, timeZone: a || n || e.tz || e.timeZone }), e;
   }
   function we2(e, r) {
-    return pe2(r) ? h(r, r.localeInfo || e.localeInfo) : e;
+    return pe(r) ? h(r, r.localeInfo || e.localeInfo) : e;
   }
-  function k2(e, r) {
+  function k(e, r) {
     let n = ee2(new Date(e, 11, r));
-    return n === 1 ? k2(e, r - 1) : n;
+    return n === 1 ? k(e, r - 1) : n;
   }
   function ee2(e) {
     let r = (e.getDay() + 6) % 7;
@@ -2563,29 +2632,29 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         return "unknown";
     }
   }
-  var oe = Ye;
-  function Ye({ localeInfo: e, customMethods: r, dateValue: n } = {}) {
+  var oe2 = Ye2;
+  function Ye2({ localeInfo: e, customMethods: r, dateValue: n } = {}) {
     n = n || /* @__PURE__ */ new Date();
     let t, a = { add(...o) {
-      return V2(t, ...o);
+      return V(t, ...o);
     }, between({ start: o, end: u, include: i } = {}) {
       return A(t, { start: o, end: u, include: i });
     }, cloneWith(o) {
-      return X(t, o);
+      return X2(t, o);
     }, daysUntil(o) {
-      return he2(t, o);
+      return he(t, o);
     }, differenceTo(o) {
-      return z({ start: t, end: o });
+      return z2({ start: t, end: o });
     }, differenceUntil(o) {
       return t.differenceTo(o).clean;
     }, firstWeekday(o) {
-      return q(t, { startDay: o });
+      return q2(t, { startDay: o });
     }, format(o, u) {
       return H(t, { formatStr: o, moreOptions: u });
     }, fullMonth(o) {
       return W2(t, o);
     }, fullWeek(o) {
-      return ye2(t, { startDay: o });
+      return ye(t, { startDay: o });
     }, isFuture(o) {
       return A(t, { start: t, end: o, future: true });
     }, isPast(o) {
@@ -2601,11 +2670,11 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }, revalue(o) {
       return t = we2(t, o), t;
     }, setDateValues({ year: o, month: u, date: i } = {}) {
-      return M2(t, { year: o, month: u, date: i });
+      return M(t, { year: o, month: u, date: i });
     }, setTimeValues({ hours: o, minutes: u, seconds: i, milliseconds: l } = {}) {
-      return I(t, { hours: o, minutes: u, seconds: i, milliseconds: l });
+      return I2(t, { hours: o, minutes: u, seconds: i, milliseconds: l });
     }, subtract(...o) {
-      return V2(t, "subtract," + o.join(","));
+      return V(t, "subtract," + o.join(","));
     }, toArray(o = false) {
       return O(t, o);
     }, toString({ template: o, formatOptions: u, local: i } = {}) {
@@ -2615,25 +2684,25 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }, zoneFormat(o, u) {
       return H(t, { zoneFormat: true, formatStr: o, moreOptions: u });
     }, set date({ year: o, month: u, date: i }) {
-      M2(t, { year: o, month: u, date: i });
+      M(t, { year: o, month: u, date: i });
     }, set dateNr(o) {
-      M2(t, { date: o });
+      M(t, { date: o });
     }, set hours(o) {
-      I(t, { hours: o });
+      I2(t, { hours: o });
     }, set localeInfo({ locale: o, timeZone: u, l: i, tz: l }) {
       e = F({ locale: o, timeZone: u, l: i, tz: l });
     }, set milliseconds(o) {
-      I(t, { milliseconds: o });
+      I2(t, { milliseconds: o });
     }, set minutes(o) {
-      I(t, { minutes: o });
+      I2(t, { minutes: o });
     }, set month(o) {
-      M2(t, { month: o });
+      M(t, { month: o });
     }, set seconds(o) {
-      I(t, { seconds: o });
+      I2(t, { seconds: o });
     }, set time({ hours: o, minutes: u, seconds: i, milliseconds: l }) {
-      I(t, { hours: o, minutes: u, seconds: i, milliseconds: l });
+      I2(t, { hours: o, minutes: u, seconds: i, milliseconds: l });
     }, set year(o) {
-      M2(t, { year: o });
+      M(t, { year: o });
     }, set value(o) {
       n = o;
     }, get age() {
@@ -2641,9 +2710,9 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }, get ageFull() {
       return t.differenceTo(/* @__PURE__ */ new Date()).clean;
     }, get clone() {
-      return X(t);
+      return X2(t);
     }, get date() {
-      return G2(t, true);
+      return G(t, true);
     }, get dateNr() {
       return t.date.date;
     }, get dateTime() {
@@ -2657,7 +2726,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }, get dayName() {
       return t.names.dayName;
     }, get daysThisMonth() {
-      return K(t);
+      return K2(t);
     }, get DSTActive() {
       return P2(t);
     }, get hasDST() {
@@ -2665,7 +2734,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }, get hours() {
       return t.time.hours;
     }, get info() {
-      return Te2(t);
+      return Te(t);
     }, get isLeapYear() {
       return new Date(t.getFullYear(), 2, 0).getDate() === 29;
     }, get ISO() {
@@ -2703,13 +2772,13 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }, get time() {
       return B2(t, true);
     }, get timeValues() {
-      return U(t, true);
+      return U2(t, true);
     }, get timeZone() {
       return (e || F()).timeZone;
     }, get unixEpochTimestamp() {
       return Math.floor(+t / 1e3);
     }, get userLocaleInfo() {
-      return D;
+      return D2;
     }, get UTC() {
       return t.clone.relocate({ locale: t.locale, timeZone: "UTC" });
     }, get UTCOffset() {
@@ -2719,11 +2788,11 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }, get weeknr() {
       return ee2(t);
     }, get weeksInYear() {
-      return k2(t.year, 31);
+      return k(t.year, 31);
     }, get year() {
       return t.date.year;
     }, get zoneDate() {
-      return G2(t, false);
+      return G(t, false);
     }, get zoneDateNr() {
       return t.zoneDate.date;
     }, get zoneDateTime() {
@@ -2751,7 +2820,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }, get zoneTime() {
       return B2(t);
     }, get zoneTimeValues() {
-      return U(t);
+      return U2(t);
     }, get zoneYear() {
       return t.zoneDate.year;
     }, get zoneValues() {
@@ -2759,7 +2828,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }, get zoneArray() {
       return O(t, false);
     } };
-    return a.localeInfo = e || F(), t = new Proxy(n, s(a)), Object.entries(Object.getOwnPropertyDescriptors(Se2(t, r))).forEach(([o, u]) => Object.defineProperty(a, o, u)), Object.freeze(t);
+    return a.localeInfo = e || F(), t = new Proxy(n, s(a)), Object.entries(Object.getOwnPropertyDescriptors(Se(t, r))).forEach(([o, u]) => Object.defineProperty(a, o, u)), Object.freeze(t);
     function s() {
       return { get(o, u) {
         switch (true) {
@@ -2775,61 +2844,61 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       } };
     }
   }
-  var D = Ze(Intl.DateTimeFormat().resolvedOptions());
-  var mt2 = Object.getOwnPropertyNames(Date.prototype).filter((e) => e.startsWith("set")).reduce((e, r) => [...e, { native: r, syn: "change" + r.slice(3) }], []);
-  function re(e = "en-GB") {
-    return e = p2({ locale: e }).locale, { long: [...Array(7).keys()].map((r) => new Date(Date.UTC(1970, 0, 4 + r)).toLocaleDateString(e, { timeZone: "Etc/UTC", weekday: "long" })), short: [...Array(7).keys()].map((r) => new Date(Date.UTC(1970, 0, 4 + r)).toLocaleDateString(e, { timeZone: "Etc/UTC", weekday: "short" })) };
+  var D2 = Ze(Intl.DateTimeFormat().resolvedOptions());
+  var mt = Object.getOwnPropertyNames(Date.prototype).filter((e) => e.startsWith("set")).reduce((e, r) => [...e, { native: r, syn: "change" + r.slice(3) }], []);
+  function re2(e = "en-GB") {
+    return e = p({ locale: e }).locale, { long: [...Array(7).keys()].map((r) => new Date(Date.UTC(1970, 0, 4 + r)).toLocaleDateString(e, { timeZone: "Etc/UTC", weekday: "long" })), short: [...Array(7).keys()].map((r) => new Date(Date.UTC(1970, 0, 4 + r)).toLocaleDateString(e, { timeZone: "Etc/UTC", weekday: "short" })) };
   }
-  function j2(e = "en") {
-    return e = p2({ locale: e }).locale, { long: [...Array(12).keys()].map((r) => new Date(Date.UTC(1970, r, 1)).toLocaleDateString(e, { timeZone: "Etc/UTC", month: "long" })), short: [...Array(12).keys()].map((r) => new Date(Date.UTC(1970, r, 1)).toLocaleDateString(e, { timeZone: "Etc/UTC", month: "short" })) };
+  function j(e = "en") {
+    return e = p({ locale: e }).locale, { long: [...Array(12).keys()].map((r) => new Date(Date.UTC(1970, r, 1)).toLocaleDateString(e, { timeZone: "Etc/UTC", month: "long" })), short: [...Array(12).keys()].map((r) => new Date(Date.UTC(1970, r, 1)).toLocaleDateString(e, { timeZone: "Etc/UTC", month: "short" })) };
   }
-  function Ee2({ year: e, locale: r } = {}) {
+  function Ee({ year: e, locale: r } = {}) {
     e = N(e) ? parseInt(e) : (/* @__PURE__ */ new Date()).getFullYear();
-    let n = { year: e, calendar: {} }, t = j2().long.map((a) => a.toLowerCase());
+    let n = { year: e, calendar: {} }, t = j().long.map((a) => a.toLowerCase());
     for (let a = 0; a < 12; a += 1) {
       let s = h.from(e, a, 1);
       n.calendar[t[a]] = W2(s, r);
     }
     return n;
   }
-  function Ve({ year: e, monthNr: r, locale: n = "en-CA" } = {}) {
+  function Ve2({ year: e, monthNr: r, locale: n = "en-CA" } = {}) {
     e = N(r) && parseInt(e) || -1, r = N(r) && parseInt(r) || (/* @__PURE__ */ new Date()).getFullYear();
     let t = r >= 1 && r <= 12;
-    return n = p2({ locale: n }).locale, r = t ? r - 1 : void 0, t ? h.from(e, r, 1).relocate({ locale: n }).fullMonth(n) : "MonthNr should be a specific number (1 = january - 12 = december)";
+    return n = p({ locale: n }).locale, r = t ? r - 1 : void 0, t ? h.from(e, r, 1).relocate({ locale: n }).fullMonth(n) : "MonthNr should be a specific number (1 = january - 12 = december)";
   }
   function Ze(e) {
-    let r = ne(e.locale, e.timeZone), n = new Intl.Locale(e.locale);
+    let r = ne2(e.locale, e.timeZone), n = new Intl.Locale(e.locale);
     return e.weekInfo = n.getWeekInfo ? n.getWeekInfo() : null, Object.defineProperty(e, "formatOptions", { value: r, enumerable: false });
   }
-  function ne(e, r) {
+  function ne2(e, r) {
     return [`${e && !(Array.isArray(e) && e.length < 1) ? `l:${e}` : ""}`, `${r ? `tz:${r}` : ""}`].filter((n) => n).join(",");
   }
-  function p2({ locale: e, timeZone: r, l: n, tz: t } = {}) {
+  function p({ locale: e, timeZone: r, l: n, tz: t } = {}) {
     return r = r || t, e = e || n, e = Ne2({ trial: function() {
-      return Intl.DateTimeFormat(e, { timeZone: D.timeZone }).resolvedOptions().locale;
+      return Intl.DateTimeFormat(e, { timeZone: D2.timeZone }).resolvedOptions().locale;
     }, onError: function() {
-      return console.warn(`Intl locale "${e}" best fit impossible, using "${D.locale}"`), D.locale;
+      return console.warn(`Intl locale "${e}" best fit impossible, using "${D2.locale}"`), D2.locale;
     } }), r = Ne2({ trial: function() {
       return Intl.DateTimeFormat(e, { timeZone: r }).resolvedOptions().timeZone;
     }, onError: function() {
-      return console.warn(`timeZone "${r}" not valid. Using "${D.timeZone}"`), D.timeZone;
+      return console.warn(`timeZone "${r}" not valid. Using "${D2.timeZone}"`), D2.timeZone;
     } }), Ze(Intl.DateTimeFormat(e, { timeZone: r }).resolvedOptions());
   }
   function F({ locale: e, timeZone: r, l: n, tz: t } = {}) {
-    return p2({ locale: e, timeZone: r, l: n, tz: t }, true);
+    return p({ locale: e, timeZone: r, l: n, tz: t }, true);
   }
-  function be2(e) {
+  function be(e) {
     return !Number.isNaN(+e) && e?.constructor === Date ? e : /* @__PURE__ */ new Date();
   }
   function Ie2(e) {
     let r = /* @__PURE__ */ new Date();
     switch (true) {
       case (typeof e == "string" || typeof e == "number"):
-        return be2(new Date(e));
+        return be(new Date(e));
       case (Array.isArray(e) && e.map(Number).length === e.length):
         return e.length === 1 ? new Date(e[0], 0, 1) : new Date(...e);
       case e?.constructor === Date:
-        return be2(e);
+        return be(e);
       default:
         return r;
     }
@@ -2843,43 +2912,43 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }
   }
   function qe({ timeZoneDate: e, timeZoneID: r, userTimeZoneID: n } = {}) {
-    let t = h(e, { timeZone: n }), a = h(e).clone.relocate({ timeZone: r }), s = z({ start: t, end: a });
+    let t = h(e, { timeZone: n }), a = h(e).clone.relocate({ timeZone: r }), s = z2({ start: t, end: a });
     return { remoteTimezone: `${a.timeZone}${a.DSTActive ? " (DST active)" : ""}`, userTimezone: `${t.timeZone}${t.DSTActive ? " (DST active)" : ""}`, timeDifference: s.timeZonesOffsetDifference, result: { [a.timeZone.replace(/\//, "_")]: h(a).zoneFormat("yyyy/mm/dd hh:mmi:ss", a.localeInfo.formatOptions + ",hrc:23"), [t.timeZone.replace(/\//, "_")]: t.zoneFormat("yyyy/mm/dd hh:mmi:ss", t.localeInfo.formatOptions + ",hrc:23") } };
   }
   function N(e) {
     return !Number.isNaN(parseInt(e));
   }
-  function Y2(e, r, n) {
-    return e?.constructor === Number ? Z(r, `${e} ${n}`) : r;
+  function Y(e, r, n) {
+    return e?.constructor === Number ? Z2(r, `${e} ${n}`) : r;
   }
   function He2(e) {
     return { addYears(r = 1) {
-      return Y2(r, e, "years");
+      return Y(r, e, "years");
     }, addMonths(r = 1) {
-      return Y2(r, e, "months");
+      return Y(r, e, "months");
     }, addWeeks(r = 1) {
-      return r = r?.constructor === Number ? r * 7 : 1, Y2(r, e, "days");
+      return r = r?.constructor === Number ? r * 7 : 1, Y(r, e, "days");
     }, addDays(r = 1) {
-      return Y2(r, e, "days");
+      return Y(r, e, "days");
     }, get nextYear() {
-      return Z(e, "1 year");
+      return Z2(e, "1 year");
     }, get nextWeek() {
-      return Z(e, "7 days");
+      return Z2(e, "7 days");
     }, get previousWeek() {
-      return Z(e, "-7 days");
+      return Z2(e, "-7 days");
     }, get previousYear() {
-      return Z(e, "-1 year");
+      return Z2(e, "-1 year");
     }, get nextMonth() {
       return E(e);
     }, get previousMonth() {
       return E(e, true);
     }, get tomorrow() {
-      return Z(e, "1 day");
+      return Z2(e, "1 day");
     }, get yesterday() {
-      return Z(e, "-1 day");
+      return Z2(e, "-1 day");
     } };
   }
-  function Se2(e, r) {
+  function Se(e, r) {
     let n = He2(e);
     for (let [t, a] of Object.entries(r || {})) {
       let s = a.enumerable, o = a.isGetter ? { get() {
@@ -2894,13 +2963,13 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   function _e2(e) {
     return typeof e == "string" && e.length === 3 && /^[dmy]{3}$/i.test(e) && e || "ymd";
   }
-  function Be(e, r, n) {
+  function Be2(e, r, n) {
     return console.warn(!e || r?.length < 3 ? `dtFromString => "${String(e)}" can not be converted to Date` : "dtFromString => invalid input"), n.now;
   }
-  function Ge(e, r, n) {
+  function Ge2(e, r, n) {
     n = _e2(n);
-    let t = r?.split(/[T :\-\/.,]/g).filter((g) => !!g.trim()), a = [...n].reduce((g, f2, w) => ({ ...g, [f2]: w }), {}), s = t.slice(0, 3), o = t.slice(3), [u, i, l, d, T, c, y] = [+s[a.y], +s[a.m] - 1, +s[a.d]].concat([...Array(4)].map((g, f2) => +o?.[f2] || 0)), m = new Date(u, i, l, d, T, c, y);
-    return m = Number.isNaN(+m) ? Be(r, t, e) : e(m), u < 100 && m.setFullYear(u), m;
+    let t = r?.split(/[T :\-\/.,]/g).filter((g) => !!g.trim()), a = [...n].reduce((g, f2, w) => ({ ...g, [f2]: w }), {}), s = t.slice(0, 3), o = t.slice(3), [u, i, l, d2, T, c, y] = [+s[a.y], +s[a.m] - 1, +s[a.d]].concat([...Array(4)].map((g, f2) => +o?.[f2] || 0)), m = new Date(u, i, l, d2, T, c, y);
+    return m = Number.isNaN(+m) ? Be2(r, t, e) : e(m), u < 100 && m.setFullYear(u), m;
   }
   function Me2(e, r) {
     let n = 0;
@@ -2911,48 +2980,48 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     } } }, now: { get() {
       return e(/* @__PURE__ */ new Date());
     } }, localeInformation: { get() {
-      return p2();
+      return p();
     } }, localWeekdaynames: { value(t) {
-      return re(t);
+      return re2(t);
     } }, localMonthnames: { value(t) {
-      return j2(t);
+      return j(t);
     } }, daysInMonth: { value(t, a = false) {
       return t = N(t) ? parseInt(t) : 0, t >= 1 && t <= 12 ? new Date(a ? 2e3 : 2005, t, 0).getDate() : `${t} should be a Number between (1 (january) - 12 (december))`;
-    } }, yearCalendar: { value: Ee2 }, monthCalendar: { value: Ve }, from: { value(...t) {
+    } }, yearCalendar: { value: Ee }, monthCalendar: { value: Ve2 }, from: { value(...t) {
       return e(t);
     } }, fromUxTS: { value(t, a) {
       t = N(t) ? parseInt(t) * 1e3 : void 0;
       let s = t ? new Date(t) : /* @__PURE__ */ new Date();
-      return h(s, a || D);
+      return h(s, a || D2);
     } }, hasDST: { value({ date: t, timeZone: a } = {}) {
       return L(t, a);
     } }, DSTActive: { value({ date: t, timeZone: a } = {}) {
       return P2(e(t, { timeZone: a }));
     } }, values: { value({ date: t, timeZone: a } = {}) {
       t = t || t?.value || /* @__PURE__ */ new Date();
-      let s = S(t, "yyyy-m-d-h-mi-s", p2({ timeZone: a }).formatOptions.concat(",hrc:23")).split("-").map(Number).concat(t.getMilliseconds());
+      let s = S(t, "yyyy-m-d-h-mi-s", p({ timeZone: a }).formatOptions.concat(",hrc:23")).split("-").map(Number).concat(t.getMilliseconds());
       return s[1] -= 1, s;
     } }, format: { value({ date: t, template: a, timeZone: s, locale: o, opts: u } = {}) {
       t = t || t?.value || /* @__PURE__ */ new Date(), a = a?.constructor === String ? a : "yyyy/mm/dd hh:mmi:ss dp";
-      let i = p2({ timeZone: s, locale: o }).formatOptions;
+      let i = p({ timeZone: s, locale: o }).formatOptions;
       return i += u ? `,${u}` : "", S(t, a, i);
     } }, addCustom: { value({ name: t, method: a, enumerable: s = false, isGetter: o = false } = {}) {
       t?.constructor === String && a?.constructor === Function && a.length > 0 && (r[t] = { method: a, enumerable: s, isGetter: o });
     } }, dtFromString: { value(t, a) {
-      return Ge(e, t, a);
-    } }, validateLocaleInformation: { value: p2 }, timeAcrossZones: { value: qe }, weeksInYear: { value(t) {
-      return k2(t, 31);
+      return Ge2(e, t, a);
+    } }, validateLocaleInformation: { value: p }, timeAcrossZones: { value: qe }, weeksInYear: { value(t) {
+      return k(t, 31);
     } }, keys: { get() {
       return Object.getOwnPropertyNames(e).filter((t) => !/prototype|length|keys|name/i.test(t)).sort((t, a) => t.localeCompare(a));
     } } }), e;
   }
   var Fe2 = {};
-  var ze2 = Me2(Qe, Fe2);
+  var ze2 = Me2(Qe2, Fe2);
   var h = ze2;
-  function Qe(e, r) {
+  function Qe2(e, r) {
     e = e?.value?.getMilliseconds ? e.value : e;
     let n = e?.locale || e?.timeZone || e?.tz || e?.l;
-    return ze2.iCount.increment(), oe({ localeInfo: p2(n ? e : r), dateValue: new Date(n ? Date.now() : Ie2(e)), customMethods: Fe2 });
+    return ze2.iCount.increment(), oe2({ localeInfo: p(n ? e : r), dateValue: new Date(n ? Date.now() : Ie2(e)), customMethods: Fe2 });
   }
 
   // ../Resource/Externals/REHelper.js
@@ -2964,7 +3033,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     );
   }
   function createRegExpStringFromInput(regExStr, ...cleanedArgs) {
-    return !hasLength(cleanedArgs) ? regExStr.raw.join(``) : regExStr.raw.reduce((a, v3, i) => a.concat(cleanedArgs[i - 1] || ``).concat(v3), ``);
+    return !hasLength(cleanedArgs) ? regExStr.raw.join(``) : regExStr.raw.reduce((a, v2, i) => a.concat(cleanedArgs[i - 1] || ``).concat(v2), ``);
   }
   function maybeFlags(...args) {
     const flags = cleanupFlags(getFlags(args.at(-1)));
@@ -3057,15 +3126,15 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   var h2 = f({ defaultReplacer: "" });
   function f(i = {}) {
     let { defaultReplacer: n, useSymbolicExtensions: a } = i;
-    return n = l(n) ? String(n) : void 0, typeof a == "boolean" && a && v2(), function(e, ...t) {
-      return j3(e, m(t));
+    return n = l(n) ? String(n) : void 0, typeof a == "boolean" && a && v(), function(e, ...t) {
+      return j2(e, m(t));
     };
-    function p3(e, t) {
+    function p2(e, t) {
       return t && typeof n == "string" ? String(n) : `{${e}}`;
     }
     function s(e, t) {
       let r = Object.hasOwn(t, e);
-      return r && l(t[e]) ? String(t[e]) : p3(e, r);
+      return r && l(t[e]) ? String(t[e]) : p2(e, r);
     }
     function y(e) {
       return (...t) => {
@@ -3076,7 +3145,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     function b(e, t) {
       return e.replace(/\{(?<key>[a-z_\d]+)}/gim, y(t));
     }
-    function d(e) {
+    function d2(e) {
       let t = [];
       return Object.entries(e).forEach(([r, o]) => {
         o.forEach((c, u) => (t[u] ??= {}, t[u][r] = c));
@@ -3086,7 +3155,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       return e.length === 1 && Object.values(e[0]).every(Array.isArray);
     }
     function m(e) {
-      return g(e) ? d(e[0]) : e;
+      return g(e) ? d2(e[0]) : e;
     }
     function l(e) {
       return typeof e == "string" || typeof e == "number";
@@ -3094,12 +3163,12 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     function S2(e) {
       return Object.prototype.toString.call(e) === "[object Object]";
     }
-    function j3(e, t) {
+    function j2(e, t) {
       let r = t?.length ? t.filter((o) => S2(o)).map((o, c) => b(e, { ...o, index: c + 1 })).join("") : e;
       return typeof n != "string" ? r : r.replace(/\{.+}/gmi, n ?? "");
     }
   }
-  function v2() {
+  function v() {
     return String.prototype[/* @__PURE__ */ Symbol.for("interpolate")] || Object.defineProperties(String.prototype, { [/* @__PURE__ */ Symbol.for("interpolate")]: { value(...i) {
       return O2(this, ...i);
     } }, [/* @__PURE__ */ Symbol.for("interpolate$")]: { value(...i) {
@@ -3110,7 +3179,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   // ../index.js
   setDefaultStyling();
   fixSBLinks2TopProblem();
-  var splatModule = { interpolate: O2, interpolateClear: h2, addSymbolicStringExtensions: v2 };
+  var splatModule = { interpolate: O2, interpolateClear: h2, addSymbolicStringExtensions: v };
   function fixSBLinks2TopProblem() {
     /stackblitz/i.test(location.href) && console.info(`\u2714 Stackblitz rewrites links to _top. The 'stackblitzhelpers' module fixed it.`);
     document.addEventListener(`click`, (evt) => {
@@ -3124,23 +3193,23 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     });
   }
   function logFactory(formatJSON = true) {
-    const logContainer = Wa(`<ul id="log2screen">`).first();
+    const logContainer = fc(`<ul id="log2screen">`).first();
     const [logLamda, logTopLambda] = [logItem(), logItem(true)];
     return {
       log: (...txt) => txt.forEach(logLamda),
       logTop: (...txt) => txt.forEach(logTopLambda)
     };
     function logItem(top2 = false) {
-      const where2PutIt = top2 ? Wa.at.start : Wa.at.end;
+      const where2PutIt = top2 ? fc.at.start : fc.at.end;
       return (content) => {
         if (content?.isJQx) {
-          const item2 = Wa.li().append(content).addClass(!!content.data.get(`header`) ? `head` : ``);
+          const item2 = fc.li().append(content).addClass(!!content.data.get(`header`) ? `head` : ``);
           return item2.renderTo(logContainer, where2PutIt);
         }
-        content = !Wa.IS(content, String, Number, Symbol) ? tryJSON(content, formatJSON) : String(content);
+        content = !fc.IS(content, String, Number, Symbol) ? tryJSON(content, formatJSON) : String(content);
         const isHead = content.startsWith(`!!`);
         content = isHead ? content.slice(2) : content;
-        const item = Wa.li(content).addClass(isHead ? `head` : ``);
+        const item = fc.li(content).addClass(isHead ? `head` : ``);
         item.renderTo(logContainer, where2PutIt);
       };
     }
@@ -3153,10 +3222,10 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     }
   }
   function setDefaultStyling() {
-    Wa.editCssRules(`:root{--grey-default:rgba(112,92,92,0.9);--code-color:#555;}`, `li::marker{vertical-align:top;}`, `code:not(.hljs,.codeblock){background-color:rgb(227, 230, 232);color:var(--code-color);padding:1px 2px;display:inline-block;margin:1px 0px;border-radius:4px;font-style:normal;font-weight:normal;}`, `code.codeblock{display:block;padding:6px;border:1px solid #999;margin:0.5rem 0;background-color:#eee;white-space:pre-wrap;}`, `h3{marginTop:1.5rem;}`, `.thickBorder{border:5px solid green;borderWidth:5px;padding:0.5rem;display:inline-block;}`, `a.ExternalLink{text-decoration:none;color:rgb(0,0,238);background-color:#EEE;padding:3px;font-weight:bold;}`, `.cmmt{color:#888;}`, `.hidden{display:none;}`, `.attention{color:red; font-size:1.2em; font-weight:bold;}`, `#log2screen li{listStyle:'\\2713';paddingLeft:6px;margin:0.5rem 0 0 -1.2rem;font-family:monospace}`, `#log2screen li.head{list-style-type:none;font-weight:bold;margin-top:0.8rem;margin-bottom:-0.2rem;font-family:revert;}`, `.err{fontStyle:italic; color:red; }`, `a{text-decoration:none; font-weight:bold;}`, `a:hover{text-decoration:underline;}`, `a[target]:before,a.internalLink:before,a.externalLink:before{color:rgba(0,0,238,0.7);font-size:1.1rem;padding-right:2px;vertical-align:baseline;}`, `a[target="_blank"]:before,a.externalLink:before{content:'\\2197';}`, `a[data-top]:before,a.internalLink:before,a[target="_top"]:before{content:'\\21BA';}`);
+    fc.editCssRules(`:root{--grey-default:rgba(112,92,92,0.9);--code-color:#555;}`, `li::marker{vertical-align:top;}`, `code:not(.hljs,.codeblock){background-color:rgb(227, 230, 232);color:var(--code-color);padding:1px 2px;display:inline-block;margin:1px 0px;border-radius:4px;font-style:normal;font-weight:normal;}`, `code.codeblock{display:block;padding:6px;border:1px solid #999;margin:0.5rem 0;background-color:#eee;white-space:pre-wrap;}`, `h3{marginTop:1.5rem;}`, `.thickBorder{border:5px solid green;borderWidth:5px;padding:0.5rem;display:inline-block;}`, `a.ExternalLink{text-decoration:none;color:rgb(0,0,238);background-color:#EEE;padding:3px;font-weight:bold;}`, `.cmmt{color:#888;}`, `.hidden{display:none;}`, `.attention{color:red; font-size:1.2em; font-weight:bold;}`, `#log2screen li{listStyle:'\\2713';paddingLeft:6px;margin:0.5rem 0 0 -1.2rem;font-family:monospace}`, `#log2screen li.head{list-style-type:none;font-weight:bold;margin-top:0.8rem;margin-bottom:-0.2rem;font-family:revert;}`, `.err{fontStyle:italic; color:red; }`, `a{text-decoration:none; font-weight:bold;}`, `a:hover{text-decoration:underline;}`, `a[target]:before,a.internalLink:before,a.externalLink:before{color:rgba(0,0,238,0.7);font-size:1.1rem;padding-right:2px;vertical-align:baseline;}`, `a[target="_blank"]:before,a.externalLink:before{content:'\\2197';}`, `a[data-top]:before,a.internalLink:before,a[target="_top"]:before{content:'\\21BA';}`);
   }
   return __toCommonJS(index_exports);
 })();
-/*! @license DOMPurify 3.4.18 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.18/LICENSE */
+/*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE */
 /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
 //# sourceMappingURL=htmlhelpers.script.js.map
