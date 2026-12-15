@@ -18,9 +18,9 @@ const moduleOrBrowserLink = $.a({
 const usedCodeFile = `./index.js`;
 // ---
 const {interpolate: splat, addSymbolicStringExtensions} = splatModule;
-const { log, logTop } = logFactory(); // initialize logging (to screen)
-const {DIV, button: $BUTTON} = $;     // html elements can be created with a function
-$.fn(`asHead`, me => me.data.set({header: "true"}));
+const { log, logTop, } = logFactory(); // initialize logging (to screen)
+const {DIV, button: $BUTTON} = $;      // html elements can be created with a function
+$.fn(`noMarker`, me => me.data.set({header: "true"}), true);
 
 const codeBlocks = await retrieveCodeBlocksFromHTMLTemplatesFile(`./templates.html`);
 const [splatMe, splatMe$] = addSymbolicStringExtensions();
@@ -45,14 +45,14 @@ const later = $D({locale: "nl", timeZone: "Europe/Amsterdam"})
 log(
   // styling
   $.h3(`Did the custom styling (`, $.code(`$.editCssRules`), `) work?`),
-  $.div(`Sure: `, $.code(`Code style`), ` works ...`, $.i($.b({class: "note"}, ` note style too`))).asHead(),
+  $.div(`Sure: `, $.code(`Code style`), ` works ...`, $.i($.b({class: "note"}, ` note style too`))).noMarker,
   
   // regex
   $.h3("Is ",
     $.a({href: `https://kooiinc.codeberg.page/RegExHelper/Demo/`, target: `_blank`, text: `regexhelper`}),
     " (exposed as <code>createRE</code>) available?"),
   codeBlocks.createReEx,
-  $.div($.span(`Sure: `), $.b( `myRE =&gt;`), ` <code>${myRE}</code>`).asHead(),
+  $.div($.span(`Sure: `), $.b( `myRE =&gt;`), ` <code>${myRE}</code>`).noMarker,
   
   // splat examples
   $.h3(`Can we use `,
@@ -62,7 +62,7 @@ log(
       `<b class="note">Note</b>: <code>splat-es</code> includes a
       symbolic String prototype extension called <code>Symbol.for("interpolate")</code>.`)
   ),
-  codeBlocks.splatEx.asHead(),
+  codeBlocks.splatEx.noMarker,
   $.div(
     $.div({class: "normal"}, $.b(`Sure`), `:`),
     $.div({class: "normal"}, `<b>helloWorld1</b> => ${
@@ -75,19 +75,19 @@ log(
       "Hello {wrld}"[splatMe]({wrld: "world; "}, {wrld: "<i>universe</i>"})}`),
     $.div({class: "normal"}, `<b>helloWorld5</b> => ${
       "Hello {wrld}"[splatMe$]({wrld: `world; `}, {world: "<i>universe</i>"})}`)
-  ).asHead(),
+  ).noMarker,
   
   // ticktock availability
   $.h3(`Is `,
     $.a({href: `https://kooiinc.github.io/ticktock.js/Demo/`, target: `_blank`, text: `ticktock-es`}),
     ` (exposed as <code>$D</code>) available?`),
-  codeBlocks.dateFormatEx.asHead(),
+  codeBlocks.dateFormatEx.noMarker,
   
-  $.div($.span(`Sure: `), $.b( `later =&gt; `), $.i(later)).asHead(),
+  $.div($.span(`Sure: `), $.b( `later =&gt; `), $.i(later)).noMarker,
   
   $.H3("Can we calculate date differences using <code>$D</code>?"),
-  codeBlocks.dateDiffEx.asHead(),
-  $.span({id: "showNwYear"}).asHead(),
+  codeBlocks.dateDiffEx.noMarker,
+  $.span({id: "showNwYear"}).noMarker,
 );
 
 // create a timer from factory
@@ -121,7 +121,7 @@ log(
       bttnDiv
     )
   ),
-  codeBlocks.onclickEx.asHead(),
+  codeBlocks.onclickEx.noMarker,
 );
 
 // start countdown
@@ -130,7 +130,7 @@ bttnDiv.first$(`button`).trigger("click");
 // add links and used code
 log(
   $.h3(`Modules included in the stackblitzhelpers module`),
-  codeBlocks.mylinks.asHead(),
+  codeBlocks.mylinks.noMarker,
   $.details({data: {header: 1}},
     $.summary($.b(`Code used to create this page`)),
     codeBlocks.pageCode),
@@ -148,8 +148,8 @@ logTop(
     ` (using `,
     $.code(`logTop`),
     `)`
-  ).asHead(),
-  $.h1({class: "mainHeader"}, `Examples/tests HTMLHelpers`).asHead(),
+  ).noMarker,
+  $.h1({class: "mainHeader"}, `Examples/tests HTMLHelpers`).noMarker,
   $.div(
     {data: {header: 1}, class: "normal"},
     $.a({

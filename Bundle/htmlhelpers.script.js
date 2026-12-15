@@ -3178,41 +3178,45 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
 
   // ../index.js
   setDefaultStyling();
-  fixSBLinks2TopProblem();
   var splatModule = { interpolate: O2, interpolateClear: h2, addSymbolicStringExtensions: v };
+  fixSBLinks2TopProblem();
   function fixSBLinks2TopProblem() {
-    /stackblitz/i.test(location.href) && console.info(`\u2714 Stackblitz rewrites links to _top. The 'stackblitzhelpers' module fixed it.`);
-    document.addEventListener(`click`, (evt) => {
-      if (evt.target.href) {
-        const ref = evt.target;
-        if (ref.dataset.top || ref.classList.contains(`internalLink`) || ref.target === `_top`) {
-          return top.location.href = ref.href;
+    const isSB = /stackblitz/i.test(location.href);
+    if (isSB) {
+      console.info(`\u2714 Stackblitz rewrites links to _top. The 'stackblitzhelpers' module fixed it.`);
+      fc.handle(
+        {
+          type: `click`,
+          selector: `[target="_top"], .internalLink`,
+          handler: ({ ref }) => top.location.href = ref.href
         }
-      }
-      return true;
-    });
+      );
+    }
   }
-  function logFactory(formatJSON = true) {
-    const logContainer = fc(`<ul id="log2screen">`).first();
-    const [logLamda, logTopLambda] = [logItem(), logItem(true)];
+  function logFactory(formatJSON) {
+    formatJSON = !!formatJSON || true;
+    const [logLamda, logTopLambda, logNMLambda, logNM2TopLamda] = [
+      logItemFactory({ formatJSON }),
+      logItemFactory({ toTop: true, formatJSON }),
+      logItemFactory({ noMarker: true, formatJSON }),
+      logItemFactory({ toTop: true, noMarker: true, formatJSON })
+    ];
+    fc.ul({ id: "log2screen" }).appendTo(document.body);
     return {
       log: (...txt) => txt.forEach(logLamda),
-      logTop: (...txt) => txt.forEach(logTopLambda)
+      logTop: (...txt) => txt.forEach(logTopLambda),
+      logNoMarker: (...txt) => txt.forEach(logNMLambda),
+      logNoMarker2Top: (...txt) => txt.forEach(logNM2TopLamda)
     };
-    function logItem(top2 = false) {
-      const where2PutIt = top2 ? fc.at.start : fc.at.end;
-      return (content) => {
-        if (content?.isJQx) {
-          const item2 = fc.li().append(content).addClass(!!content.data.get(`header`) ? `head` : ``);
-          return item2.renderTo(logContainer, where2PutIt);
-        }
-        content = !fc.IS(content, String, Number, Symbol) ? tryJSON(content, formatJSON) : String(content);
-        const isHead = content.startsWith(`!!`);
-        content = isHead ? content.slice(2) : content;
-        const item = fc.li(content).addClass(isHead ? `head` : ``);
-        item.renderTo(logContainer, where2PutIt);
-      };
-    }
+  }
+  function logItemFactory({ toTop, noMarker, formatJSON } = {}) {
+    return (content) => {
+      const where2PutIt = !!toTop ? fc.at.start : fc.at.end;
+      const legacyHead = String(content).startsWith(`!!`);
+      const withoutMarker = !!content?.data?.get(`header`) || !!noMarker || legacyHead;
+      content = legacyHead ? content.slice(2) : !content.isJQx && !fc.IS(content, String, Number, Symbol) ? tryJSON(content, formatJSON) : content;
+      return fc.li().addClass(withoutMarker ? `head` : ``).append(content).renderTo(fc(`#log2screen`), where2PutIt);
+    };
   }
   function tryJSON(content, formatted) {
     try {
