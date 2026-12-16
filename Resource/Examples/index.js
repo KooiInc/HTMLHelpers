@@ -18,8 +18,8 @@ const moduleOrBrowserLink = $.a({
 const usedCodeFile = `./index.js`;
 // ---
 const {interpolate: splat, addSymbolicStringExtensions} = splatModule;
-const { log, logTop, } = logFactory(); // initialize logging (to screen)
-const {DIV, button: $BUTTON} = $;      // html elements can be created with a function
+const { log, logNoMarker2Top: logTop} = logFactory(); // initialize logging (to screen)
+const {DIV, button: $BUTTON} = $;                     // html elements can be created with a function
 $.fn(`noMarker`, me => me.data.set({header: "true"}), true);
 
 const codeBlocks = await retrieveCodeBlocksFromHTMLTemplatesFile(`./templates.html`);
@@ -144,14 +144,11 @@ hljs.highlightAll(`javascript`);
 logTop(
   $.h2(
     `Let's check if it all works (this log line and the lines above it are `,
-    $.i(`prepended`),
-    ` (using `,
-    $.code(`logTop`),
-    `)`
-  ).noMarker,
-  $.h1({class: "mainHeader"}, `Examples/tests HTMLHelpers`).noMarker,
+    $.i(`prepended`), ` using `, $.code(`logTop`), `)`
+  ),
+  $.h1({class: "mainHeader"}, `Examples/tests HTMLHelpers`),
   $.div(
-    {data: {header: 1}, class: "normal"},
+    {class: "normal"},
     $.a({
       class: "ExternalLink arrow",
       target: "_blank",
@@ -160,7 +157,7 @@ logTop(
     })
   ),
   $.div(
-    {data: {header: 1}, class: "normal"},
+    {class: "normal"},
     $.a({
       class: "ExternalLink arrow",
       target: "_top",
