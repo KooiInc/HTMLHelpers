@@ -53,7 +53,7 @@ function logItemFactory({toTop, noMarker, formatJSON} = {}) {
       ? tryJSON(content, formatJSON) : content;
     return $.li()
       .addClass(withoutMarker ? `head` : ``)
-      .append(content)
+      .append($.div(content))
       .renderTo($(`#log2screen`), where2PutIt);
   }
 }
